@@ -9,7 +9,7 @@ public class Player : MonoBehaviour
 {
     // ƒvƒŒƒCƒ„[‚ÌRididbody
     [SerializeField]
-    private Rigidbody rigidbody;
+    private Rigidbody rigidbody = default;
 
     void Start()
     {
