@@ -1,19 +1,15 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.IO;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 
 public interface ICamera
 {
-    void CameraDirection(Key direction);
+    void CameraDirection(Direction direction);
 }
 
 /// <summary>
 /// カメラ設定
 /// </summary>
-public class CameraFollow : MonoBehaviour
+public class CameraFollow : MonoBehaviour, ICrossKeyPad
 {
     // プレイヤーオブジェクト
     [SerializeField]
@@ -43,18 +39,17 @@ public class CameraFollow : MonoBehaviour
     private ICamera cameraInterface;
 
     // 現在方向の初期化
-    private Key nowDirection = Key.Forward;
+    private Direction nowDirection = Direction.Forward;
 
     // 方向を定義する
-    public Dictionary<Key, Quaternion> direction = new Dictionary<Key, Quaternion>
+    public Dictionary<Direction, Quaternion> direction = new Dictionary<Direction, Quaternion>
         {
-            { Key.Forward, new Quaternion(0.0f, 0.0f, 0.0f, 1.0f) },
-            { Key.Back, new Quaternion(0.0f, 1f, 0.0f, 0.0f) },
-            { Key.Right, new Quaternion(0.0f, 0.7071068f, 0.0f, 0.7071068f) },
-            { Key.Left, new Quaternion(0.0f, -0.7071068f, 0.0f, 0.7071068f) }
+            { Direction.Forward, new Quaternion(0.0f, 0.0f, 0.0f, 1.0f) },
+            { Direction.Back, new Quaternion(0.0f, 1f, 0.0f, 0.0f) },
+            { Direction.Right, new Quaternion(0.0f, 0.7071068f, 0.0f, 0.7071068f) },
+            { Direction.Left, new Quaternion(0.0f, -0.7071068f, 0.0f, 0.7071068f) }
         };
 
-    // Start is called before the first frame update
     void Start()
     {
         cameraInterface = player.GetComponent<ICamera>();
@@ -71,7 +66,6 @@ public class CameraFollow : MonoBehaviour
         leftDiff = player.transform.position - this.transform.position - new Vector3(2.5f, 0.0f, 2.5f);
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.W))
@@ -81,83 +75,20 @@ public class CameraFollow : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.S))
         {
             // 後方
-
-            // 現在の方向を取得する
-            Key tmpNowDirection = GetNowDirection();
-
-            // 現在の方向から回転した後の方向を取得する
-            switch (tmpNowDirection)
-            {
-                case Key.Forward:
-                    tmpNowDirection = Key.Back;
-                    break;
-                case Key.Back:
-                    tmpNowDirection = Key.Forward;
-                    break;
-                case Key.Right:
-                    tmpNowDirection = Key.Left;
-                    break;
-                case Key.Left:
-                    tmpNowDirection = Key.Right;
-                    break;
-            }
-
-            // プレイヤーを中心にカメラを回転
-            SetCameraRotation(tmpNowDirection);
+            // カメラの回転処理開始
+            RotateCameraProcess(Direction.Back);
         }
         else if (Input.GetKeyDown(KeyCode.D))
         {
             // 右側
-
-            // 現在の方向を取得する
-            Key tmpNowDirection = GetNowDirection();
-
-            // 現在の方向から回転した後の方向を取得する
-            switch (tmpNowDirection)
-            {
-                case Key.Forward:
-                    tmpNowDirection = Key.Right;
-                    break;
-                case Key.Back:
-                    tmpNowDirection = Key.Left;
-                    break;
-                case Key.Right:
-                    tmpNowDirection = Key.Back;
-                    break;
-                case Key.Left:
-                    tmpNowDirection = Key.Forward;
-                    break;
-            }
-
-            // プレイヤーを中心にカメラを回転
-            SetCameraRotation(tmpNowDirection);
+            // カメラの回転処理開始
+            RotateCameraProcess(Direction.Right);
         }
         else if (Input.GetKeyDown(KeyCode.A))
         {
             //左側
-
-            // 現在の方向を取得する
-            Key tmpNowDirection = GetNowDirection();
-
-            // 現在の方向から回転した後の方向を取得する
-            switch (tmpNowDirection)
-            {
-                case Key.Forward:
-                    tmpNowDirection = Key.Left;
-                    break;
-                case Key.Back:
-                    tmpNowDirection = Key.Right;
-                    break;
-                case Key.Right:
-                    tmpNowDirection = Key.Forward;
-                    break;
-                case Key.Left:
-                    tmpNowDirection = Key.Back;
-                    break;
-            }
-
-            // プレイヤーを中心にカメラを回転
-            SetCameraRotation(tmpNowDirection);
+            // カメラの回転処理開始
+            RotateCameraProcess(Direction.Left);
         }
     }
 
@@ -168,74 +99,170 @@ public class CameraFollow : MonoBehaviour
 
         switch (nowDirection)
         {
-            case Key.Forward:
+            case Direction.Forward:
                 distance = player.transform.position - forwordDiff;
                 break;
-            case Key.Back:
+            case Direction.Back:
                 distance = player.transform.position - backDiff;
                 break;
-            case Key.Right:
+            case Direction.Right:
                 distance = player.transform.position - rightDiff;
                 break;
-            case Key.Left:
+            case Direction.Left:
                 distance = player.transform.position - leftDiff;
                 break;
         }
 
         // アニメーションのスピードを設定
-        float animationSpeed = player.isForwardPlayer ? Time.deltaTime * followSpeed : Time.deltaTime * rotationSpeed;
+        float animationSpeed = player.GetisForwardPlayer() ? Time.deltaTime * followSpeed : Time.deltaTime * rotationSpeed;
 
         // 線形補間関数によるカメラの移動
         transform.position = Vector3.Lerp(this.transform.position, distance, animationSpeed);
     }
 
-    private Key GetNowDirection()
+    private void RotateCameraProcess(Direction direction)
+    {
+        // 現在の方向を取得する
+        nowDirection = GetNowDirection();
+
+        switch (direction)
+        {
+            case Direction.Right:
+                // 右側
+
+                // 現在の方向から回転した後の方向を取得する
+                switch (nowDirection)
+                {
+                    case Direction.Forward:
+                        nowDirection = Direction.Right;
+                        break;
+                    case Direction.Back:
+                        nowDirection = Direction.Left;
+                        break;
+                    case Direction.Right:
+                        nowDirection = Direction.Back;
+                        break;
+                    case Direction.Left:
+                        nowDirection = Direction.Forward;
+                        break;
+                }
+                break;
+            case Direction.Left:
+                //左側
+
+                // 現在の方向から回転した後の方向を取得する
+                switch (nowDirection)
+                {
+                    case Direction.Forward:
+                        nowDirection = Direction.Left;
+                        break;
+                    case Direction.Back:
+                        nowDirection = Direction.Right;
+                        break;
+                    case Direction.Right:
+                        nowDirection = Direction.Forward;
+                        break;
+                    case Direction.Left:
+                        nowDirection = Direction.Back;
+                        break;
+                }
+                break;
+            case Direction.Back:
+                // 後方
+
+                // 現在の方向から回転した後の方向を取得する
+                switch (nowDirection)
+                {
+                    case Direction.Forward:
+                        nowDirection = Direction.Back;
+                        break;
+                    case Direction.Back:
+                        nowDirection = Direction.Forward;
+                        break;
+                    case Direction.Right:
+                        nowDirection = Direction.Left;
+                        break;
+                    case Direction.Left:
+                        nowDirection = Direction.Right;
+                        break;
+                }
+                break;
+            case Direction.Forward:
+            // 前進のキーは何もしなくてよい
+            default:
+                return;
+        }
+
+        // プレイヤーを中心にカメラを回転
+        RotateCamera(nowDirection);
+    }
+
+    /// <summary>
+    /// 現在の方向を取得する
+    /// Note::デフォルト値に入るとバグる
+    /// </summary>
+    /// <returns>現在の方向</returns>
+    private Direction GetNowDirection()
     {
         Quaternion nowDirection = transform.rotation;
 
-        if (AreQuaternionsEqual(nowDirection, direction[Key.Forward]))
+        if (AreQuaternionsEqual(nowDirection, direction[Direction.Forward]))
         {
             // 前方向
-            return Key.Forward;
+            return Direction.Forward;
         }
-        else if (AreQuaternionsEqual(nowDirection, direction[Key.Back]))
+        else if (AreQuaternionsEqual(nowDirection, direction[Direction.Back]))
         {
             // 後ろ方向
-            return Key.Back;
+            return Direction.Back;
         }
-        else if (AreQuaternionsEqual(nowDirection, direction[Key.Right]))
+        else if (AreQuaternionsEqual(nowDirection, direction[Direction.Right]))
         {
             // 右方向
-            return Key.Right;
+            return Direction.Right;
         }
-        else if (AreQuaternionsEqual(nowDirection, direction[Key.Left]))
+        else if (AreQuaternionsEqual(nowDirection, direction[Direction.Left]))
         {
             // 左方向
-            return Key.Left;
+            return Direction.Left;
         }
         else
         {
-            return Key.Forward;
+            return Direction.Forward;
         }
     }
 
-    private void SetCameraRotation(Key tmpNowdirection)
+    /// <summary>
+    /// カメラを回転させる
+    /// </summary>
+    /// <param name="tmpNowdirection"></param>
+    private void RotateCamera(Direction tmpNowdirection)
     {
         // プレイヤーを中心にカメラを回転
         transform.rotation = direction[tmpNowdirection];
-
-        nowDirection = tmpNowdirection;
 
         // インターフェースでカメラの方向が変わったことを通知する
         cameraInterface.CameraDirection(nowDirection);
     }
 
-    // クォータニオン比較: 小さな誤差を許容
+    /// <summary>
+    /// クォータニオン比較: 小さな誤差を許容
+    /// </summary>
+    /// <param name="q1"></param>
+    /// <param name="q2"></param>
+    /// <param name="tolerance"></param>
+    /// <returns></returns>
     private bool AreQuaternionsEqual(Quaternion q1, Quaternion q2, float tolerance = 0.0001f)
     {
         return Mathf.Abs(q1.x - q2.x) < tolerance &&
                Mathf.Abs(q1.y - q2.y) < tolerance &&
                Mathf.Abs(q1.z - q2.z) < tolerance &&
                Mathf.Abs(q1.w - q2.w) < tolerance;
+    }
+
+    public void OnClick(Direction direction)
+    {
+        // カメラの回転処理開始
+        RotateCameraProcess(direction);
     }
 }

@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 
 
 /// <summary>
@@ -15,11 +12,16 @@ public class Player : MonoBehaviour, ICamera
     // 現在のプレイヤーポジション
     private Vector3 newPos = default;
 
-    // プレイヤーが移動中かどうか
-    public bool isForwardPlayer = false;
-
     // 現在方向の初期化
-    private Key nowDirection = Key.Forward;
+    private Direction nowDirection = Direction.Forward;
+
+    // プレイヤーが移動中かどうか
+    private bool isForwardPlayer = false;
+
+    public bool GetisForwardPlayer()
+    {
+        return isForwardPlayer;
+    }
 
     void Start()
     {
@@ -47,28 +49,28 @@ public class Player : MonoBehaviour, ICamera
         Forword();
     }
 
-    /**
-     * プレイヤーを移動させる
-     */
+    /// <summary>
+    /// プレイヤーを移動させる
+    /// </summary>
     private void Forword()
     {
         Vector3 pos = transform.position;
 
         switch (nowDirection)
         {
-            case Key.Forward:
+            case Direction.Forward:
                 // 前
                 newPos = new Vector3(pos.x, pos.y, pos.z + 0.02f);
                 break;
-            case Key.Back:
+            case Direction.Back:
                 // 後ろ
                 newPos = new Vector3(pos.x, pos.y, pos.z - 0.02f);
                 break;
-            case Key.Left:
+            case Direction.Left:
                 // 右
                 newPos = new Vector3(pos.x - 0.02f, pos.y, pos.z);
                 break;
-            case Key.Right:
+            case Direction.Right:
                 // 左
                 newPos = new Vector3(pos.x + 0.02f, pos.y, pos.z);
                 break;
@@ -77,23 +79,25 @@ public class Player : MonoBehaviour, ICamera
         transform.position = newPos;
     }
 
-    /**
-     * カメラ方向が変更された時にコールバック
-     */
-    public void CameraDirection(Key direction)
+    /// <summary>
+    /// カメラ方向が変更された時にコールバック
+    /// </summary>
+    /// <param name="direction">カメラ方向</param>
+    public void CameraDirection(Direction direction)
     {
         // プレイヤーを回転させる
         SetPlayerRotation(direction);
     }
 
-    /**
-     * プレイヤーを回転させる
-     */
-    private void SetPlayerRotation(Key tmpNowdirection)
+    /// <summary>
+    /// プレイヤーを回転させる
+    /// </summary>
+    /// <param name="tmpNowDirection">現在の方向</param>
+    private void SetPlayerRotation(Direction tmpNowDirection)
     {
         // プレイヤーを回転
-        transform.rotation = cameraFollow.direction[tmpNowdirection];
+        transform.rotation = cameraFollow.direction[tmpNowDirection];
 
-        nowDirection = tmpNowdirection;
+        nowDirection = tmpNowDirection;
     }
 }
