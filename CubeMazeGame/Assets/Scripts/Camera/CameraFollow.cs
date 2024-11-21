@@ -19,10 +19,11 @@ public class CameraFollow : MonoBehaviour
     [SerializeField]
     private Player player;
 
-    // カメラスピード
+    // カメラの追従スピード
     [SerializeField]
     private float followSpeed = 1f;
 
+    // カメラの回転スピード
     [SerializeField]
     private float rotationSpeed = 1f;
 
@@ -38,9 +39,10 @@ public class CameraFollow : MonoBehaviour
     // 左折する時のカメラとプレイヤーの距離
     private Vector3 leftDiff;
 
+    // カメラインターフェース
     private ICamera cameraInterface;
 
-    // キーの初期化
+    // 現在方向の初期化
     private Key nowDirection = Key.Forward;
 
     // 方向を定義する
@@ -78,6 +80,8 @@ public class CameraFollow : MonoBehaviour
         }
         else if (Input.GetKeyDown(KeyCode.S))
         {
+            // 後方
+
             // 現在の方向を取得する
             Key tmpNowDirection = GetNowDirection();
 
@@ -103,6 +107,8 @@ public class CameraFollow : MonoBehaviour
         }
         else if (Input.GetKeyDown(KeyCode.D))
         {
+            // 右側
+
             // 現在の方向を取得する
             Key tmpNowDirection = GetNowDirection();
 
@@ -128,6 +134,8 @@ public class CameraFollow : MonoBehaviour
         }
         else if (Input.GetKeyDown(KeyCode.A))
         {
+            //左側
+
             // 現在の方向を取得する
             Key tmpNowDirection = GetNowDirection();
 
@@ -174,6 +182,7 @@ public class CameraFollow : MonoBehaviour
                 break;
         }
 
+        // アニメーションのスピードを設定
         float animationSpeed = player.isForwardPlayer ? Time.deltaTime * followSpeed : Time.deltaTime * rotationSpeed;
 
         // 線形補間関数によるカメラの移動
@@ -217,6 +226,7 @@ public class CameraFollow : MonoBehaviour
 
         nowDirection = tmpNowdirection;
 
+        // インターフェースでカメラの方向が変わったことを通知する
         cameraInterface.CameraDirection(nowDirection);
     }
 
