@@ -565,8 +565,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56c00e126a123cd43b819e1a010fb607, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 2140319887}
+  player: {fileID: 2140319888}
   followSpeed: 5
+  rotationSpeed: 10
 --- !u!1001 &1446257577
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -840,7 +841,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88e49f9f87e6d2642b93e18d83e74f5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rigidbody: {fileID: 2140319889}
+  cameraFollow: {fileID: 963194229}
+  isForwardPlayer: 0
 --- !u!54 &2140319889
 Rigidbody:
   m_ObjectHideFlags: 0
