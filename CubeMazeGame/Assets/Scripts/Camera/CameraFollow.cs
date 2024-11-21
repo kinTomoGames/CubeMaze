@@ -3,7 +3,7 @@ using UnityEngine;
 
 public interface ICamera
 {
-    void CameraDirection(Direction direction);
+    void OnCameraDirection(Direction direction);
 }
 
 /// <summary>
@@ -13,7 +13,7 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
 {
     // プレイヤーオブジェクト
     [SerializeField]
-    private Player player;
+    private Player player = default;
 
     // カメラの追従スピード
     [SerializeField]
@@ -242,7 +242,7 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
         transform.rotation = direction[tmpNowdirection];
 
         // インターフェースでカメラの方向が変わったことを通知する
-        cameraInterface.CameraDirection(nowDirection);
+        cameraInterface.OnCameraDirection(nowDirection);
     }
 
     /// <summary>

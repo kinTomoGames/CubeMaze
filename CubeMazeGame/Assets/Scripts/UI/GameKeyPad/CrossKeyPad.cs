@@ -12,16 +12,16 @@ public interface ICrossKeyPad
 public class CrossKeyPad : MonoBehaviour
 {
     [SerializeField]
-    private CameraFollow cameraFollow;
+    private CameraFollow cameraFollow = default;
 
     [SerializeField]
-    private Button rightButton;
+    private Button rightButton = default;
 
     [SerializeField]
-    private Button leftButton;
+    private Button leftButton = default;
 
     [SerializeField]
-    private Button backButton;
+    private Button backButton = default;
 
     // 十字キーインターフェース
     private ICrossKeyPad crossKeyPadInterface;

@@ -4,10 +4,10 @@ using UnityEngine;
 /// <summary>
 /// プレイヤー設定
 /// </summary>
-public class Player : MonoBehaviour, ICamera
+public class Player : MonoBehaviour, ICamera, ILongButton
 {
     [SerializeField]
-    private CameraFollow cameraFollow;
+    private CameraFollow cameraFollow = default;
 
     // 現在のプレイヤーポジション
     private Vector3 newPos = default;
@@ -32,21 +32,11 @@ public class Player : MonoBehaviour, ICamera
 
     void Update()
     {
-        if (Input.GetKey(KeyCode.L))
+        if (isForwardPlayer || Input.GetKey(KeyCode.L))
         {
             // 前進する
-            isForwardPlayer = true;
-
             Forword();
-        } else
-        {
-            isForwardPlayer = false;
         }
-    }
-
-    private void OnClick()
-    {
-        Forword();
     }
 
     /// <summary>
@@ -83,10 +73,19 @@ public class Player : MonoBehaviour, ICamera
     /// カメラ方向が変更された時にコールバック
     /// </summary>
     /// <param name="direction">カメラ方向</param>
-    public void CameraDirection(Direction direction)
+    public void OnCameraDirection(Direction direction)
     {
         // プレイヤーを回転させる
         SetPlayerRotation(direction);
+    }
+
+    /// <summary>
+    /// 前進ボタンのロングクリックハンドリングコールバック
+    /// </summary>
+    /// <param name="isClicking">ロングクリック時、true</param>
+    public void OnLongClick(bool isClicking)
+    {
+        isForwardPlayer = isClicking;
     }
 
     /// <summary>
