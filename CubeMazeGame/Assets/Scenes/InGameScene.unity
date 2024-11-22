@@ -496,11 +496,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 2
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -1420,6 +1420,10 @@ PrefabInstance:
       value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 3477909231137973843, guid: 80da67f2ef8017d478bc4a42a75197b1, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3477909231137973843, guid: 80da67f2ef8017d478bc4a42a75197b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -1429,7 +1433,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3477909231137973843, guid: 80da67f2ef8017d478bc4a42a75197b1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9
+      value: 9.5
       objectReference: {fileID: 0}
     - target: {fileID: 3477909231137973843, guid: 80da67f2ef8017d478bc4a42a75197b1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1478,6 +1482,7 @@ GameObject:
   - component: {fileID: 2140319890}
   - component: {fileID: 2140319889}
   - component: {fileID: 2140319888}
+  - component: {fileID: 2140319894}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1498,6 +1503,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cameraFollow: {fileID: 963194229}
+  collisionWall: {fileID: 2140319894}
+  playerSpeed: 0.08
 --- !u!54 &2140319889
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1524,7 +1531,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!65 &2140319890
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1611,6 +1618,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2140319894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2140319887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c53bfa87c7d6c1349bc29e66771d608f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cameraFollow: {fileID: 963194229}
 --- !u!1001 &961412143340742257
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -9,6 +9,12 @@ public class Player : MonoBehaviour, ICamera, ILongButton
     [SerializeField]
     private CameraFollow cameraFollow = default;
 
+    [SerializeField]
+    private CollisionWall collisionWall = default;
+
+    [SerializeField]
+    private float playerSpeed = 0.02f;
+
     // 現在のプレイヤーポジション
     private Vector3 newPos = default;
 
@@ -17,6 +23,9 @@ public class Player : MonoBehaviour, ICamera, ILongButton
 
     // プレイヤーが移動中かどうか
     private bool isForwardPlayer = false;
+
+    // 壁にぶつかったかどうか
+    private bool isCollisionWall = false;
 
     public bool GetisForwardPlayer()
     {
@@ -44,25 +53,30 @@ public class Player : MonoBehaviour, ICamera, ILongButton
     /// </summary>
     private void Forword()
     {
+        if (isCollisionWall || collisionWall.GetIsCollisionWall())
+        {
+            // 壁に衝突している場合は進行しない
+            return;
+        }
         Vector3 pos = transform.position;
 
         switch (nowDirection)
         {
             case Direction.Forward:
                 // 前
-                newPos = new Vector3(pos.x, pos.y, pos.z + 0.02f);
+                newPos = new Vector3(pos.x, pos.y, pos.z + playerSpeed);
                 break;
             case Direction.Back:
                 // 後ろ
-                newPos = new Vector3(pos.x, pos.y, pos.z - 0.02f);
+                newPos = new Vector3(pos.x, pos.y, pos.z - playerSpeed);
                 break;
             case Direction.Left:
                 // 右
-                newPos = new Vector3(pos.x - 0.02f, pos.y, pos.z);
+                newPos = new Vector3(pos.x - playerSpeed, pos.y, pos.z);
                 break;
             case Direction.Right:
                 // 左
-                newPos = new Vector3(pos.x + 0.02f, pos.y, pos.z);
+                newPos = new Vector3(pos.x + playerSpeed, pos.y, pos.z);
                 break;
         }
 
@@ -96,6 +110,9 @@ public class Player : MonoBehaviour, ICamera, ILongButton
     {
         // プレイヤーを回転
         transform.rotation = cameraFollow.direction[tmpNowDirection];
+
+        // 壁に衝突している方向かどうかのチェック
+        isCollisionWall = collisionWall.CheckDirectionOfCtDirection(tmpNowDirection);
 
         nowDirection = tmpNowDirection;
     }

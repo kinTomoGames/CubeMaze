@@ -202,7 +202,7 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
     /// Note::デフォルト値に入るとバグる
     /// </summary>
     /// <returns>現在の方向</returns>
-    private Direction GetNowDirection()
+    public Direction GetNowDirection()
     {
         Quaternion nowDirection = transform.rotation;
 
