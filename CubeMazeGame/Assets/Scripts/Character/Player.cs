@@ -9,8 +9,8 @@ public class Player : MonoBehaviour, ICamera, ILongButton
     [SerializeField]
     private CameraFollow cameraFollow = default;
 
-    // 現在のプレイヤーポジション
-    private Vector3 newPos = default;
+    [SerializeField]
+    private float speed = 5f;
 
     // 現在方向の初期化
     private Direction nowDirection = Direction.Forward;
@@ -21,13 +21,6 @@ public class Player : MonoBehaviour, ICamera, ILongButton
     public bool GetisForwardPlayer()
     {
         return isForwardPlayer;
-    }
-
-    void Start()
-    {
-        Vector3 pos = transform.position;
-        // 前進する移動処理のデフォルト
-        newPos = new Vector3(pos.x, pos.y, pos.z + 0.02f);
     }
 
     void Update()
@@ -50,23 +43,23 @@ public class Player : MonoBehaviour, ICamera, ILongButton
         {
             case Direction.Forward:
                 // 前
-                newPos = new Vector3(pos.x, pos.y, pos.z + 0.02f);
+                pos.z += speed * Time.deltaTime;
                 break;
             case Direction.Back:
                 // 後ろ
-                newPos = new Vector3(pos.x, pos.y, pos.z - 0.02f);
+                pos.z -= speed * Time.deltaTime;
                 break;
             case Direction.Left:
-                // 右
-                newPos = new Vector3(pos.x - 0.02f, pos.y, pos.z);
+                // 左
+                pos.x -= speed * Time.deltaTime;
                 break;
             case Direction.Right:
-                // 左
-                newPos = new Vector3(pos.x + 0.02f, pos.y, pos.z);
+                // 右
+                pos.x += speed * Time.deltaTime;
                 break;
         }
 
-        transform.position = newPos;
+        transform.position = pos;
     }
 
     /// <summary>
