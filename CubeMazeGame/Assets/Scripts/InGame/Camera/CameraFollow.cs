@@ -11,6 +11,9 @@ public interface ICamera
 /// </summary>
 public class CameraFollow : MonoBehaviour, ICrossKeyPad
 {
+    [SerializeField]
+    private InGameManager gameManager = default;
+
     // プレイヤーオブジェクト
     [SerializeField]
     private Player player = default;
@@ -68,6 +71,12 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
 
     void Update()
     {
+        if (!gameManager.IsStart || gameManager.IsGoal)
+        {
+            // スタート前またはゴール後は何もしない
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.W))
         {
             // 前進のキーは廃止なので何もしなくてよい
@@ -94,6 +103,12 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
 
     private void LateUpdate()
     {
+        if (!gameManager.IsStart || gameManager.IsGoal)
+        {
+            // スタート前またはゴール後は何もしない
+            return;
+        }
+
         // 前進か後退かで距離間隔を設定
         Vector3 distance = default;
 
@@ -114,7 +129,7 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
         }
 
         // アニメーションのスピードを設定
-        float animationSpeed = player.GetisForwardPlayer() ? Time.deltaTime * followSpeed : Time.deltaTime * rotationSpeed;
+        float animationSpeed = player.IsForwardPlayer ? Time.deltaTime * followSpeed : Time.deltaTime * rotationSpeed;
 
         // 線形補間関数によるカメラの移動
         transform.position = Vector3.Lerp(this.transform.position, distance, animationSpeed);
@@ -262,6 +277,11 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
 
     public void OnClick(Direction direction)
     {
+        if (!gameManager.IsStart || gameManager.IsGoal)
+        {
+            // スタート前またはゴール後は何もしない
+            return;
+        }
         // カメラの回転処理開始
         RotateCameraProcess(direction);
     }

@@ -1,7 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Goal : MonoBehaviour
@@ -9,12 +5,8 @@ public class Goal : MonoBehaviour
     [SerializeField]
     private GameObject goalGround = default;
 
-    private bool isGoal = false;
-
-    public bool GetIsGoal()
-    {
-        return isGoal;
-    }
+    [SerializeField]
+    private InGameManager gameManager = default;
 
     void OnCollisionEnter(Collision collision)
     {
@@ -23,7 +15,7 @@ public class Goal : MonoBehaviour
             // クリアした場合、ゴールテキストを表示させる
             goalGround.SetActive(true);
 
-            isGoal = true;
+            gameManager.IsGoal = true;
         }
     }
 }

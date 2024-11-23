@@ -8,7 +8,7 @@ using UnityEngine;
 public class Player : MonoBehaviour, ICamera, ILongButton
 {
     [SerializeField]
-    private Goal goalInstance = default;
+    private InGameManager gameManager = default;
 
     [SerializeField]
     private float speed = 5f;
@@ -34,10 +34,7 @@ public class Player : MonoBehaviour, ICamera, ILongButton
     // プレイヤーが移動中かどうか
     private bool isForwardPlayer = false;
 
-    public bool GetisForwardPlayer()
-    {
-        return isForwardPlayer;
-    }
+    public bool IsForwardPlayer { get { return isForwardPlayer; } }
 
     void Start()
     {
@@ -47,7 +44,12 @@ public class Player : MonoBehaviour, ICamera, ILongButton
 
     void Update()
     {
-        if (goalInstance.GetIsGoal())
+        if (!gameManager.IsStart)
+        {
+            // スタートしていない場合
+            return;
+        }
+        if (gameManager.IsGoal)
         {
             // ゴールした場合は1秒前進する
             GoalForward();
@@ -72,9 +74,18 @@ public class Player : MonoBehaviour, ICamera, ILongButton
 
             if (timer >= 1.0f)
             {
-                // 0.5秒経過した場合
-                timer = 1.0f; // タイマーをリセット
-                isFinish = true;
+                // 1秒経過した場合
+                if (timer >= 5.0f)
+                {
+                    // 5秒経過した場合
+                    // タイマーをリセット
+                    timer = 0.0f;
+
+                    isFinish = true;
+
+                    // ゲームマネージャーに終了を通達
+                    gameManager.OnFinishGame();
+                }
             }
             else
             {
