@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -14,6 +15,15 @@ public class Player : MonoBehaviour, ICamera, ILongButton
 
     // 現在方向の初期化
     private Direction nowDirection = Direction.Forward;
+
+    // 方向を定義する
+    public Dictionary<Direction, Quaternion> playerDirection = new Dictionary<Direction, Quaternion>
+        {
+            { Direction.Forward, new Quaternion(0.0f, 0.0f, 0.0f, 1.0f) },
+            { Direction.Back, new Quaternion(0.0f, 1f, 0.0f, 0.0f) },
+            { Direction.Right, new Quaternion(0.0f, 0.7071068f, 0.0f, 0.7071068f) },
+            { Direction.Left, new Quaternion(0.0f, -0.7071068f, 0.0f, 0.7071068f) }
+        };
 
     // プレイヤーが移動中かどうか
     private bool isForwardPlayer = false;
@@ -88,7 +98,7 @@ public class Player : MonoBehaviour, ICamera, ILongButton
     private void SetPlayerRotation(Direction tmpNowDirection)
     {
         // プレイヤーを回転
-        transform.rotation = cameraFollow.direction[tmpNowDirection];
+        transform.rotation = playerDirection[tmpNowDirection];
 
         nowDirection = tmpNowDirection;
     }

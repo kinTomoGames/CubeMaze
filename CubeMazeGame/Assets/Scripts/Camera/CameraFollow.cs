@@ -42,12 +42,12 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
     private Direction nowDirection = Direction.Forward;
 
     // 方向を定義する
-    public Dictionary<Direction, Quaternion> direction = new Dictionary<Direction, Quaternion>
+    public Dictionary<Direction, Quaternion> cameraDirection = new Dictionary<Direction, Quaternion>
         {
-            { Direction.Forward, new Quaternion(0.0f, 0.0f, 0.0f, 1.0f) },
-            { Direction.Back, new Quaternion(0.0f, 1f, 0.0f, 0.0f) },
-            { Direction.Right, new Quaternion(0.0f, 0.7071068f, 0.0f, 0.7071068f) },
-            { Direction.Left, new Quaternion(0.0f, -0.7071068f, 0.0f, 0.7071068f) }
+            { Direction.Forward, new Quaternion(0.18911f, 0.00000f, 0.00000f, 0.98196f) },
+            { Direction.Back, new Quaternion(0.00000f, 0.98196f, -0.18911f, 0.00000f) },
+            { Direction.Right, new Quaternion(0.13372f, 0.69435f, -0.13372f, 0.69435f) },
+            { Direction.Left, new Quaternion(0.13372f, -0.69435f, 0.13372f, 0.69435f) }
         };
 
     void Start()
@@ -115,6 +115,8 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
 
         // アニメーションのスピードを設定
         float animationSpeed = player.GetisForwardPlayer() ? Time.deltaTime * followSpeed : Time.deltaTime * rotationSpeed;
+
+        Debug.Log(animationSpeed);
 
         // 線形補間関数によるカメラの移動
         transform.position = Vector3.Lerp(this.transform.position, distance, animationSpeed);
@@ -206,22 +208,22 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
     {
         Quaternion nowDirection = transform.rotation;
 
-        if (AreQuaternionsEqual(nowDirection, direction[Direction.Forward]))
+        if (AreQuaternionsEqual(nowDirection, cameraDirection[Direction.Forward]))
         {
             // 前方向
             return Direction.Forward;
         }
-        else if (AreQuaternionsEqual(nowDirection, direction[Direction.Back]))
+        else if (AreQuaternionsEqual(nowDirection, cameraDirection[Direction.Back]))
         {
             // 後ろ方向
             return Direction.Back;
         }
-        else if (AreQuaternionsEqual(nowDirection, direction[Direction.Right]))
+        else if (AreQuaternionsEqual(nowDirection, cameraDirection[Direction.Right]))
         {
             // 右方向
             return Direction.Right;
         }
-        else if (AreQuaternionsEqual(nowDirection, direction[Direction.Left]))
+        else if (AreQuaternionsEqual(nowDirection, cameraDirection[Direction.Left]))
         {
             // 左方向
             return Direction.Left;
@@ -239,7 +241,7 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
     private void RotateCamera(Direction tmpNowdirection)
     {
         // プレイヤーを中心にカメラを回転
-        transform.rotation = direction[tmpNowdirection];
+        transform.rotation = cameraDirection[tmpNowdirection];
 
         // インターフェースでカメラの方向が変わったことを通知する
         cameraInterface.OnCameraDirection(nowDirection);
@@ -252,7 +254,7 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
     /// <param name="q2"></param>
     /// <param name="tolerance"></param>
     /// <returns></returns>
-    private bool AreQuaternionsEqual(Quaternion q1, Quaternion q2, float tolerance = 0.0001f)
+    private bool AreQuaternionsEqual(Quaternion q1, Quaternion q2, float tolerance = 0.1f)
     {
         return Mathf.Abs(q1.x - q2.x) < tolerance &&
                Mathf.Abs(q1.y - q2.y) < tolerance &&

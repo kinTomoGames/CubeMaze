@@ -70,3 +70,9 @@ CubeMazeGame/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 # Temporary auto-generated Android Assets
 CubeMazeGame/[Aa]ssets/[Ss]treamingAssets/aa.meta
 CubeMazeGame/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+CubeMazeGame/[Aa]ssets/Cartoon_Texture_Pack/*
+CubeMazeGame/[Aa]ssets/Cartoon_Texture_Pack.meta
+
+CubeMazeGame/[Aa]ssets/SGT3V/*
+CubeMazeGame/[Aa]ssets/SGT3V.meta
