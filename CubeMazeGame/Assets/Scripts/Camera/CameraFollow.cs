@@ -116,8 +116,6 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
         // アニメーションのスピードを設定
         float animationSpeed = player.GetisForwardPlayer() ? Time.deltaTime * followSpeed : Time.deltaTime * rotationSpeed;
 
-        Debug.Log(animationSpeed);
-
         // 線形補間関数によるカメラの移動
         transform.position = Vector3.Lerp(this.transform.position, distance, animationSpeed);
     }
@@ -206,24 +204,24 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
     /// <returns>現在の方向</returns>
     private Direction GetNowDirection()
     {
-        Quaternion nowDirection = transform.rotation;
+        Quaternion direction = transform.rotation;
 
-        if (AreQuaternionsEqual(nowDirection, cameraDirection[Direction.Forward]))
+        if (AreQuaternionsEqual(direction, cameraDirection[Direction.Forward]))
         {
             // 前方向
             return Direction.Forward;
         }
-        else if (AreQuaternionsEqual(nowDirection, cameraDirection[Direction.Back]))
+        else if (AreQuaternionsEqual(direction, cameraDirection[Direction.Back]))
         {
             // 後ろ方向
             return Direction.Back;
         }
-        else if (AreQuaternionsEqual(nowDirection, cameraDirection[Direction.Right]))
+        else if (AreQuaternionsEqual(direction, cameraDirection[Direction.Right]))
         {
             // 右方向
             return Direction.Right;
         }
-        else if (AreQuaternionsEqual(nowDirection, cameraDirection[Direction.Left]))
+        else if (AreQuaternionsEqual(direction, cameraDirection[Direction.Left]))
         {
             // 左方向
             return Direction.Left;
