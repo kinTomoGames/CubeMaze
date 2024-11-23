@@ -8,10 +8,16 @@ using UnityEngine;
 public class Player : MonoBehaviour, ICamera, ILongButton
 {
     [SerializeField]
-    private CameraFollow cameraFollow = default;
+    private Goal goalInstance = default;
 
     [SerializeField]
     private float speed = 5f;
+
+    private float goalSpeed = 0.0f;
+
+    private float timer = 0.0f;
+
+    private bool isFinish = false;
 
     // 現在方向の初期化
     private Direction nowDirection = Direction.Forward;
@@ -33,12 +39,50 @@ public class Player : MonoBehaviour, ICamera, ILongButton
         return isForwardPlayer;
     }
 
+    void Start()
+    {
+        // ゴール後のスピード設定
+        goalSpeed = speed / 2;
+    }
+
     void Update()
     {
+        if (goalInstance.GetIsGoal())
+        {
+            // ゴールした場合は1秒前進する
+            GoalForward();
+            return;
+        }
         if (isForwardPlayer || Input.GetKey(KeyCode.L))
         {
             // 前進する
             Forword();
+        }
+    }
+
+    /// <summary>
+    /// ゴール後の前進
+    /// </summary>
+    private void GoalForward()
+    {
+        if (!isFinish)
+        {
+            // 経過時間を加算
+            timer += Time.deltaTime;
+
+            if (timer >= 1.0f)
+            {
+                // 0.5秒経過した場合
+                timer = 1.0f; // タイマーをリセット
+                isFinish = true;
+            }
+            else
+            {
+                // スピードをゴール後用に設定
+                speed = goalSpeed;
+                // 前進する
+                Forword();
+            }
         }
     }
 
