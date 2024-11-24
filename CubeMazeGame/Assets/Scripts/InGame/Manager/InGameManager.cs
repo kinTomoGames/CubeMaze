@@ -16,7 +16,7 @@ public class InGameManager : MonoBehaviour
 
     public bool IsGoal {
         get { return isGoal; }
-        set { isGoal = value; }
+        set {  isGoal = value; }
     }
 
     void Start()
