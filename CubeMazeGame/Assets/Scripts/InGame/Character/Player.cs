@@ -8,9 +8,6 @@ using UnityEngine;
 public class Player : MonoBehaviour, ICamera, ILongButton
 {
     [SerializeField]
-    private InGameManager gameManager = default;
-
-    [SerializeField]
     private float speed = 5f;
 
     private float goalSpeed = 0.0f;
@@ -18,6 +15,8 @@ public class Player : MonoBehaviour, ICamera, ILongButton
     private float timer = 0.0f;
 
     private bool isFinish = false;
+
+    private InGameManager gameManager = null;
 
     // 現在方向の初期化
     private Direction nowDirection = Direction.Forward;
@@ -36,6 +35,11 @@ public class Player : MonoBehaviour, ICamera, ILongButton
 
     public bool IsForwardPlayer { get { return isForwardPlayer; } }
 
+    public void SetGameManager(InGameManager gm)
+    {
+        gameManager = gm;
+    }
+
     void Start()
     {
         // ゴール後のスピード設定
@@ -44,6 +48,10 @@ public class Player : MonoBehaviour, ICamera, ILongButton
 
     void Update()
     {
+        if (gameManager == null)
+        {
+            return;
+        }
         if (!gameManager.IsStart)
         {
             // スタートしていない場合

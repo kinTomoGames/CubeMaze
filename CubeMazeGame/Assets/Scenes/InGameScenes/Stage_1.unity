@@ -344,6 +344,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4025281844022430, guid: 617ea67b186f8be4bb90d36c26e6171b, type: 3}
   m_PrefabInstance: {fileID: 62254333}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &121971200 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3257281306605305198, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
+  m_PrefabInstance: {fileID: 1884607803}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2d2a53014107e9438fa4f0b0b95c454, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &155607297
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4783,11 +4794,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5504424944536601645, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.4196285
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5504424944536601645, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.20092869
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5504424944536601645, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4821,6 +4832,14 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.1
       objectReference: {fileID: 0}
+    - target: {fileID: 7200834310567146152, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
+      propertyPath: forwardButoon
+      value: 
+      objectReference: {fileID: 121971200}
+    - target: {fileID: 7200834310567146152, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
+      propertyPath: LongButtonComponent
+      value: 
+      objectReference: {fileID: 121971200}
     - target: {fileID: 7920555007679389347, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
       propertyPath: m_LocalScale.x
       value: 4

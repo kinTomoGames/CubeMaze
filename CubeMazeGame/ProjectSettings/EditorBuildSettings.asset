@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/TestGameStart.unity
+    path: Assets/Scenes/Test/TestGameStart.unity
     guid: 90b6b08569fafa941bc728c07448a263
   - enabled: 1
     path: Assets/Scenes/InGameScenes/Stage_1.unity

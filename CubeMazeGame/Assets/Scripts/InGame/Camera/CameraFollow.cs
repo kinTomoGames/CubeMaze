@@ -14,13 +14,12 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
     [SerializeField]
     private InGameManager gameManager = default;
 
-    // プレイヤーオブジェクト
-    [SerializeField]
-    private Player player = default;
-
     // カメラの追従スピード
     [SerializeField]
     private float followSpeed = 1f;
+
+    // プレイヤーオブジェクト
+    private Player player = null;
 
     // カメラの回転スピード
     [SerializeField]
@@ -53,8 +52,10 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
             { Direction.Left, new Quaternion(0.13372f, -0.69435f, 0.13372f, 0.69435f) }
         };
 
-    void Start()
+    public void SetPlayer(Player playerTmp)
     {
+        player = playerTmp;
+
         cameraInterface = player.GetComponent<ICamera>();
 
         // 前進する時のカメラとプレイヤーの初期の距離を指定
@@ -71,6 +72,10 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
 
     void Update()
     {
+        if (player == null)
+        {
+            return;
+        }
         if (!gameManager.IsStart || gameManager.IsGoal)
         {
             // スタート前またはゴール後は何もしない
@@ -103,6 +108,10 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
 
     private void LateUpdate()
     {
+        if (player == null)
+        {
+            return;
+        }
         if (!gameManager.IsStart || gameManager.IsGoal)
         {
             // スタート前またはゴール後は何もしない

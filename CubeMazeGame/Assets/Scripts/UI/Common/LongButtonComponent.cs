@@ -18,8 +18,19 @@ public class LongButtonComponent : MonoBehaviour, IPointerDownHandler, IPointerU
     // ロングボタン用インターフェース
     private ILongButton longButtonInterface;
 
+    public void SetGameObject(GameObject go)
+    {
+        gameObject = go;
+
+        longButtonInterface = gameObject.GetComponent<ILongButton>();
+    }
+
     void Start()
     {
+        if (gameObject == null)
+        {
+            return;
+        }
         longButtonInterface = gameObject.GetComponent<ILongButton>();
     }
 

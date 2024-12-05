@@ -4,11 +4,12 @@ using UnityEngine;
 
 public class MiniMapCamera : MonoBehaviour
 {
-    [SerializeField]
-    private Player player = default;
+    private Player player = null;
 
-    void Start()
+    public void SetPlayer(Player playerTmp)
     {
+        player = playerTmp;
+
         transform.position = new Vector3(
             player.transform.position.x,
             transform.position.y,
@@ -17,6 +18,10 @@ public class MiniMapCamera : MonoBehaviour
 
     void Update()
     {
+        if (player == null)
+        {
+            return;
+        }
         transform.position = new Vector3(
             player.transform.position.x,
             transform.position.y,
