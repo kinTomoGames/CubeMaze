@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Cinemachine;
 using UnityEngine;
 
 public interface ICamera
@@ -11,6 +12,9 @@ public interface ICamera
 /// </summary>
 public class CameraFollow : MonoBehaviour, ICrossKeyPad
 {
+    [SerializeField]
+    private CinemachineVirtualCamera virtualCamera;
+
     [SerializeField]
     private InGameManager gameManager = default;
 
@@ -68,6 +72,9 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
 
         // 左折する時のカメラとプレイヤーの初期の距離を指定
         leftDiff = player.transform.position - this.transform.position - new Vector3(2.5f, 0.0f, 2.5f);
+
+        // VirtualCameraをプレイヤーに向ける対応
+        virtualCamera.LookAt = player.transform;
     }
 
     void Update()

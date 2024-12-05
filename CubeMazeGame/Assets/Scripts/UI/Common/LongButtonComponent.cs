@@ -18,6 +18,10 @@ public class LongButtonComponent : MonoBehaviour, IPointerDownHandler, IPointerU
     // ロングボタン用インターフェース
     private ILongButton longButtonInterface;
 
+    /// <summary>
+    /// GameObjectを設定する(UnityEditorからでも設定可能)
+    /// </summary>
+    /// <param name="go"></param>
     public void SetGameObject(GameObject go)
     {
         gameObject = go;

@@ -2123,6 +2123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56c00e126a123cd43b819e1a010fb607, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  virtualCamera: {fileID: 2434265495779944258}
   gameManager: {fileID: 7200834310567146152}
   followSpeed: 5
   rotationSpeed: 20
