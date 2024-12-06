@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 54190064}
   - component: {fileID: 54190063}
   - component: {fileID: 54190062}
+  - component: {fileID: 54190065}
   m_Layer: 5
   m_Name: CharChangeButton
   m_TagString: Untagged
@@ -242,6 +243,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 54190060}
   m_CullTransparentMesh: 1
+--- !u!114 &54190065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54190060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 10, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &62191797
 GameObject:
   m_ObjectHideFlags: 0
@@ -277,7 +293,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 125, y: -202}
+  m_AnchoredPosition: {x: 125, y: -204.5}
   m_SizeDelta: {x: 59.076916, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &62191799
@@ -426,7 +442,7 @@ GameObject:
   - component: {fileID: 95922797}
   - component: {fileID: 95922798}
   m_Layer: 5
-  m_Name: GameBackground
+  m_Name: MazeGameBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -468,7 +484,7 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 0
+    m_Top: 10
     m_Bottom: 20
   m_ChildAlignment: 4
   m_Spacing: 0
@@ -532,7 +548,7 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 0
+    m_Top: 10
     m_Bottom: 20
   m_ChildAlignment: 4
   m_Spacing: 0
@@ -578,7 +594,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 125, y: -202}
+  m_AnchoredPosition: {x: 125, y: -204.5}
   m_SizeDelta: {x: 147.69229, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &138475274
@@ -648,6 +664,8 @@ GameObject:
   - component: {fileID: 554923481}
   - component: {fileID: 554923483}
   - component: {fileID: 554923482}
+  - component: {fileID: 554923485}
+  - component: {fileID: 554923484}
   m_Layer: 5
   m_Name: Header
   m_TagString: Untagged
@@ -714,6 +732,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 554923480}
   m_CullTransparentMesh: 1
+--- !u!114 &554923484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 554923480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fa1f2f9aa149a7875934241f66a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  view: {fileID: 554923485}
+--- !u!114 &554923485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 554923480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf4b18dbf5ecf5b49b5d3d4d65b468c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelText: {fileID: 80839825}
+  nameText: {fileID: 936131853}
 --- !u!1 &592086000
 GameObject:
   m_ObjectHideFlags: 0
@@ -819,7 +864,7 @@ GameObject:
   - component: {fileID: 667347756}
   - component: {fileID: 667347758}
   m_Layer: 5
-  m_Name: GameButtonText
+  m_Name: MazeGameButtonText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -841,7 +886,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 125, y: -202}
+  m_AnchoredPosition: {x: 125, y: -204.5}
   m_SizeDelta: {x: 59.076916, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &667347756
@@ -912,6 +957,7 @@ GameObject:
   - component: {fileID: 721223317}
   - component: {fileID: 721223316}
   - component: {fileID: 721223315}
+  - component: {fileID: 721223318}
   m_Layer: 5
   m_Name: SettingButton
   m_TagString: Untagged
@@ -1020,6 +1066,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 721223313}
   m_CullTransparentMesh: 1
+--- !u!114 &721223318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 721223313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 10, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &721228805
 GameObject:
   m_ObjectHideFlags: 0
@@ -1229,6 +1290,7 @@ GameObject:
   - component: {fileID: 739629033}
   - component: {fileID: 739629032}
   - component: {fileID: 739629031}
+  - component: {fileID: 739629034}
   m_Layer: 5
   m_Name: CharTrainingButton
   m_TagString: Untagged
@@ -1337,6 +1399,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 739629029}
   m_CullTransparentMesh: 1
+--- !u!114 &739629034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 739629029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 10, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &756113368
 GameObject:
   m_ObjectHideFlags: 0
@@ -1349,8 +1426,9 @@ GameObject:
   - component: {fileID: 756113372}
   - component: {fileID: 756113371}
   - component: {fileID: 756113370}
+  - component: {fileID: 756113373}
   m_Layer: 5
-  m_Name: GameButton
+  m_Name: MazeGameButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1457,6 +1535,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 756113368}
   m_CullTransparentMesh: 1
+--- !u!114 &756113373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756113368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 10, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &917956268
 GameObject:
   m_ObjectHideFlags: 0
@@ -1492,7 +1585,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 125, y: -202}
+  m_AnchoredPosition: {x: 125, y: -204.5}
   m_SizeDelta: {x: 147.69229, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &917956270
@@ -1683,7 +1776,7 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 0
+    m_Top: 10
     m_Bottom: 20
   m_ChildAlignment: 4
   m_Spacing: 0
@@ -1817,11 +1910,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 729828349007334614, guid: cb604475182a4534dac528fca47a7995, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4069318389780038172, guid: cb604475182a4534dac528fca47a7995, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 6676854159011625942, guid: cb604475182a4534dac528fca47a7995, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 7312410512842625229, guid: cb604475182a4534dac528fca47a7995, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2076,6 +2178,8 @@ GameObject:
   - component: {fileID: 1492405239}
   - component: {fileID: 1492405238}
   - component: {fileID: 1492405237}
+  - component: {fileID: 1492405242}
+  - component: {fileID: 1492405241}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2169,6 +2273,35 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1492405241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1492405236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00d9edd292ff70a4fb9087e9699d029a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  view: {fileID: 1492405242}
+--- !u!114 &1492405242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1492405236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd3c942712ae437408f43ec4fb726c88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mazeGameButton: {fileID: 756113370}
+  CharChangeButton: {fileID: 54190062}
+  CharTrainingButton: {fileID: 739629031}
+  SettingButton: {fileID: 721223315}
 --- !u!1 &1594744467
 GameObject:
   m_ObjectHideFlags: 0
@@ -2316,7 +2449,7 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 0
+    m_Top: 10
     m_Bottom: 20
   m_ChildAlignment: 4
   m_Spacing: 0
