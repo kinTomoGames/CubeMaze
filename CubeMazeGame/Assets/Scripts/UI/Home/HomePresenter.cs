@@ -5,7 +5,7 @@ namespace Home
     // HomeViewからHomePresenterに依頼する処理のインターフェース
     public interface IHomeEventDelegate
     {
-
+        public void LoadScene(string sceneName);
     }
 
     public abstract class HomePresenterView : MonoBehaviour
@@ -32,6 +32,13 @@ namespace Home
             view.SetEventDelegate(this);
         }
 
-
+        /// <summary>
+        /// シーン移動する
+        /// </summary>
+        /// <param name="sceneName"></param>
+        public void LoadScene(string sceneName)
+        {
+            SceneLoader.Instance.LoadSceneAsync(sceneName);
+        }
     }
 }

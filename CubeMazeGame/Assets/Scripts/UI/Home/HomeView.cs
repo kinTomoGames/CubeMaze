@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Home
@@ -35,6 +36,7 @@ namespace Home
         private void OnMazeGameButton()
         {
             Debug.Log("–À˜H");
+            homeEventDelegate.LoadScene(OutGameScenes.MazeSelectScene.ToString());
         }
 
         private void OnCharChangeButton()

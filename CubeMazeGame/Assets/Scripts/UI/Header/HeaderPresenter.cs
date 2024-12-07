@@ -8,7 +8,7 @@ namespace Header
     // HeaderViewからHomePresenterに依頼する処理のインターフェース
     public interface IHeaderEventDelegate
     {
-
+        public void LoadScene(string sceneName);
     }
 
     public abstract class HeaderPresenterView : MonoBehaviour
@@ -33,6 +33,15 @@ namespace Header
             view.Init();
             // HeaderViewにインターフェースを渡す
             view.SetEventDelegate(this);
+        }
+
+        /// <summary>
+        /// シーン移動する
+        /// </summary>
+        /// <param name="sceneName"></param>
+        public void LoadScene(string sceneName)
+        {
+            SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
     }
 }

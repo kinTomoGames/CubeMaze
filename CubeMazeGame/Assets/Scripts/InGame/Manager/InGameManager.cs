@@ -65,6 +65,6 @@ public class InGameManager : MonoBehaviour
 
     public void OnFinishGame()
     {
-        SceneManager.LoadScene("TestGameStart");
+        SceneLoader.Instance.LoadSceneAsync(OutGameScenes.HomeScene.ToString());
     }
 }
