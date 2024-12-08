@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d0199c11aa6f514784c5c69cd8378d8, type: 3}
+  m_Name: PlayFabEditorPrefsSO
+  m_EditorClassIdentifier: 
+  DevAccountEmail: yamamoto.tomoya0526@gmail.com
+  DevAccountToken: fdx7s3q11qknugqe1w85pdm4mpwif84p9kc9sbgetkkpi66di3k74jyrk49xcb6qqn484rqz9hpfincbhyyxu9ht4qih6jn7agmxzm9bd4nswha1wni39kprmfm5a544syj9nw179mf7jictijmbbi3re4o3qcbeczpqxfqkjxwwwkf46e3973sumqjwtmagjxahrzrf
+  AadAuthorization: 
+  SelectedStudio: CubeMazeGame
+  SdkPath: Assets/PlayFabSDK
+  EdExPath: 
+  LocalCloudScriptPath: 
+  PanelIsShown: 0
+  curMainMenuIdx: 1
+  curSubMenuIdx: 0
