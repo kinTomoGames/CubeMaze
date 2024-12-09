@@ -18,10 +18,15 @@ namespace Home
         [SerializeField]
         private Button SettingButton = default;
 
+        [SerializeField]
+        private GameObject overView = default;
+
         private IHomeEventDelegate homeEventDelegate;
 
         public override void Init()
         {
+            overView.SetActive(true);
+
             mazeGameButton.onClick.AddListener(OnMazeGameButton);
             CharChangeButton.onClick.AddListener(OnCharChangeButton);
             CharTrainingButton.onClick.AddListener(OnCharTrainingButton);
@@ -35,22 +40,38 @@ namespace Home
 
         private void OnMazeGameButton()
         {
+            if (homeEventDelegate.IsAnimation())
+            {
+                return;
+            }
             Debug.Log("ñ¿òH");
             homeEventDelegate.LoadScene(OutGameScenes.MazeSelectScene.ToString());
         }
 
         private void OnCharChangeButton()
         {
+            if (homeEventDelegate.IsAnimation())
+            {
+                return;
+            }
             Debug.Log("ÉLÉÉÉâïœçX");
         }
 
         private void OnCharTrainingButton()
         {
+            if (homeEventDelegate.IsAnimation())
+            {
+                return;
+            }
             Debug.Log("ÉLÉÉÉâàÁê¨");
         }
 
         private void OnSettingButton()
         {
+            if (homeEventDelegate.IsAnimation())
+            {
+                return;
+            }
             Debug.Log("ê›íË");
         }
     }

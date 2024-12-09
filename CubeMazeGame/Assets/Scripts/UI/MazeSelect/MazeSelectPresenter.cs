@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using AnimationHander;
 using Data;
 using UnityEngine;
 
@@ -12,6 +13,7 @@ namespace MazeSelect
         public void SetSelectedThumbnailIndex(int index);
         public string GetMazeTerrainSpriteName(int dataIndex);
         public int GetLevelCountFromIndex(int dataIndex);
+        public bool IsAnimation();
         public void LoadScene(int dataIndex);
     }
 
@@ -23,16 +25,26 @@ namespace MazeSelect
         public abstract void SetEventDelegate(IMazeSelectEventDelegate eventDelegate);
     }
 
-    public class MazeSelectPresenter : MonoBehaviour, IMazeSelectEventDelegate, IMazeSelectModelEventDelegate
+    public class MazeSelectPresenter : MonoBehaviour, IMazeSelectEventDelegate, IMazeSelectModelEventDelegate, IAnimationHandler
     {
         [SerializeField]
         private MazeSelectView view = default;
 
         private MazeSelectModel model = default;
 
+        [SerializeField]
+        private AnimationHandler hander = default;
+
         private MazeSelectManager manager = default;
 
         private int selectedThumbnailIndex = 0;
+
+        private bool isOverViewAnimation = false;
+
+        public bool IsAnimation()
+        {
+            return isOverViewAnimation;
+        }
 
         public void SetSelectedThumbnailIndex(int index)
         {
@@ -41,6 +53,8 @@ namespace MazeSelect
 
         void Start()
         {
+            isOverViewAnimation = true;
+
             // HeaderViewにインターフェースを渡す
             view.SetEventDelegate(this);
 
@@ -53,6 +67,8 @@ namespace MazeSelect
             model = new MazeSelectModel();
             // Modelへ迷路データ取得依頼
             model.GetMazeData(this);
+
+            hander.SetHandler(this);
         }
 
         /// <summary>
@@ -112,6 +128,14 @@ namespace MazeSelect
             var terrain = manager.GetMazeTerrainFromIndex(dataIndex);
             // 迷路の地形からレベルの最大値を取得する
             return manager.GetLevelCount(terrain);
+        }
+
+        /// <summary>
+        /// OverViewアニメーションの終了イベント
+        /// </summary>
+        public void OnAnimationComplete()
+        {
+            isOverViewAnimation = false;
         }
 
         /// <summary>

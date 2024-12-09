@@ -18,15 +18,15 @@ namespace Header
 
         private IHeaderEventDelegate headerEventDelegate;
 
-        public override void Init()
+        public override void Init(string playerName, int playerLevel)
         {
             // ホーム画面かどうか
             bool isHomeScene = SceneManager.GetActiveScene().name == OutGameScenes.HomeScene.ToString();
-            // ホーム画面の場合、非表示にする
+            // ホーム画面の場合、ホームボタンを非表示にする
             homeButton.gameObject.SetActive(!isHomeScene);
 
-            levelText.text = "Lv. 890";
-            nameText.text = "テストネームです";
+            nameText.text = playerName;
+            levelText.text = "Lv. " + playerLevel;
 
             homeButton.onClick.AddListener(OnHomeButton);
         }

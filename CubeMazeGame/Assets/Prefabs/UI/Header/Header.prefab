@@ -38,7 +38,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: -50}
-  m_SizeDelta: {x: 265, y: 0}
+  m_SizeDelta: {x: 190, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &4936595322001986955
 CanvasRenderer:
@@ -196,7 +196,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u30D7\u30EC\u30A4\u30E4\u30FC\u540D\u30D7\u30EC"
+  m_Text: 
 --- !u!1 &1395221896310584795
 GameObject:
   m_ObjectHideFlags: 0
@@ -209,7 +209,8 @@ GameObject:
   - component: {fileID: 3378437278175590500}
   - component: {fileID: 1160014068319170426}
   - component: {fileID: 1598866692687974067}
-  - component: {fileID: 8469939992548327736}
+  - component: {fileID: 7446017166902904919}
+  - component: {fileID: 4175178808867004880}
   m_Layer: 5
   m_Name: Header
   m_TagString: Untagged
@@ -291,7 +292,7 @@ MonoBehaviour:
   levelText: {fileID: 62394960511449610}
   nameText: {fileID: 7059877676126723639}
   homeButton: {fileID: 1878414265812245592}
---- !u!114 &8469939992548327736
+--- !u!114 &7446017166902904919
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -304,6 +305,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   view: {fileID: 1598866692687974067}
+  model: {fileID: 4175178808867004880}
+--- !u!114 &4175178808867004880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395221896310584795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c0d744afd46b4641ac0f31461950480, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2362773558977073024
 GameObject:
   m_ObjectHideFlags: 0
@@ -382,7 +396,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Lv. 100
+  m_Text: 'Lv. '
 --- !u!1 &2368753790711013465
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,8 +513,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 515, y: -50}
-  m_SizeDelta: {x: 440, y: 0}
+  m_AnchoredPosition: {x: 271.2, y: -50}
+  m_SizeDelta: {x: 102.4, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6313500771984308551
 CanvasRenderer:

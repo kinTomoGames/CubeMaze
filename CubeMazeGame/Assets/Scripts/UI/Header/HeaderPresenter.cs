@@ -14,7 +14,7 @@ namespace Header
     public abstract class HeaderPresenterView : MonoBehaviour
     {
         // HeaderViewの初期化用抽象メソッド
-        public abstract void Init();
+        public abstract void Init(string playerName, int playerLevel);
         // HeaderViewにインターフェースを引継ぎする抽象メソッド
         public abstract void SetEventDelegate(IHeaderEventDelegate eventDelegate);
     }
@@ -27,10 +27,13 @@ namespace Header
         [SerializeField]
         private HeaderModel model = default;
 
+        [SerializeField]
+        private Canvas canvas = default;
+
         void Start()
         {
             // HeaderViewの初期化
-            view.Init();
+            view.Init(model.GetPlayerName(), model.GetPlayerLevel());
             // HeaderViewにインターフェースを渡す
             view.SetEventDelegate(this);
         }

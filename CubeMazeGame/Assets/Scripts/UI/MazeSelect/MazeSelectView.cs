@@ -21,12 +21,17 @@ namespace MazeSelect
         [SerializeField]
         private GameObject levelSelectChildView;
 
+        [SerializeField]
+        private GameObject overView;
+
         private List<GameObject> levelSelectChildren;
 
         private IMazeSelectEventDelegate mazeSelectEventDelegate;
 
         public override void Init(int thumbnailMaxCount, int levelMaxCount)
         {
+            overView.SetActive(true);
+
             // ÉäÉXÉgÇèâä˙âªÇ∑ÇÈ
             levelSelectChildren = new List<GameObject>();
 
@@ -109,6 +114,10 @@ namespace MazeSelect
         /// <param name="level"></param>
         public void OnSelectLevel(int level)
         {
+            if (mazeSelectEventDelegate.IsAnimation())
+            {
+                return;
+            }
             Debug.Log("OnSelectLevel + " + level);
             mazeSelectEventDelegate.LoadScene(level - 1);
         }
