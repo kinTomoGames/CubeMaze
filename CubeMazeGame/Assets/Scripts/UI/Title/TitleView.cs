@@ -21,8 +21,6 @@ namespace Title
         {
             checkImageAnimator.enabled = false;
             checkImageAnimator.gameObject.SetActive(false);
-
-            startButton.onClick.AddListener(OnStartButton);
         }
 
         public override void SetEventDelegate(ITitleEventDelegate eventDelegate)
