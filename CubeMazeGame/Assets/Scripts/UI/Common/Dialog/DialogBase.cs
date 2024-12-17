@@ -3,30 +3,39 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
+/// <summary>
+/// ダイアログの基盤クラス
+/// </summary>
 public class DialogBase : MonoBehaviour
 {
     [SerializeField]
     private TMP_Text title = default;
 
     [SerializeField]
-    private Button button = default;
+    private Button okButton = default;
+
+    [SerializeField]
+    private Button cancelButton = default;
 
     [SerializeField]
     private Animator animator = default;
 
-    protected void Init(string title, UnityAction buttonCallback)
+    protected void Init(string title, UnityAction okButtonCallback, UnityAction cancelButtonCallback)
     {
         if (animator != null)
             animator.enabled = false;
 
-        // タイトル設定
-        this.title.text = title;
+        if (title != null)
+            // タイトル設定
+            this.title.text = title;
 
         // ボタンクリックハンドリング登録
-        button.onClick.AddListener(buttonCallback);
+        okButton?.onClick.AddListener(okButtonCallback);
+        // キャンセルボタンはOptionなのでこちらで管理する
+        cancelButton?.onClick.AddListener(cancelButtonCallback);
     }
 
-    void Start()
+    void OnEnable()
     {
         if (animator != null)
             animator.enabled = true;

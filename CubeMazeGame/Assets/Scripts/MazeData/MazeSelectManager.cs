@@ -95,5 +95,23 @@ namespace Data
         {
             return dataList[selectedThumbnailIndex].mazeDataList[levelIndex].sceneName;
         }
+
+        /// <summary>
+        /// 迷路の地形表示用テキストを取得する
+        /// </summary>
+        /// <param name="terrain"></param>
+        /// <returns></returns>
+        public string GetMazeTextName(MazeTerrain terrain)
+        {
+            switch (terrain)
+            {
+                case MazeTerrain.RedBrick:
+                    return "赤レンガ";
+                case MazeTerrain.WhiteBrick:
+                    return "白レンガ";
+                default:
+                    return "";
+            }
+        }
     }
 }

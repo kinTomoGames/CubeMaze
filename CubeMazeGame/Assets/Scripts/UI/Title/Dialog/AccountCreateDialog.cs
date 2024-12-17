@@ -17,7 +17,7 @@ namespace Title
         public void Init(IAccountCreateDialog loginDialogDelegate)
         {
             // ダイアログ基盤の初期化
-            this.Init("アカウント作成", OnLoginButton);
+            this.Init("アカウント作成", OnLoginButton, OnCancelButton);
 
             this.accountCreateDialogDelegate = loginDialogDelegate;
         }
@@ -28,5 +28,10 @@ namespace Title
 
             accountCreateDialogDelegate.OnAccountCreateButton(name);
         }
+
+        /// <summary>
+        /// キャンセルボタンは使用しないので何もしない
+        /// </summary>
+        private void OnCancelButton() { }
     }
 }

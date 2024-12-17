@@ -1274,7 +1274,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   title: {fileID: 941216735}
-  button: {fileID: 1710958239}
+  okButton: {fileID: 1710958239}
+  cancelButton: {fileID: 0}
   animator: {fileID: 1401590686}
   nameInputField: {fileID: 594870096}
 --- !u!1 &1413918814 stripped
@@ -1776,6 +1777,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 54.16
       objectReference: {fileID: 0}
+    - target: {fileID: 4117547917023972862, guid: 2c3cfa9e27b92964bb60a19709a98eb7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4400500361271626509, guid: 2c3cfa9e27b92964bb60a19709a98eb7, type: 3}
       propertyPath: m_Name
       value: AccountCreateDialog
@@ -1797,7 +1802,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 873710380761185357, guid: 2c3cfa9e27b92964bb60a19709a98eb7, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8598382390656031259, guid: 2c3cfa9e27b92964bb60a19709a98eb7, type: 3}
       insertIndex: 1

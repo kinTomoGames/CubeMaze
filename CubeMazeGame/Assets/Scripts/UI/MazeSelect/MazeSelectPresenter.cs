@@ -14,6 +14,7 @@ namespace MazeSelect
         public string GetMazeTerrainSpriteName(int dataIndex);
         public int GetLevelCountFromIndex(int dataIndex);
         public bool IsAnimation();
+        public void SelectMaze(int dataIndex);
         public void LoadScene(int dataIndex);
     }
 
@@ -25,7 +26,7 @@ namespace MazeSelect
         public abstract void SetEventDelegate(IMazeSelectEventDelegate eventDelegate);
     }
 
-    public class MazeSelectPresenter : MonoBehaviour, IMazeSelectEventDelegate, IMazeSelectModelEventDelegate, IAnimationHandler
+    public class MazeSelectPresenter : MonoBehaviour, IMazeSelectEventDelegate, IMazeSelectModelEventDelegate, IAnimationHandler, IMazeSelectInfoDialogDelegate
     {
         [SerializeField]
         private MazeSelectView view = default;
@@ -34,10 +35,16 @@ namespace MazeSelect
         private AnimationHandler hander = default;
 
         [SerializeField]
-        private GameObject overView;
+        private GameObject overView = default;
 
         [SerializeField]
-        private GameObject loadingView;
+        private GameObject loadingView = default;
+
+        [SerializeField]
+        private MazeSelectInfoDialog mazeSelectInfoDialog = default;
+
+        [SerializeField]
+        private GameObject mazeSelectInfoDialogGameObject = default;
 
         private MazeSelectModel model = default;
 
@@ -59,6 +66,9 @@ namespace MazeSelect
 
         void Start()
         {
+            // 選択ダイアログの非表示
+            mazeSelectInfoDialogGameObject.SetActive(false);
+
             // ロード画面の表示
             loadingView.SetActive(true);
 
@@ -153,12 +163,50 @@ namespace MazeSelect
         }
 
         /// <summary>
+        /// 迷路を選択した場合
+        /// </summary>
+        /// <param name="dataIndex"></param>
+        public void SelectMaze(int dataIndex)
+        {
+            // データインデックスから迷路の地形を取得する
+            var terrain = manager.GetMazeTerrainFromIndex(selectedThumbnailIndex);
+
+            // 地形から地形表示用テキストを取得する
+            var terrainText = manager.GetMazeTextName(terrain);
+
+            //manager
+            mazeSelectInfoDialog.Init(this, terrain, terrainText, dataIndex);
+
+            // 選択ダイアログの非表示
+            mazeSelectInfoDialogGameObject.SetActive(true);
+        }
+
+        /// <summary>
+        /// 選択ダイアログのボタンクリックハンドリング
+        /// </summary>
+        /// <param name="isOk"></param>
+        public void OnClickDialogButton(bool isOk, int dataIndex)
+        {
+            if (!isOk)
+            {
+                // キャンセルの場合、ダイアログを非表示にする
+                mazeSelectInfoDialogGameObject.SetActive(false);
+                return;
+            }
+            // OKの場合、シーン移動
+            LoadScene(dataIndex);
+        }
+
+        /// <summary>
         /// シーン移動する
         /// </summary>
         /// <param name="dataIndex"></param>
         public void LoadScene(int dataIndex)
         {
+            // シーン名を取得する
             var sceneName = manager.GetMazeSceneName(selectedThumbnailIndex, dataIndex);
+
+            // シーン移動
             SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
     }

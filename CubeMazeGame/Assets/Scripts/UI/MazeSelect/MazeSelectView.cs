@@ -113,8 +113,8 @@ namespace MazeSelect
             {
                 return;
             }
-            Debug.Log("OnSelectLevel + " + level);
-            mazeSelectEventDelegate.LoadScene(level - 1);
+            Debug.Log("OnSelectLevel: " + level);
+            mazeSelectEventDelegate.SelectMaze(level - 1);
         }
     }
 }

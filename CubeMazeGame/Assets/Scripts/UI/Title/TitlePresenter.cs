@@ -49,9 +49,9 @@ namespace Title
             accountCreateDialog.Init(this);
 
             // コルーチンの起動
-            StartCoroutine(DelayCoroutine(2, () =>
+            StartCoroutine(DelayCoroutine(1, () =>
             {
-                // 3秒後にここの処理が実行される
+                // 1秒後にここの処理が実行される
                 titleView.SetStartButton();
             }));
         }
