@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Title
 {
@@ -10,21 +7,19 @@ namespace Title
     {
         void OnAccountCreateButton(string name);
     }
-    public class AccountCreateDialog : MonoBehaviour
+    public class AccountCreateDialog : DialogBase
     {
         [SerializeField]
         private TMP_InputField nameInputField = default;
-
-        [SerializeField]
-        private Button accountCreateButton = default;
 
         private IAccountCreateDialog accountCreateDialogDelegate;
 
         public void Init(IAccountCreateDialog loginDialogDelegate)
         {
-            this.accountCreateDialogDelegate = loginDialogDelegate;
+            // ダイアログ基盤の初期化
+            this.Init("アカウント作成", OnLoginButton);
 
-            accountCreateButton.onClick.AddListener(OnLoginButton);
+            this.accountCreateDialogDelegate = loginDialogDelegate;
         }
 
         private void OnLoginButton()

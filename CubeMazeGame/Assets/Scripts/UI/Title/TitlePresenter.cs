@@ -30,6 +30,9 @@ namespace Title
         private TitleModel titleModel = default;
 
         [SerializeField]
+        private GameObject dialog = default;
+
+        [SerializeField]
         private AccountCreateDialog accountCreateDialog = default;
 
         [SerializeField]
@@ -45,7 +48,7 @@ namespace Title
             titleView.Init();
             titleView.SetEventDelegate(this);
 
-            accountCreateDialog.gameObject.SetActive(false);
+            dialog.gameObject.SetActive(false);
             accountCreateDialogAnimator.enabled = false;
             accountCreateDialog.Init(this);
 
@@ -75,7 +78,7 @@ namespace Title
             {
                 // アカウントを新規作成する場合
                 // アカウント作成ダイアログを表示させる
-                accountCreateDialog.gameObject.SetActive(true);
+                dialog.gameObject.SetActive(true);
                 accountCreateDialogAnimator.enabled = true;
             }
             else
@@ -107,7 +110,7 @@ namespace Title
                 return;
             }
             // TODO:: 失敗した時の処理
-            accountCreateDialog.gameObject.SetActive(false);
+            dialog.gameObject.SetActive(false);
         }
 
         public void LoadScene(string sceneName)
