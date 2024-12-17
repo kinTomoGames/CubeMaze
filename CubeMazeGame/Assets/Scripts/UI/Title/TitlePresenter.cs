@@ -70,7 +70,7 @@ namespace Title
 
         public void OnStartButton()
         {
-            if (!titleModel.IsCreateAccount())
+            if (titleModel.IsCreateAccount())
             {
                 // アカウントを新規作成する場合
                 // アカウント作成ダイアログを表示させる
