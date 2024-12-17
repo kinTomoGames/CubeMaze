@@ -18,9 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/InGameScenes/Stage_1.unity
     guid: 8cf54e661a48e6c4b88ecb8f72e67e11
   - enabled: 1
-    path: Assets/Scenes/InGameScenes/Stage_3.unity
+    path: Assets/Scenes/InGameScenes/White_Brick_Stage_3.unity
     guid: 7bb251c1bfa9ca54ab045003b1fc34f2
   - enabled: 1
-    path: Assets/Scenes/InGameScenes/Stage_2.unity
+    path: Assets/Scenes/InGameScenes/Red_Brick_Stage_2.unity
     guid: 1ae72cce622caf74e8c0cc3863251b8d
   m_configObjects: {}

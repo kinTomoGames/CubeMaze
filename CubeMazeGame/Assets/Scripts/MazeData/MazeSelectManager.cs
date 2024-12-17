@@ -32,7 +32,7 @@ namespace Data
                 // リストに複数ある場合、重複チェックする
                 for (int index = 0; index < dataList.Count; index++)
                 {
-                    if (dataList[index].mazeTerrain == data.mazeTerrain)
+                    if (dataList[index].mazeTerrain == data.terrain)
                     {
                         // 同じ地形が既にリストにある場合
                         dataList[index].mazeDataList.Add(data);
@@ -42,7 +42,7 @@ namespace Data
             }
             // 初回の場合または地形データがまだない場合
             // 地形データをセットして迷路選択データを新規作成
-            MazeSelectData mazeSelectData = new MazeSelectData(data.mazeTerrain);
+            MazeSelectData mazeSelectData = new MazeSelectData(data.terrain);
             // 迷路データを追加
             mazeSelectData.mazeDataList.Add(data);
 
@@ -93,7 +93,7 @@ namespace Data
         /// <returns></returns>
         public string GetMazeSceneName(int selectedThumbnailIndex, int levelIndex)
         {
-            return dataList[selectedThumbnailIndex].mazeDataList[levelIndex].mazeSceneName;
+            return dataList[selectedThumbnailIndex].mazeDataList[levelIndex].sceneName;
         }
     }
 }

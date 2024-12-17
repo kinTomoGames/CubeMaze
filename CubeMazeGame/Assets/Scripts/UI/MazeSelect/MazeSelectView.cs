@@ -21,17 +21,12 @@ namespace MazeSelect
         [SerializeField]
         private GameObject levelSelectChildView;
 
-        [SerializeField]
-        private GameObject overView;
-
         private List<GameObject> levelSelectChildren;
 
         private IMazeSelectEventDelegate mazeSelectEventDelegate;
 
         public override void Init(int thumbnailMaxCount, int levelMaxCount)
         {
-            overView.SetActive(true);
-
             // ƒŠƒXƒg‚ğ‰Šú‰»‚·‚é
             levelSelectChildren = new List<GameObject>();
 

@@ -30,10 +30,16 @@ namespace MazeSelect
         [SerializeField]
         private MazeSelectView view = default;
 
-        private MazeSelectModel model = default;
-
         [SerializeField]
         private AnimationHandler hander = default;
+
+        [SerializeField]
+        private GameObject overView;
+
+        [SerializeField]
+        private GameObject loadingView;
+
+        private MazeSelectModel model = default;
 
         private MazeSelectManager manager = default;
 
@@ -53,7 +59,8 @@ namespace MazeSelect
 
         void Start()
         {
-            isOverViewAnimation = true;
+            // ロード画面の表示
+            loadingView.SetActive(true);
 
             // HeaderViewにインターフェースを渡す
             view.SetEventDelegate(this);
@@ -96,6 +103,13 @@ namespace MazeSelect
 
             // MazeSelectViewの初期化
             view.Init(thumbnailMaxCount, levelMaxCount);
+
+            // overViewのアニメーション開始
+            overView.SetActive(true);
+            isOverViewAnimation = true;
+
+            // ロード画面の非表示
+            loadingView.SetActive(false);
         }
 
         /// <summary>

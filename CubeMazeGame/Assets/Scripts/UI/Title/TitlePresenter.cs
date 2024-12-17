@@ -24,19 +24,24 @@ namespace Title
     public class TitlePresenter : MonoBehaviour, ITitleEventDelegate, IAccountCreateDialog
     {
         [SerializeField]
-        private TitleView titleView;
+        private TitleView titleView = default;
 
         [SerializeField]
-        private TitleModel titleModel;
+        private TitleModel titleModel = default;
 
         [SerializeField]
-        private AccountCreateDialog accountCreateDialog;
+        private AccountCreateDialog accountCreateDialog = default;
 
         [SerializeField]
-        private Animator accountCreateDialogAnimator;
+        private Animator accountCreateDialogAnimator = default;
+
+        [SerializeField]
+        private GameObject loadingScreen = default;
 
         void Start()
         {
+            loadingScreen.SetActive(false);
+
             titleView.Init();
             titleView.SetEventDelegate(this);
 
@@ -76,12 +81,20 @@ namespace Title
             else
             {
                 // 既にアカウントがある場合、ログインを行う
-                titleModel.LoginApiProcess(OnResultLoginProcess);
+                LoginProcess();
             }
         }
 
         public void OnAccountCreateButton(string name)
         {
+            LoginProcess(name);
+        }
+
+        private void LoginProcess(string name = "")
+        {
+            // ロード画面を表示
+            loadingScreen.SetActive(true);
+
             titleModel.LoginApiProcess(OnResultLoginProcess, name);
         }
 

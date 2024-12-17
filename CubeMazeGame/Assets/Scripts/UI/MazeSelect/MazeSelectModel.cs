@@ -9,16 +9,20 @@ namespace MazeSelect
     {
         public void OnMazeData(List<MazeData> mazeData);
     }
+
     public class MazeSelectModel
     {
+        private IMazeSelectModelEventDelegate eventDelegate;
 
         public void GetMazeData(IMazeSelectModelEventDelegate eventDelegate)
         {
-            List<MazeData> data = new List<MazeData>();
+            this.eventDelegate = eventDelegate;
 
-            data.Add(new MazeData(1, "Stage_2", MazeTerrain.RedBrick));
-            data.Add(new MazeData(2, "Stage_3", MazeTerrain.WhiteBrick));
+            MazeDataManager.LoadData(OnLoadData);
+        }
 
+        private void OnLoadData(List<MazeData> data)
+        {
             eventDelegate.OnMazeData(data);
         }
     }

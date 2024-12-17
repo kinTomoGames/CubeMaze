@@ -62,6 +62,7 @@ namespace Title
             else
             {
                 Debug.Log("Login Success");
+                // 迷路データをロードする
                 callback.Invoke(true);
             }
         }
@@ -111,6 +112,7 @@ namespace Title
             SavePlayerName();
             SavePlayerLevel();
 
+            // 迷路データをロードする
             callback.Invoke(true);
         }
 
