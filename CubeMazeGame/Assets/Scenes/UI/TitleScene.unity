@@ -1275,6 +1275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: {fileID: 941216735}
   button: {fileID: 1710958239}
+  animator: {fileID: 1401590686}
   nameInputField: {fileID: 594870096}
 --- !u!1 &1413918814 stripped
 GameObject:
@@ -1311,7 +1312,6 @@ MonoBehaviour:
   titleModel: {fileID: 1413918820}
   dialog: {fileID: 133498580}
   accountCreateDialog: {fileID: 1401590687}
-  accountCreateDialogAnimator: {fileID: 1401590686}
   loadingScreen: {fileID: 97895001}
 --- !u!114 &1413918820
 MonoBehaviour:

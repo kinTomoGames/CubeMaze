@@ -36,9 +36,6 @@ namespace Title
         private AccountCreateDialog accountCreateDialog = default;
 
         [SerializeField]
-        private Animator accountCreateDialogAnimator = default;
-
-        [SerializeField]
         private GameObject loadingScreen = default;
 
         void Start()
@@ -49,7 +46,6 @@ namespace Title
             titleView.SetEventDelegate(this);
 
             dialog.gameObject.SetActive(false);
-            accountCreateDialogAnimator.enabled = false;
             accountCreateDialog.Init(this);
 
             // コルーチンの起動
@@ -74,12 +70,11 @@ namespace Title
 
         public void OnStartButton()
         {
-            if (titleModel.IsCreateAccount())
+            if (!titleModel.IsCreateAccount())
             {
                 // アカウントを新規作成する場合
                 // アカウント作成ダイアログを表示させる
                 dialog.gameObject.SetActive(true);
-                accountCreateDialogAnimator.enabled = true;
             }
             else
             {
