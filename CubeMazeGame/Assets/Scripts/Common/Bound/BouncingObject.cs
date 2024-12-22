@@ -44,7 +44,6 @@ public class BouncingObject : MonoBehaviour
             if (Physics.Raycast(ray, out hit))
             {
                 GameObject tappedObject = hit.collider.gameObject;
-                Debug.Log($"Tapped on: {tappedObject.name}");
 
                 if (rb.useGravity)
                 {

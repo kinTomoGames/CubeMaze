@@ -1,5 +1,6 @@
 enum OutGameScenes
 {
     HomeScene,
-    MazeSelectScene
+    MazeSelectScene,
+    ResultScene
 }

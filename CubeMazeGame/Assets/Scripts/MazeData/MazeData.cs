@@ -20,13 +20,15 @@ namespace Data
         public int levelNumber;
         public string sceneName;
         public MazeTerrain terrain;
+        public int exp;
 
-        public MazeData(string id, int levelNumber, string sceneName, MazeTerrain terrain)
+        public MazeData(string id, int levelNumber, string sceneName, MazeTerrain terrain, int exp)
         {
             this.id = id;
             this.levelNumber = levelNumber;
             this.sceneName = sceneName;
             this.terrain = terrain;
+            this.exp = exp;
         }
     }
 
@@ -40,6 +42,7 @@ namespace Data
         public int level_number;
         public string scene_name;
         public string terrain;
+        public int exp;
     }
 
     /// <summary>

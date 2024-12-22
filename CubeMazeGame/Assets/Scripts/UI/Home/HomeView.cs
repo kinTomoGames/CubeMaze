@@ -25,8 +25,6 @@ namespace Home
 
         public override void Init()
         {
-            overView.SetActive(true);
-
             mazeGameButton.onClick.AddListener(OnMazeGameButton);
             CharChangeButton.onClick.AddListener(OnCharChangeButton);
             CharTrainingButton.onClick.AddListener(OnCharTrainingButton);

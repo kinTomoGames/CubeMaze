@@ -98,6 +98,10 @@ namespace MazeSelect
             return selectedThumbnailIndex != changeIndex;
         }
 
+        /// <summary>
+        /// 迷路データを取得した後のコールバック
+        /// </summary>
+        /// <param name="mazeData"></param>
         public void OnMazeData(List<MazeData> mazeData)
         {
             foreach (MazeData data in mazeData)
@@ -200,9 +204,17 @@ namespace MazeSelect
         /// <summary>
         /// シーン移動する
         /// </summary>
-        /// <param name="dataIndex"></param>
+        /// <param name="dataIndex">レベル -1</param>
         public void LoadScene(int dataIndex)
         {
+            // ゲーム情報を引き継ぐためにデータを格納
+            // 地形データを格納
+            InGameDataTransfer.mazeTerrain = manager.GetMazeTerrainFromIndex(selectedThumbnailIndex);
+            // レベルを格納
+            InGameDataTransfer.mazeLevel = dataIndex  + 1;
+            // 使用キャラクターを格納
+            InGameDataTransfer.useCharacter = model.GetUseCharacter();
+
             // シーン名を取得する
             var sceneName = manager.GetMazeSceneName(selectedThumbnailIndex, dataIndex);
 

@@ -263,6 +263,7 @@ MonoBehaviour:
   miniMapCamera: {fileID: 795937980850511577}
   startCountDownTimer: {fileID: 5569322358417682464}
   forwardButoon: {fileID: 3257281306605305198}
+  timer: {fileID: 5078339466680791458}
 --- !u!1 &1565978300559086530
 GameObject:
   m_ObjectHideFlags: 0
@@ -276,7 +277,7 @@ GameObject:
   - component: {fileID: 2429055761895942593}
   - component: {fileID: 5078339466680791458}
   m_Layer: 5
-  m_Name: TimerBackground
+  m_Name: Timer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

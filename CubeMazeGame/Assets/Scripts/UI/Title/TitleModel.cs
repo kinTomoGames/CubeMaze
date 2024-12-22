@@ -5,6 +5,7 @@ using PlayFab;
 using UnityEngine;
 using System;
 using UnityEngine.Events;
+using MasterData;
 
 namespace Title
 {
@@ -31,7 +32,13 @@ namespace Title
 
             customId = LoadCustomID();
 
-            var request = new LoginWithCustomIDRequest { CustomId = customId, CreateAccount = isCreateAccount };
+            GetPlayerCombinedInfoRequestParams param = new GetPlayerCombinedInfoRequestParams()
+            {
+                GetUserData = true,
+                GetTitleData = true
+            };
+
+            var request = new LoginWithCustomIDRequest { CustomId = customId, CreateAccount = isCreateAccount, InfoRequestParameters = param };
             PlayFabClientAPI.LoginWithCustomID(request, OnSuccessLogin, OnErrorLogin);
         }
 
@@ -50,6 +57,9 @@ namespace Title
                 return;
             }
 
+            // マスターデータをセットする
+            MasterDataManager.instance.SetMasterData(result);
+
             if (result.NewlyCreated)
             {
                 // アカウント新規作成できたらIDを保存
@@ -62,7 +72,27 @@ namespace Title
             else
             {
                 Debug.Log("Login Success");
-                // 迷路データをロードする
+
+                var userData = result.InfoResultPayload.UserData;
+
+                // 各データを保存しておく
+                if (userData.TryGetValue("Name", out UserDataRecord name))
+                {
+                    SavePlayerName(name.Value);
+                }
+                if (userData.TryGetValue("Level", out UserDataRecord level))
+                {
+                    SavePlayerLevel(int.Parse(level.Value));
+                }
+                if (userData.TryGetValue("Exp", out UserDataRecord exp))
+                {
+                    SavePlayerExp(int.Parse(exp.Value));
+                }
+                if (userData.TryGetValue("UseCharacter", out UserDataRecord useCharacter))
+                {
+                    SaveUseCharacter(useCharacter.Value);
+                }
+
                 callback.Invoke(true);
             }
         }
@@ -95,7 +125,9 @@ namespace Title
                 Data = new Dictionary<string, string>
             {
                 { "Name", registerPlayerName },
-                { "Level", "0" }
+                { "Level", "1" },
+                { "Exp" , "0" },
+                { "UseCharacter", "Gray" }
                 }
             };
 
@@ -109,11 +141,18 @@ namespace Title
         private void OnSuccessSetPlayerName(UpdateUserDataResult result)
         {
             Debug.Log("Success SetPlayerName");
-            SavePlayerName();
-            SavePlayerLevel();
+            // 各情報の初期値をアプリ内に保存
+            SavePlayerName(registerPlayerName);
+            SavePlayerLevel(1);
+            SavePlayerExp(0);
+            SaveUseCharacter("Gray");
 
-            // 迷路データをロードする
-            callback.Invoke(true);
+            var request = new UpdateUserTitleDisplayNameRequest
+            {
+                DisplayName = registerPlayerName
+            };
+
+            PlayFabClientAPI.UpdateUserTitleDisplayName(request, OnSuccessSetDisplayPlayerName, OnErrorSetDisplayPlayerName);
         }
 
         /// <summary>
@@ -124,6 +163,18 @@ namespace Title
         {
             Debug.LogError("Error SetPlayerName Statas Code:" + error.Error);
             Debug.LogError("Error SetPlayerName:" + error.GenerateErrorReport());
+            callback.Invoke(false);
+        }
+
+        private void OnSuccessSetDisplayPlayerName(UpdateUserTitleDisplayNameResult result)
+        {
+            callback.Invoke(true);
+        }
+
+        private void OnErrorSetDisplayPlayerName(PlayFabError error)
+        {
+            Debug.LogError("Error SetDisplayPlayerName Statas Code:" + error.Error);
+            Debug.LogError("Error SetDisplayPlayerName:" + error.GenerateErrorReport());
             callback.Invoke(false);
         }
 
@@ -163,17 +214,34 @@ namespace Title
         /// <summary>
         /// プレイヤー名を保存
         /// </summary>
-        private void SavePlayerName()
+        private void SavePlayerName(string name)
         {
-            InternalData.SavePlayerName(registerPlayerName);
+            InternalData.SavePlayerName(name);
         }
 
         /// <summary>
         /// プレイヤーレベルを保存
         /// </summary>
-        private void SavePlayerLevel()
+        private void SavePlayerLevel(int level)
         {
-            InternalData.SavePlayerLevel(0);
+            InternalData.SavePlayerLevel(level);
+        }
+
+        /// <summary>
+        /// プレイヤー経験値を保存
+        /// </summary>
+        /// <param name="exp"></param>
+        private void SavePlayerExp(int exp)
+        {
+            InternalData.SavePlayerExp(exp);
+        }
+
+        /// <summary>
+        /// 使用キャラを保存
+        /// </summary>
+        private void SaveUseCharacter(string characterName)
+        {
+            InternalData.SaveUseCharacter(characterName);
         }
 
         /// <summary>

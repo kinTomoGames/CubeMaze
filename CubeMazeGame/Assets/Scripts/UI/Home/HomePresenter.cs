@@ -30,7 +30,9 @@ namespace Home
         private AnimationHandler overViewAnimationHander = default;
 
         [SerializeField]
-        private GameObject player = default;
+        private GameObject overView = default;
+
+        private GameObject useCharacter = default;
 
         private bool isOverViewAnimation = false;
 
@@ -41,9 +43,7 @@ namespace Home
 
         void Start()
         {
-            // OverView中はPlayerオブジェクトを隠す
-            player.SetActive(false);
-
+            overView.SetActive(true);
             isOverViewAnimation = true;
 
             // HomeViewの初期化
@@ -52,6 +52,12 @@ namespace Home
             view.SetEventDelegate(this);
 
             overViewAnimationHander.SetHandler(this);
+
+            // 使用しているキャラクターを生成する
+            useCharacter = model.InstantiateUseCharacter();
+
+            // OverView中は使用キャラクターを隠す
+            useCharacter.SetActive(false);
         }
 
         /// <summary>
@@ -70,8 +76,8 @@ namespace Home
         {
             isOverViewAnimation = false;
 
-            // Playerオブジェクトを表示させる
-            player.SetActive(true);
+            // 使用キャラクターを表示させる
+            useCharacter.SetActive(true);
         }
     }
 }

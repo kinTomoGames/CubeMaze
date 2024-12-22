@@ -15,6 +15,9 @@ public class InGameManager : MonoBehaviour
     [SerializeField]
     private LongButtonComponent forwardButoon = default;
 
+    [SerializeField]
+    private Timer timer = default;
+
     private Player player = default;
 
     // スタートしているかどうか
@@ -35,7 +38,7 @@ public class InGameManager : MonoBehaviour
         startCountDownTimer.OnStartCoundDown(OnEndStartCountDownTimer);
 
         // PlayerプレハブをGameObject型で取得
-        GameObject obj = (GameObject)Resources.Load("Player/Player");
+        GameObject obj = (GameObject)Resources.Load("Player/InGame/Player_" + InGameDataTransfer.useCharacter);
         // Playerプレハブを元に、インスタンスを生成、
         GameObject playerInstance = Instantiate(obj, new Vector3(2.0f, 0.5f, 2.5f), Quaternion.identity);
 
@@ -63,8 +66,25 @@ public class InGameManager : MonoBehaviour
         isStart = true;
     }
 
+    /// <summary>
+    /// ゲームが終了した時にコールバック
+    /// </summary>
     public void OnFinishGame()
     {
-        SceneLoader.Instance.LoadSceneAsync(OutGameScenes.HomeScene.ToString());
+        // タイムを取得する
+        string[] times = timer.GetTime();
+
+        // マジックナンバーになってしまっているが、00:00.00の順で配列に入れている
+        string minutes = times[0];
+        string seconds = times[1];
+        string Milliseconds = times[2];
+
+        // クリアタイムを引き継ぐためにデータを格納
+        InGameDataTransfer.timerMinutes = int.Parse(minutes);
+        InGameDataTransfer.timerSeconds = int.Parse(seconds);
+        InGameDataTransfer.timerMilliseconds = int.Parse(Milliseconds);
+
+        // シーン移動
+        SceneLoader.Instance.LoadSceneAsync(OutGameScenes.ResultScene.ToString());
     }
 }

@@ -61,4 +61,13 @@ public class Timer : MonoBehaviour
         elapsedTime = 0.0f;
         UpdateTimerDisplay();
     }
+
+    /// <summary>
+    /// ƒ^ƒCƒ€‚ðŽæ“¾‚·‚é
+    /// </summary>
+    /// <returns></returns>
+    public string[] GetTime()
+    {
+        return new string[] { timerTextMinutes.text, timerTextSeconds.text, timerTextMilliseconds.text };
+    }
 }

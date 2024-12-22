@@ -9,6 +9,8 @@ public class InternalData
     private static readonly string KEY_PLAYFAB_ID_SAVE = "KEY_PLAYFAB_ID_SAVE";
     private static readonly string KEY_PLAYER_NAME_SAVE = "KEY_PLAYER_NAME_SAVE";
     private static readonly string KEY_PLAYER_LEVEL_SAVE = "KEY_PLAYER_LEVEL_SAVE";
+    private static readonly string KEY_PLAYER_EXP_SAVE = "KEY_PLAYER_EXP_SAVE";
+    private static readonly string KEY_USE_CHARACTER_SAVE = "KEY_USE_CHARACTER_SAVE";
 
     /// <summary>
     /// カスタムIDを取得
@@ -61,5 +63,41 @@ public class InternalData
     public static void SavePlayerLevel(int level)
     {
         PlayerPrefs.SetInt(KEY_PLAYER_LEVEL_SAVE, level);
+    }
+
+    /// <summary>
+    /// プレイヤー経験値を取得
+    /// </summary>
+    /// <returns></returns>
+    public static int GetPlayerExp()
+    {
+        return PlayerPrefs.GetInt(KEY_PLAYER_EXP_SAVE);
+    }
+
+    /// <summary>
+    /// プレイヤー経験値を保存
+    /// </summary>
+    /// <param name="level"></param>
+    public static void SavePlayerExp(int level)
+    {
+        PlayerPrefs.SetInt(KEY_PLAYER_EXP_SAVE, level);
+    }
+
+    /// <summary>
+    /// 使用キャラを取得
+    /// </summary>
+    /// <returns></returns>
+    public static string GetUseCharacter()
+    {
+        return PlayerPrefs.GetString(KEY_USE_CHARACTER_SAVE, "Gray");
+    }
+
+    /// <summary>
+    /// 使用キャラを保存
+    /// </summary>
+    /// <param name="level"></param>
+    public static void SaveUseCharacter(string character)
+    {
+        PlayerPrefs.SetString(KEY_USE_CHARACTER_SAVE, character);
     }
 }

@@ -1,0 +1,25 @@
+using Data;
+
+/// <summary>
+/// インゲームデータを引き渡す用のクラス
+/// </summary>
+public static class InGameDataTransfer
+{
+    // 使用キャラ
+    public static string useCharacter;
+
+    // 迷路の地形
+    public static MazeTerrain mazeTerrain;
+
+    // 迷路のレベル
+    public static int mazeLevel;
+
+    // 分タイマー
+    public static int timerMinutes;
+
+    // 秒タイマー
+    public static int timerSeconds;
+
+    // ミリ秒タイマー
+    public static int timerMilliseconds;
+}
