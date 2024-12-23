@@ -1,12 +1,103 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
+using Api;
 using Data;
+using MasterData;
 using UnityEngine;
 
 namespace Result
 {
     public class ResultModel : MonoBehaviour
     {
+        public static string defaultTime = "00:00.00";
+
+        public void GetMyRankingTime(Action<string> callback)
+        {
+            RankingApiClient.GetMyRanking(GetMazeTerrain(), GetMazeLevel(), 0, 100, (myRanking, name, score) =>
+            {
+                if (myRanking < 0)
+                {
+                    // ランキング圏外かエラーの場合
+                    callback.Invoke(defaultTime);
+                    return;
+                }
+                // スコアに-1を掛けて元のタイムの値に変更
+                string timeString = (score * (-1)).ToString();
+
+                var timeList = SplitStringFromEnd(timeString, 2);
+
+                Debug.Log(string.Join(", ", timeList));
+
+                string clearTimeText = FormatTimeString(timeList);
+                Debug.Log(clearTimeText);
+
+                // 自分のランキングを返却する
+                callback.Invoke(clearTimeText);
+            });
+        }
+
+        /// <summary>
+        /// ランキングを更新する
+        /// </summary>
+        public void UpdateRanking(Action<bool> callback)
+        {
+            // ランキング更新APIリクエスト
+            RankingApiClient.UpdateRanking(GetMazeTerrain(), GetMazeLevel(), GetTimerMinutes(), GetTimerSeconds(), GetTimerMilliseconds(), (isSuccess) =>
+            {
+                Debug.Log("Complete UpdateRanking IsSuccess:" + isSuccess);
+                callback.Invoke(isSuccess);
+            });
+        }
+
+        /// <summary>
+        /// 経験値を更新する
+        /// </summary>
+        public void UpdateExp(Action<bool, int, int, int> callback)
+        {
+            // 現在のユーザーレベル
+            var currentLevel = InternalData.GetPlayerLevel();
+
+            // ユーザーレベルからレベル毎の最大経験値数を取得する
+            var maxExp = MasterDataManager.instance.GetMaxExpForLevel(currentLevel);
+
+            // 現在の経験値
+            var currentExp = InternalData.GetPlayerExp();
+
+            // 迷路の獲得経験値
+            var mazeExp = GetMazeExp();
+
+            // 経験値の合計
+            var plusExp = currentExp + mazeExp;
+
+            int updateExp = 0;
+            int updateLevel = 0;
+            bool isUpdateLevel = maxExp <= plusExp;
+            if (isUpdateLevel)
+            {
+                // 最大値を超えている場合レベルアップ
+                updateExp = plusExp - maxExp;
+                updateLevel = currentLevel + 1;
+            }
+            else
+            {
+                // 最大値を超えていない場合
+                updateExp = plusExp;
+                updateLevel = currentLevel;
+            }
+
+            // 経験値とレベルを更新する
+            ExpApiClient.UpdateExpAndLevel(updateExp, updateLevel, isUpdateLevel, isSuccess =>
+            {
+                Debug.Log("Complete UpdateExp isSuccess:" + isSuccess);
+
+                // 更新後のレベルと経験値のアプリ内データを更新しておく
+                InternalData.SavePlayerLevel(updateLevel);
+                InternalData.SavePlayerExp(updateExp);
+
+                callback.Invoke(isSuccess, updateLevel, updateExp, mazeExp);
+            });
+        }
+
         public GameObject InstantiateUseCharacter()
         {
             // PlayerプレハブをGameObject型で取得
@@ -18,6 +109,33 @@ namespace Result
             character.transform.rotation = Quaternion.Euler(0f, -120f, 0f);
 
             return character;
+        }
+
+        private List<string> SplitStringFromEnd(string input, int chunkSize)
+        {
+            List<string> chunks = new List<string>();
+            for (int i = input.Length; i > 0; i -= chunkSize)
+            {
+                int startIndex = Mathf.Max(0, i - chunkSize); // 範囲を超えないように調整
+                chunks.Add(input.Substring(startIndex, i - startIndex));
+            }
+            return chunks;
+        }
+
+        private string FormatTimeString(List<string> chunks)
+        {
+            // 必要な値を初期化
+            string milliseconds = chunks[0]; // 最後の要素がミリ秒
+            string seconds = chunks.Count > 1 ? chunks[1] : "00"; // 秒
+            string minutes = chunks.Count > 2 ? chunks[2] : "0"; // 分
+
+            // フォーマットされた文字列を生成
+            return string.Format("{0}:{1:D2}.{2:D2}", int.Parse(minutes), int.Parse(seconds), int.Parse(milliseconds));
+        }
+
+        public int GetMaxExpForCurrentLevel()
+        {
+            return MasterDataManager.instance.GetMaxExpForLevel(InternalData.GetPlayerLevel());
         }
 
         public string GetUseCharacter()
@@ -33,6 +151,11 @@ namespace Result
         public int GetMazeLevel()
         {
             return InGameDataTransfer.mazeLevel;
+        }
+
+        public int GetMazeExp()
+        {
+            return InGameDataTransfer.mazeExp;
         }
 
         public int GetTimerMinutes()
@@ -57,6 +180,47 @@ namespace Result
         public string GetTimerText()
         {
             return string.Format("{0}:{1:D2}.{2:D2}", GetTimerMinutes(), GetTimerSeconds(), GetTimerMilliseconds());
+        }
+
+        /// <summary>
+        /// タイム比較を行い、New Recordの場合true。
+        /// </summary>
+        /// <param name="time1">比較対象のタイム文字列 (分:秒.ミリ秒)</param>
+        /// <param name="time2">比較対象のタイム文字列 (分:秒.ミリ秒)</param>
+        /// <returns>clearTimeが早ければtrue、遅ければfalse</returns>
+        public bool IsNewRecord(string clearTime, string bestTime)
+        {
+            if (bestTime == defaultTime)
+            {
+                // ベストタイムがまだない場合、問答無用でtrue
+                return true;
+            }
+
+            float seconds1 = ConvertTimeToSeconds(clearTime);
+            float seconds2 = ConvertTimeToSeconds(bestTime);
+
+            return seconds1 < seconds2;
+        }
+
+        /// <summary>
+        /// タイム文字列 (分:秒.ミリ秒) を秒数に変換する。
+        /// </summary>
+        /// <param name="time">タイム文字列 (分:秒.ミリ秒)</param>
+        /// <returns>秒数に変換した値</returns>
+        private float ConvertTimeToSeconds(string time)
+        {
+            string[] parts = time.Split(':'); // 分と秒に分割
+            if (parts.Length != 2) throw new FormatException($"Invalid time format: {time}");
+
+            int minutes = int.Parse(parts[0]);
+            string[] secondParts = parts[1].Split('.'); // 秒とミリ秒に分割
+            if (secondParts.Length != 2) throw new FormatException($"Invalid time format: {time}");
+
+            int seconds = int.Parse(secondParts[0]);
+            int milliseconds = int.Parse(secondParts[1]);
+
+            // 分を秒に変換して足し合わせる
+            return minutes * 60 + seconds + milliseconds / 100f;
         }
     }
 }

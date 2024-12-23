@@ -28,6 +28,9 @@ namespace Result
         private ResultModel model = default;
 
         [SerializeField]
+        private GameObject loadingView = default;
+
+        [SerializeField]
         private AnimationHandler overViewAnimationHander = default;
 
         [SerializeField]
@@ -44,9 +47,34 @@ namespace Result
 
         void Start()
         {
-            // TODO:: 以下処理はロード画面が開いた時に行う
-            overView.SetActive(true);
-            isOverViewAnimation = true;
+            // ロード画面を表示
+            loadingView.SetActive(true);
+
+            // 現在の自分のランキングを取得する
+            model.GetMyRankingTime((myRankingTime) =>
+            {
+                // New Recordかどうかを取得する
+                bool isNewRecord = model.IsNewRecord(model.GetTimerText(), myRankingTime);
+
+                // ランキングを更新する
+                model.UpdateRanking(isSuccess =>
+                {
+                    // 続いて経験値を更新する
+                    model.UpdateExp((isSuccess, updateLevel, updateExp, mazeExp) =>
+                    {
+                        if (!isSuccess)
+                        {
+                            // エラーの場合
+                            return;
+                        }
+                        // Viewのレベルと経験値表示更新
+                        view.SetView(updateLevel, updateExp, model.GetMaxExpForCurrentLevel(), mazeExp, myRankingTime, isNewRecord);
+
+                        // ロード画面の終了処理
+                        FinishLoadingView();
+                    });
+                });
+            });
 
             // ResultViewの初期化
             ViewInit();
@@ -75,6 +103,19 @@ namespace Result
         }
 
         /// <summary>
+        /// ロード画面の終了
+        /// </summary>
+        private void FinishLoadingView()
+        {
+            // ロード画面の非表示
+            loadingView.SetActive(false);
+
+            // オーバー画面の表示
+            overView.SetActive(true);
+            isOverViewAnimation = true;
+        }
+
+        /// <summary>
         /// OverViewアニメーションの終了イベント
         /// </summary>
         public void OnAnimationComplete()
@@ -87,6 +128,7 @@ namespace Result
 
         public void LoadScene(string sceneName)
         {
+            SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
     }
 }

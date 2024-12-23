@@ -214,6 +214,8 @@ namespace MazeSelect
             InGameDataTransfer.mazeLevel = dataIndex  + 1;
             // 使用キャラクターを格納
             InGameDataTransfer.useCharacter = model.GetUseCharacter();
+            // 獲得経験値を格納
+            InGameDataTransfer.mazeExp = manager.GetMazeExp(selectedThumbnailIndex, dataIndex);
 
             // シーン名を取得する
             var sceneName = manager.GetMazeSceneName(selectedThumbnailIndex, dataIndex);

@@ -14,6 +14,9 @@ public static class InGameDataTransfer
     // 迷路のレベル
     public static int mazeLevel;
 
+    // 迷路の獲得経験値
+    public static int mazeExp;
+
     // 分タイマー
     public static int timerMinutes;
 

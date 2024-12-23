@@ -29,15 +29,56 @@ namespace Result
         [SerializeField]
         private Slider expSlider;
 
+        [SerializeField]
+        private Image sliderFill;
+
+        [SerializeField]
+        private GameObject newRecordImage;
+
+        [SerializeField]
+        private Button HomeButton;
+
         private IResultEventDelegate resultEventDelegate;
         public override void Init(string timerText)
         {
             clearTimeText.text = timerText;
+
+            HomeButton.onClick.AddListener(OnHomeButton);
         }
 
         public override void SetEventDelegate(IResultEventDelegate eventDelegate)
         {
             resultEventDelegate = eventDelegate;
+        }
+
+        /// <summary>
+        /// レベルと経験値をセットする
+        /// </summary>
+        public void SetView(int level, int exp, int maxExp, int mazeExp, string bestTime, bool isNewRecord)
+        {
+            // New Recordのフラグ設定
+            newRecordImage.SetActive(isNewRecord);
+
+            // テキストをセット
+            levelText.text = string.Format("Lv. {0}", level.ToString());
+            expText.text = string.Format("{0}/{1}", exp.ToString(), maxExp);
+            expPlusText.text = string.Format("+{0}", mazeExp);
+            bestTimeText.text = bestTime;
+
+            // 経験値スライダーをセット
+            var sliderValue = (float)exp / (float)maxExp;
+            expSlider.value = sliderValue;
+
+            if (sliderValue == 0)
+            {
+                // 経験値が0の場合、メーターを非表示
+                sliderFill.gameObject.SetActive(false);
+            }
+        }
+
+        private void OnHomeButton()
+        {
+            resultEventDelegate.LoadScene(OutGameScenes.HomeScene.ToString());
         }
     }
 }
