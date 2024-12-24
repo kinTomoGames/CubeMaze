@@ -15,7 +15,6 @@ namespace MazeSelect
         public int GetLevelCountFromIndex(int dataIndex);
         public bool IsAnimation();
         public void SelectMaze(int dataIndex);
-        public void LoadScene(int dataIndex);
     }
 
     public abstract class MazeSelectPresenterView : MonoBehaviour
@@ -198,14 +197,30 @@ namespace MazeSelect
                 return;
             }
             // OKの場合、シーン移動
-            LoadScene(dataIndex);
+            LoadInGameScene(dataIndex);
+        }
+
+        public void OnClickRankingButton(MazeTerrain terrain, int level)
+        {
+            // ランキング表示情報を引き継ぐためにデータを格納
+            RankingDataTransfer.mazeTerrain = terrain;
+            RankingDataTransfer.mazeLevel = level;
+
+            // ランキング画面に遷移
+            LoadScene(OutGameScenes.RankingScene.ToString());
+        }
+
+        public void LoadScene(string sceneName)
+        {
+            // シーン移動
+            SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
 
         /// <summary>
         /// シーン移動する
         /// </summary>
         /// <param name="dataIndex">レベル -1</param>
-        public void LoadScene(int dataIndex)
+        public void LoadInGameScene(int dataIndex)
         {
             // ゲーム情報を引き継ぐためにデータを格納
             // 地形データを格納

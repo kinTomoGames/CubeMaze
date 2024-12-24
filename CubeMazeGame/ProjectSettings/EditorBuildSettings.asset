@@ -26,4 +26,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/UI/ResultScene.unity
     guid: 79b905edda041c941a78f2014bd7f4e9
+  - enabled: 1
+    path: Assets/Scenes/UI/RankingScene.unity
+    guid: a7212cd0119b6fa41ba83e8841fc7654
   m_configObjects: {}

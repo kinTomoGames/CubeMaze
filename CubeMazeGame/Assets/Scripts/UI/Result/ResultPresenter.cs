@@ -1,6 +1,7 @@
 using AnimationHander;
 using Data;
 using UnityEngine;
+using static Cinemachine.DocumentationSortingAttribute;
 
 namespace Result
 {
@@ -8,7 +9,7 @@ namespace Result
     public interface IResultEventDelegate
     {
         public bool IsAnimation();
-        public void LoadScene(string sceneName);
+        public void LoadScene(string sceneName, bool isRankingScene);
     }
 
     public abstract class ResultPresenterView : MonoBehaviour
@@ -126,8 +127,14 @@ namespace Result
             useCharacter.SetActive(true);
         }
 
-        public void LoadScene(string sceneName)
+        public void LoadScene(string sceneName, bool isRankingScene)
         {
+            if (isRankingScene)
+            {
+                // ランキング画面に遷移する場合、ランキング表示情報のデータを格納する
+                RankingDataTransfer.mazeTerrain = model.GetMazeTerrain();
+                RankingDataTransfer.mazeLevel = model.GetMazeLevel();
+            }
             SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
     }

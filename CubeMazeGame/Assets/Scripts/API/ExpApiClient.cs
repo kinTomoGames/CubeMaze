@@ -17,6 +17,8 @@ namespace Api
         {
             var request = new UpdateUserDataRequest();
 
+            request.Permission = UserDataPermission.Public;
+
             if (isUpdateLevel)
             {
                 // レベルアップした場合

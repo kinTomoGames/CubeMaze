@@ -10,6 +10,7 @@ namespace MazeSelect
     public interface IMazeSelectInfoDialogDelegate
     {
         public void OnClickDialogButton(bool isOk, int dataIndex);
+        public void OnClickRankingButton(MazeTerrain terrain, int level);
     }
 
     public class MazeSelectInfoDialog : DialogBase
@@ -23,14 +24,20 @@ namespace MazeSelect
         [SerializeField]
         private TMP_Text levelText = default;
 
+        [SerializeField]
+        private Button rankingButton = default;
+
         private IMazeSelectInfoDialogDelegate dialogDelegate;
 
+        private MazeTerrain mazeTerrain;
         private int dataIndex = -1;
 
         public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int dataIndex)
         {
             // ダイアログ基盤の初期化
             this.Init("迷路選択", OnOkButton, OnCancelButton);
+
+            rankingButton.onClick.AddListener(OnRankingButton);
 
             this.terrainText.text = terrainText;
             this.levelText.text = (dataIndex + 1).ToString();
@@ -40,7 +47,13 @@ namespace MazeSelect
             this.mazeImage.sprite = Resources.Load<Sprite>(mazeIamgePath);
 
             this.dialogDelegate = dialogDelegate;
+            this.mazeTerrain = terrain;
             this.dataIndex = dataIndex;
+        }
+
+        private void OnRankingButton()
+        {
+            dialogDelegate.OnClickRankingButton(mazeTerrain, dataIndex + 1);
         }
 
         /// <summary>

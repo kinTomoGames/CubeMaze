@@ -128,7 +128,8 @@ namespace Title
                 { "Level", "1" },
                 { "Exp" , "0" },
                 { "UseCharacter", "Gray" }
-                }
+                },
+                Permission = UserDataPermission.Public
             };
 
             PlayFabClientAPI.UpdateUserData(request, OnSuccessSetPlayerName, OnErrorSetPlayerName);

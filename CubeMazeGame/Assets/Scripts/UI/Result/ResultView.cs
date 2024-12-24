@@ -38,12 +38,16 @@ namespace Result
         [SerializeField]
         private Button HomeButton;
 
+        [SerializeField]
+        private Button RankingButton;
+
         private IResultEventDelegate resultEventDelegate;
         public override void Init(string timerText)
         {
             clearTimeText.text = timerText;
 
             HomeButton.onClick.AddListener(OnHomeButton);
+            RankingButton.onClick.AddListener(OnRankingButton);
         }
 
         public override void SetEventDelegate(IResultEventDelegate eventDelegate)
@@ -78,7 +82,11 @@ namespace Result
 
         private void OnHomeButton()
         {
-            resultEventDelegate.LoadScene(OutGameScenes.HomeScene.ToString());
+            resultEventDelegate.LoadScene(OutGameScenes.HomeScene.ToString(), false);
+        }
+        private void OnRankingButton()
+        {
+            resultEventDelegate.LoadScene(OutGameScenes.RankingScene.ToString(), true);
         }
     }
 }

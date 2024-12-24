@@ -65,11 +65,11 @@ namespace Api
             updateRankingCallback.Invoke(false);
         }
 
-        public static void GetMyRanking(MazeTerrain terrain, int mazeLeval, int startPosition, int maxResultscCount, Action<int, string, int> callback)
+        public static void GetMyRanking(MazeTerrain terrain, int mazeLeval, int startPosition, int maxResultCount, Action<int, string, int> callback)
         {
             var playerName = InternalData.GetPlayerName();
 
-            GetRanking(terrain, mazeLeval, startPosition, maxResultscCount, (isSuccess, dataList) =>
+            GetRanking(terrain, mazeLeval, startPosition, maxResultCount, (isSuccess, dataList) =>
             {
                 if (!isSuccess)
                 {
@@ -100,7 +100,7 @@ namespace Api
         /// </summary>
         /// <param name="terrain"></param>
         /// <param name="mazeLeval"></param>
-        public static void GetRanking(MazeTerrain terrain, int mazeLeval, int startPosition, int maxResultscCount, Action<bool, List<PlayerLeaderboardEntry>> callback)
+        public static void GetRanking(MazeTerrain terrain, int mazeLeval, int startPosition, int maxResultCount, Action<bool, List<PlayerLeaderboardEntry>> callback)
         {
             getRankingCallback = callback;
 
@@ -115,7 +115,7 @@ namespace Api
                 // 何位以降のランキングを取得するか指定する
                 StartPosition = startPosition,
                 // 何件分のランキングデータを取得するか指定する
-                MaxResultsCount = maxResultscCount
+                MaxResultsCount = maxResultCount
             };
 
             // ランキング取得リクエスト
