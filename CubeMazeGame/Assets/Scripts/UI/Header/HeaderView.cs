@@ -14,7 +14,7 @@ namespace Header
         private Text nameText = default;
 
         [SerializeField]
-        private Button homeButton = default;
+        private Button backButton = default;
 
         private IHeaderEventDelegate headerEventDelegate;
 
@@ -23,12 +23,12 @@ namespace Header
             // ホーム画面かどうか
             bool isHomeScene = SceneManager.GetActiveScene().name == OutGameScenes.HomeScene.ToString();
             // ホーム画面の場合、ホームボタンを非表示にする
-            homeButton.gameObject.SetActive(!isHomeScene);
+            backButton.gameObject.SetActive(!isHomeScene);
 
             nameText.text = playerName;
             levelText.text = "Lv. " + playerLevel;
 
-            homeButton.onClick.AddListener(OnHomeButton);
+            backButton.onClick.AddListener(OnBackButton);
         }
 
         public override void SetEventDelegate(IHeaderEventDelegate eventDelegate)
@@ -36,7 +36,7 @@ namespace Header
             headerEventDelegate = eventDelegate;
         }
 
-        private void OnHomeButton()
+        private void OnBackButton()
         {
             headerEventDelegate.LoadScene(OutGameScenes.HomeScene.ToString());
         }

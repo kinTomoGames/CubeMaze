@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using AnimationHander;
 using Data;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace MazeSelect
 {
@@ -207,13 +208,13 @@ namespace MazeSelect
             RankingDataTransfer.mazeLevel = level;
 
             // ランキング画面に遷移
-            LoadScene(OutGameScenes.RankingScene.ToString());
+            LoadScene(OutGameScenes.RankingScene.ToString(), LoadSceneMode.Additive);
         }
 
-        public void LoadScene(string sceneName)
+        public void LoadScene(string sceneName, LoadSceneMode mode = LoadSceneMode.Single)
         {
             // シーン移動
-            SceneLoader.Instance.LoadSceneAsync(sceneName);
+            SceneLoader.Instance.LoadSceneAsync(sceneName, mode);
         }
 
         /// <summary>

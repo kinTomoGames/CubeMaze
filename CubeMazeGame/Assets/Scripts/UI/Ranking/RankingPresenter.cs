@@ -5,6 +5,7 @@ using PlayFab;
 using UnityEngine;
 using static UnityEngine.EventSystems.EventTrigger;
 using AnimationHander;
+using Header;
 
 namespace Ranking
 {
@@ -42,6 +43,9 @@ namespace Ranking
         [SerializeField]
         private GameObject overView = default;
 
+        [SerializeField]
+        private HeaderPresenter headerPresenter = default;
+
         void Start()
         {
             // ロード画面を表示
@@ -49,6 +53,8 @@ namespace Ranking
 
             view.Init();
             view.SetEventDelegate(this);
+
+            headerPresenter.SetIsRankingScene(true);
 
             // ランキングを取得する
             GetRanking();

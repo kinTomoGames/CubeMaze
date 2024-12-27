@@ -38,7 +38,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: -50}
-  m_SizeDelta: {x: 190, y: 0}
+  m_SizeDelta: {x: 1024, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &4936595322001986955
 CanvasRenderer:
@@ -291,7 +291,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levelText: {fileID: 62394960511449610}
   nameText: {fileID: 7059877676126723639}
-  homeButton: {fileID: 1878414265812245592}
+  backButton: {fileID: 1878414265812245592}
 --- !u!114 &7446017166902904919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -306,6 +306,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   view: {fileID: 1598866692687974067}
   model: {fileID: 4175178808867004880}
+  canvas: {fileID: 0}
 --- !u!114 &4175178808867004880
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -513,8 +514,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 271.2, y: -50}
-  m_SizeDelta: {x: 102.4, y: 0}
+  m_AnchoredPosition: {x: 1566, y: -50}
+  m_SizeDelta: {x: 1024, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6313500771984308551
 CanvasRenderer:
@@ -607,7 +608,7 @@ GameObject:
   - component: {fileID: 2846598751309284754}
   - component: {fileID: 1878414265812245592}
   m_Layer: 5
-  m_Name: HomeButton
+  m_Name: BackButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -660,7 +661,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2776e7415ee80d54b8ba0b71a8f22d19, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f1737b486a23f634bb246de79b8d4f4b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

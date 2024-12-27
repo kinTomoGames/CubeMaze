@@ -27,8 +27,7 @@ namespace Header
         [SerializeField]
         private HeaderModel model = default;
 
-        [SerializeField]
-        private Canvas canvas = default;
+        private bool isRankingScene = false;
 
         void Start()
         {
@@ -39,12 +38,32 @@ namespace Header
         }
 
         /// <summary>
+        /// ランキングシーンかどうかをセット
+        /// </summary>
+        /// <param name="isRanking"></param>
+        public void SetIsRankingScene(bool isRanking)
+        {
+            isRankingScene = isRanking;
+        }
+
+        /// <summary>
         /// シーン移動する
         /// </summary>
         /// <param name="sceneName"></param>
         public void LoadScene(string sceneName)
         {
-            SceneLoader.Instance.LoadSceneAsync(sceneName);
+            if (isRankingScene)
+            {
+                // ランキング画面の場合
+                SetIsRankingScene(false);
+
+                // ランキングシーンをアンロードする
+                SceneLoader.Instance.UnloadAdditiveScene(OutGameScenes.RankingScene.ToString());
+            }
+            else
+            {
+                SceneLoader.Instance.LoadSceneAsync(sceneName);
+            }
         }
     }
 }

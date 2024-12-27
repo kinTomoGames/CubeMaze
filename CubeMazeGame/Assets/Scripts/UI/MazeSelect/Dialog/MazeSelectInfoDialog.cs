@@ -51,6 +51,11 @@ namespace MazeSelect
             this.dataIndex = dataIndex;
         }
 
+        private void OnDisable()
+        {
+            rankingButton.onClick.RemoveListener(OnRankingButton);
+        }
+
         private void OnRankingButton()
         {
             dialogDelegate.OnClickRankingButton(mazeTerrain, dataIndex + 1);

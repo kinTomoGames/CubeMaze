@@ -1,6 +1,7 @@
 using AnimationHander;
 using Data;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using static Cinemachine.DocumentationSortingAttribute;
 
 namespace Result
@@ -135,7 +136,7 @@ namespace Result
                 RankingDataTransfer.mazeTerrain = model.GetMazeTerrain();
                 RankingDataTransfer.mazeLevel = model.GetMazeLevel();
             }
-            SceneLoader.Instance.LoadSceneAsync(sceneName);
+            SceneLoader.Instance.LoadSceneAsync(sceneName, isRankingScene ? LoadSceneMode.Additive : LoadSceneMode.Single);
         }
     }
 }

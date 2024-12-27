@@ -915,6 +915,7 @@ MonoBehaviour:
   rankingContentViewObject: {fileID: 5260719265719373969, guid: bd09be00fa5dc994db0bed128d7885ad, type: 3}
   loadingView: {fileID: 2118601008}
   overView: {fileID: 1379581417}
+  headerPresenter: {fileID: 1595318321}
 --- !u!114 &699455707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1039,7 +1040,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 803042516}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &803042518
 Camera:
   m_ObjectHideFlags: 0
@@ -2023,6 +2024,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 527582108304866555, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
   m_PrefabInstance: {fileID: 1595318319}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1595318321 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7446017166902904919, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+  m_PrefabInstance: {fileID: 1595318319}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fa1f2f9aa149a7875934241f66a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2118601006
 PrefabInstance:
   m_ObjectHideFlags: 0
