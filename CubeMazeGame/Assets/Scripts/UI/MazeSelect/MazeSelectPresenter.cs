@@ -176,7 +176,7 @@ namespace MazeSelect
             var terrain = manager.GetMazeTerrainFromIndex(selectedThumbnailIndex);
 
             // 地形から地形表示用テキストを取得する
-            var terrainText = manager.GetMazeTextName(terrain);
+            var terrainText = MazeSelectManager.GetMazeTextName(terrain);
 
             //manager
             mazeSelectInfoDialog.Init(this, terrain, terrainText, dataIndex);

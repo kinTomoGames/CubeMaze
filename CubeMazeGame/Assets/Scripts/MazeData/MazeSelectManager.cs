@@ -112,7 +112,7 @@ namespace Data
         /// </summary>
         /// <param name="terrain"></param>
         /// <returns></returns>
-        public string GetMazeTextName(MazeTerrain terrain)
+        public static string GetMazeTextName(MazeTerrain terrain)
         {
             switch (terrain)
             {

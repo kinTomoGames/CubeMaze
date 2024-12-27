@@ -6,6 +6,8 @@ using UnityEngine;
 using static UnityEngine.EventSystems.EventTrigger;
 using AnimationHander;
 using Header;
+using Data;
+using UnityEditorInternal.Profiling.Memory.Experimental;
 
 namespace Ranking
 {
@@ -18,7 +20,7 @@ namespace Ranking
     public abstract class RankingPresenterView : MonoBehaviour
     {
         // RankingViewの初期化用抽象メソッド
-        public abstract void Init();
+        public abstract void Init(string mazeNameText);
         // RankingViewにインターフェースを引継ぎする抽象メソッド
         public abstract void SetEventDelegate(IRankingEventDelegate eventDelegate);
     }
@@ -51,7 +53,11 @@ namespace Ranking
             // ロード画面を表示
             loadingView.SetActive(true);
 
-            view.Init();
+            // 迷路名
+            var mazeName = MazeSelectManager.GetMazeTextName(model.GetMazeTerrain());
+            var mazeNameText = string.Format("{0} Lv.{1}", mazeName, model.GetMazeLevel());
+
+            view.Init(mazeNameText);
             view.SetEventDelegate(this);
 
             headerPresenter.SetIsRankingScene(true);
@@ -68,6 +74,8 @@ namespace Ranking
             // ランキングを取得する
             model.GetRanking(async (isSuccess, dataList) =>
             {
+                int myRank = -1;
+                string myRankingTime = null;
                 foreach (var data in dataList)
                 {
                     var rank = data.Position + 1;
@@ -76,12 +84,21 @@ namespace Ranking
 
                     string playFabId = data.PlayFabId;
 
+                    if (name == InternalData.GetPlayerName())
+                    {
+                        // 自分の場合
+                        myRank = rank;
+                        myRankingTime = model.GetTime(scoreTime);
+                    }
+
                     // ユーザーのレベルと使用キャラを非同期で取得し、完了を待つ
                     var (level, useCharacterName) = await model.GetUserLevelUseCharacterAsync(playFabId);
 
                     // スクロールコンテンツを追加
                     AddScrollContent(rank, level, name, scoreTime, useCharacterName);
                 }
+
+                view.SetMyRankingInfo(myRank, myRankingTime);
 
                 // ロード画面の終了
                 FinishLoadingView();
