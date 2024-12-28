@@ -16,6 +16,12 @@ namespace Header
         [SerializeField]
         private Button backButton = default;
 
+        [SerializeField]
+        private Image backButtonImage = default;
+
+        [SerializeField]
+        private Sprite backButtonSprite = default;
+
         private IHeaderEventDelegate headerEventDelegate;
 
         public override void Init(string playerName, int playerLevel)
@@ -34,6 +40,11 @@ namespace Header
         public override void SetEventDelegate(IHeaderEventDelegate eventDelegate)
         {
             headerEventDelegate = eventDelegate;
+        }
+
+        public override void SetBackButtonImage()
+        {
+            backButtonImage.sprite = backButtonSprite;
         }
 
         private void OnBackButton()

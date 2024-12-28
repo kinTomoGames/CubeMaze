@@ -292,6 +292,8 @@ MonoBehaviour:
   levelText: {fileID: 62394960511449610}
   nameText: {fileID: 7059877676126723639}
   backButton: {fileID: 1878414265812245592}
+  backButtonImage: {fileID: 2846598751309284754}
+  backButtonSprite: {fileID: 21300000, guid: f1737b486a23f634bb246de79b8d4f4b, type: 3}
 --- !u!114 &7446017166902904919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -306,7 +308,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   view: {fileID: 1598866692687974067}
   model: {fileID: 4175178808867004880}
-  canvas: {fileID: 0}
 --- !u!114 &4175178808867004880
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -661,7 +662,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f1737b486a23f634bb246de79b8d4f4b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2776e7415ee80d54b8ba0b71a8f22d19, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

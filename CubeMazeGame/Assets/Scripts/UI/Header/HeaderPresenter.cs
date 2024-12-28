@@ -17,6 +17,8 @@ namespace Header
         public abstract void Init(string playerName, int playerLevel);
         // HeaderViewにインターフェースを引継ぎする抽象メソッド
         public abstract void SetEventDelegate(IHeaderEventDelegate eventDelegate);
+
+        public abstract void SetBackButtonImage();
     }
 
     public class HeaderPresenter : MonoBehaviour, IHeaderEventDelegate
@@ -44,6 +46,12 @@ namespace Header
         public void SetIsRankingScene(bool isRanking)
         {
             isRankingScene = isRanking;
+
+            if (isRanking)
+            {
+                // ランキング画面の場合、ヘッダーの戻るボタンを設定
+                view.SetBackButtonImage();
+            }
         }
 
         /// <summary>

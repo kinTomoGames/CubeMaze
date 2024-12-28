@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Title
@@ -11,6 +12,9 @@ namespace Title
     {
         [SerializeField]
         private TMP_InputField nameInputField = default;
+
+        [SerializeField]
+        private GameObject errorMessage = default;
 
         private IAccountCreateDialog accountCreateDialogDelegate;
 
@@ -25,6 +29,12 @@ namespace Title
         private void OnLoginButton()
         {
             var name = nameInputField.text;
+            if (string.IsNullOrEmpty(name))
+            {
+                // 名前が入力されていない場合、エラーメッセージ表示
+                errorMessage.SetActive(true);
+                return;
+            }
 
             accountCreateDialogDelegate.OnAccountCreateButton(name);
         }

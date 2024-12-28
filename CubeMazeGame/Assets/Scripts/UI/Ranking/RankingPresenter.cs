@@ -1,13 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
-using PlayFab.ClientModels;
-using PlayFab;
 using UnityEngine;
-using static UnityEngine.EventSystems.EventTrigger;
-using AnimationHander;
 using Header;
 using Data;
-using UnityEditorInternal.Profiling.Memory.Experimental;
 
 namespace Ranking
 {

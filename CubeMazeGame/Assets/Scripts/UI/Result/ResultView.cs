@@ -1,8 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using Data;
-using Home;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,18 +31,22 @@ namespace Result
         private GameObject newRecordImage;
 
         [SerializeField]
-        private Button HomeButton;
+        private Button homeButton;
 
         [SerializeField]
-        private Button RankingButton;
+        private Button mazeSelectButton;
+
+        [SerializeField]
+        private Button rankingButton;
 
         private IResultEventDelegate resultEventDelegate;
         public override void Init(string timerText)
         {
             clearTimeText.text = timerText;
 
-            HomeButton.onClick.AddListener(OnHomeButton);
-            RankingButton.onClick.AddListener(OnRankingButton);
+            homeButton.onClick.AddListener(OnHomeButton);
+            mazeSelectButton.onClick.AddListener(OnMazeSelectButton);
+            rankingButton.onClick.AddListener(OnRankingButton);
         }
 
         public override void SetEventDelegate(IResultEventDelegate eventDelegate)
@@ -84,9 +83,15 @@ namespace Result
         {
             resultEventDelegate.LoadScene(OutGameScenes.HomeScene.ToString(), false);
         }
+
         private void OnRankingButton()
         {
             resultEventDelegate.LoadScene(OutGameScenes.RankingScene.ToString(), true);
+        }
+
+        private void OnMazeSelectButton()
+        {
+            resultEventDelegate.LoadScene(OutGameScenes.MazeSelectScene.ToString(), false);
         }
     }
 }
