@@ -57,6 +57,11 @@ public class Player : MonoBehaviour, ICamera, ILongButton
             // スタートしていない場合
             return;
         }
+        if (gameManager.IsOpenFullScreenMap)
+        {
+            // マップ表示中は何もしない
+            return;
+        }
         if (gameManager.IsGoal)
         {
             // ゴールした場合は1秒前進する

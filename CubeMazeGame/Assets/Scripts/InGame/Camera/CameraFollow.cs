@@ -124,6 +124,11 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
             // スタート前またはゴール後は何もしない
             return;
         }
+        if (gameManager.IsOpenFullScreenMap)
+        {
+            // マップ表示中は何もしない
+            return;
+        }
 
         // 前進か後退かで距離間隔を設定
         Vector3 distance = default;

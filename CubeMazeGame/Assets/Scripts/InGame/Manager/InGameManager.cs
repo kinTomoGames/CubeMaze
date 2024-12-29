@@ -1,13 +1,9 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class InGameManager : MonoBehaviour
 {
     [SerializeField]
     private CameraFollow cameraFollow = default;
-
-    [SerializeField]
-    private MiniMapCamera miniMapCamera = default;
 
     [SerializeField]
     private StartCountDownTimer startCountDownTimer = default;
@@ -17,6 +13,12 @@ public class InGameManager : MonoBehaviour
 
     [SerializeField]
     private Timer timer = default;
+
+    [SerializeField]
+    private bl_MiniMap miniMap = default;
+
+    [SerializeField]
+    private GameObject fullScreenMapBackground = default;
 
     private Player player = default;
 
@@ -33,12 +35,24 @@ public class InGameManager : MonoBehaviour
         set {  isGoal = value; }
     }
 
+    private bool isOpenFullScreenMap = false;
+
+    public bool IsOpenFullScreenMap
+    {
+        get { return isOpenFullScreenMap; }
+        set {
+            isOpenFullScreenMap = value;
+
+            fullScreenMapBackground.SetActive(isOpenFullScreenMap);
+        }
+    }
+
     void Start()
     {
         startCountDownTimer.OnStartCoundDown(OnEndStartCountDownTimer);
 
         // PlayerプレハブをGameObject型で取得
-        GameObject obj = (GameObject)Resources.Load("Player/InGame/Player_" + InGameDataTransfer.useCharacter);
+        GameObject obj = (GameObject)Resources.Load("Player/InGame/Player_" + (string.IsNullOrEmpty(InGameDataTransfer.useCharacter) ? "Gray" : InGameDataTransfer.useCharacter));
         // Playerプレハブを元に、インスタンスを生成、
         GameObject playerInstance = Instantiate(obj, new Vector3(2.0f, 0.5f, 2.5f), Quaternion.identity);
 
@@ -49,8 +63,10 @@ public class InGameManager : MonoBehaviour
 
         // プレイヤー情報が必要なクラスにそれぞれ共有
         cameraFollow.SetPlayer(player);
-        miniMapCamera.SetPlayer(player);
         forwardButoon.SetGameObject(player.gameObject);
+        
+        // ミニマップにプレイヤーを登録する
+        miniMap.Target = player.transform;
     }
 
     void Update()
