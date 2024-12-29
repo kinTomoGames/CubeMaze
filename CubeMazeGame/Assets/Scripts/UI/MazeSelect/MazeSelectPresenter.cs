@@ -232,6 +232,8 @@ namespace MazeSelect
             InGameDataTransfer.useCharacter = model.GetUseCharacter();
             // Šl“¾ŒoŒ±’l‚ğŠi”[
             InGameDataTransfer.mazeExp = manager.GetMazeExp(selectedThumbnailIndex, dataIndex);
+            // –À˜H‚Ìƒ}ƒbƒvŠg‘åãŒÀ‚ğŠi”[
+            InGameDataTransfer.fullScreenMaxCount = manager.GetMazeFullScreenMaxCount(selectedThumbnailIndex, dataIndex);
 
             // ƒV[ƒ“–¼‚ğæ“¾‚·‚é
             var sceneName = manager.GetMazeSceneName(selectedThumbnailIndex, dataIndex);

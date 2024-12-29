@@ -108,6 +108,17 @@ namespace Data
         }
 
         /// <summary>
+        /// 迷路のマップ拡大上限を取得する
+        /// </summary>
+        /// <param name="selectedThumbnailIndex">サムネイルのインデックス</param>
+        /// <param name="levelIndex">レベルのインデックス</param>
+        /// <returns></returns>
+        public int GetMazeFullScreenMaxCount(int selectedThumbnailIndex, int levelIndex)
+        {
+            return dataList[selectedThumbnailIndex].mazeDataList[levelIndex].fullScreenMaxCount;
+        }
+
+        /// <summary>
         /// 迷路の地形表示用テキストを取得する
         /// </summary>
         /// <param name="terrain"></param>

@@ -35,10 +35,10 @@ public class MazeDataManager
             switch (mazeData.terrain)
             {
                 case "Red_Brick":
-                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.RedBrick, mazeData.exp));
+                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.RedBrick, mazeData.exp, mazeData.full_screen_max_count));
                     break;
                 case "White_Brick":
-                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.WhiteBrick, mazeData.exp));
+                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.WhiteBrick, mazeData.exp, mazeData.full_screen_max_count));
                     break;
                 default:
                     break;

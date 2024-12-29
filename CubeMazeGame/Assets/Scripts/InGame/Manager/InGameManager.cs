@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class InGameManager : MonoBehaviour
@@ -20,7 +21,26 @@ public class InGameManager : MonoBehaviour
     [SerializeField]
     private GameObject fullScreenMapBackground = default;
 
+    [SerializeField]
+    private GameObject mapPlusButtonObject = default;
+
+    [SerializeField]
+    private GameObject mapMinusButtonObject = default;
+
+    [SerializeField]
+    private GameObject fullScreenButtonObject = default;
+
+    [SerializeField]
+    private GameObject fullScreenCountTextArea = default;
+
+    [SerializeField]
+    private TMP_Text fullScreenCountText = default;
+
     private Player player = default;
+
+    private int fullScreenMaxCount = 0;
+
+    private int fullScreenCount = 0;
 
     // スタートしているかどうか
     private bool isStart = false;
@@ -43,13 +63,45 @@ public class InGameManager : MonoBehaviour
         set {
             isOpenFullScreenMap = value;
 
-            fullScreenMapBackground.SetActive(isOpenFullScreenMap);
+            if (!value && (fullScreenCount == fullScreenMaxCount))
+            {
+                // マップを閉じてマップ拡大上限の場合
+                mapPlusButtonObject.SetActive(false);
+                mapMinusButtonObject.SetActive(false);
+                fullScreenButtonObject.SetActive(false);
+                fullScreenMapBackground.SetActive(false);
+
+                fullScreenCountText.color = Color.red;
+                fullScreenCountTextArea.SetActive(true);
+                return;
+            }
+            
+            if (value)
+            {
+                // マップ拡大時
+                fullScreenCount++;
+
+                fullScreenCountText.text = string.Format("{0} / {1}", fullScreenCount, fullScreenMaxCount);
+            }
+
+            mapPlusButtonObject.SetActive(value);
+            mapMinusButtonObject.SetActive(value);
+
+            fullScreenMapBackground.SetActive(value);
+
+            fullScreenCountTextArea.SetActive(!value);
         }
     }
 
     void Start()
     {
         startCountDownTimer.OnStartCoundDown(OnEndStartCountDownTimer);
+
+        fullScreenMaxCount = InGameDataTransfer.fullScreenMaxCount;
+        fullScreenCountText.text = string.Format("{0} / {1}", fullScreenCount, fullScreenMaxCount);
+
+        mapPlusButtonObject.SetActive(false);
+        mapMinusButtonObject.SetActive(false);
 
         // PlayerプレハブをGameObject型で取得
         GameObject obj = (GameObject)Resources.Load("Player/InGame/Player_" + (string.IsNullOrEmpty(InGameDataTransfer.useCharacter) ? "Gray" : InGameDataTransfer.useCharacter));

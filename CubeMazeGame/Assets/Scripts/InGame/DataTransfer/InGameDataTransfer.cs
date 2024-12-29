@@ -17,6 +17,9 @@ public static class InGameDataTransfer
     // 迷路の獲得経験値
     public static int mazeExp;
 
+    // 迷路のマップ拡大上限
+    public static int fullScreenMaxCount = 2;
+
     // 分タイマー
     public static int timerMinutes;
 

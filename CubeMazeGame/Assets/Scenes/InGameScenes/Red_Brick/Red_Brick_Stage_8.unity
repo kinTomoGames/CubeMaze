@@ -5777,6 +5777,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1212012274016950130, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1212012274016950130, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7200834310567146152, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
+      propertyPath: fullScreenCountTextArea
+      value: 
+      objectReference: {fileID: 1880271396}
     - target: {fileID: 7920555007679389347, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
       propertyPath: m_LocalPosition.x
       value: 22
@@ -5784,6 +5796,14 @@ PrefabInstance:
     - target: {fileID: 7920555007679389347, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
       propertyPath: m_LocalPosition.z
       value: 22
+      objectReference: {fileID: 0}
+    - target: {fileID: 8347558425425990414, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8347558425425990414, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8944076246378223048, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
       propertyPath: m_Name
@@ -27219,6 +27239,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4616946539103760049, guid: 271e9c5fa528d544495ab4adea861280, type: 3}
   m_PrefabInstance: {fileID: 1880166505}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1880271396 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6235746045285649720, guid: 28d283c8e284211448e6b89e9fe5ff48, type: 3}
+  m_PrefabInstance: {fileID: 349535964}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1894077778
 PrefabInstance:
