@@ -18,7 +18,7 @@ namespace Ranking
         /// <param name="callback"></param>
         public void GetRanking(Action<bool, List<PlayerLeaderboardEntry>> callback)
         {
-            RankingApiClient.GetRanking(GetMazeTerrain(), GetMazeLevel(), 0, 10, (isSuccess, data) =>
+            RankingApiClient.GetRanking(GetMazeTerrain(), GetMazeLevel(), 0, 100, (isSuccess, data) =>
             {
                 callback.Invoke(isSuccess, data);
             });

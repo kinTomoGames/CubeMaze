@@ -116,7 +116,7 @@ GameObject:
   - component: {fileID: 2157594898942153620}
   - component: {fileID: 9091783840309388769}
   m_Layer: 0
-  m_Name: Gray_pillar
+  m_Name: GrayBrick_pillar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

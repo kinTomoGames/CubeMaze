@@ -222,7 +222,7 @@ GameObject:
   - component: {fileID: 7009655663190725720}
   - component: {fileID: 7348170701968003754}
   m_Layer: 0
-  m_Name: Red_pillar
+  m_Name: RedBrick_pillar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
