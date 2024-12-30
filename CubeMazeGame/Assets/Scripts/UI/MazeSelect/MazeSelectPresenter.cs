@@ -178,8 +178,10 @@ namespace MazeSelect
             // 地形から地形表示用テキストを取得する
             var terrainText = MazeSelectManager.GetMazeTextName(terrain);
 
-            //manager
-            mazeSelectInfoDialog.Init(this, terrain, terrainText, dataIndex);
+            // マップ拡大上限を取得
+            var maxCount = manager.GetMazeFullScreenMaxCount(selectedThumbnailIndex, dataIndex);
+            // 選択ダイアログの初期化
+            mazeSelectInfoDialog.Init(this, terrain, terrainText, dataIndex, maxCount);
 
             // 選択ダイアログの非表示
             mazeSelectInfoDialogGameObject.SetActive(true);
@@ -197,6 +199,9 @@ namespace MazeSelect
                 mazeSelectInfoDialogGameObject.SetActive(false);
                 return;
             }
+            // ロード画面の表示
+            loadingView.SetActive(true);
+
             // OKの場合、シーン移動
             LoadInGameScene(dataIndex);
         }

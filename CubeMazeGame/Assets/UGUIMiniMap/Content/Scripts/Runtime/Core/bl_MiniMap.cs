@@ -162,6 +162,8 @@ public sealed class bl_MiniMap : MonoBehaviour
     private CursorLockMode wasCursorMode = CursorLockMode.None;
     private Vector3 m_mapRotationOffsetVector = Vector3.zero;
     private float minimapZoom = 0;
+    private float miniMapInitZoom = 5;
+    private float fullScreenMapInitZoom = 20;
     #endregion
 
     /// <summary>
@@ -510,7 +512,7 @@ public sealed class bl_MiniMap : MonoBehaviour
         if (mapMode != MapType.Global)
         {
             //when return of full screen, return to current height
-            Zoom = minimapZoom;
+            Zoom = miniMapInitZoom;
         }
         if (mapShape != defaultShape) { mapShape = defaultShape; }
         MiniMapUI.minimapMaskManager?.ChangeMaskType(false);
@@ -539,7 +541,7 @@ public sealed class bl_MiniMap : MonoBehaviour
         if (mapMode != MapType.Global)
         {
             //when change to full screen, the height is the max
-            Zoom = minimapZoom;
+            Zoom = fullScreenMapInitZoom;
         }
         mapShape = MapShape.Rectangle;
         MiniMapUI.minimapMaskManager?.ChangeMaskType(true);

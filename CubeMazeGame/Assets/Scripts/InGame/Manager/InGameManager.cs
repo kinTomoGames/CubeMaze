@@ -36,6 +36,9 @@ public class InGameManager : MonoBehaviour
     [SerializeField]
     private TMP_Text fullScreenCountText = default;
 
+    [SerializeField]
+    private GameObject debugObject = default;
+
     private Player player = default;
 
     private int fullScreenMaxCount = 0;
@@ -93,6 +96,11 @@ public class InGameManager : MonoBehaviour
         }
     }
 
+    private void Awake()
+    {
+        debugObject.SetActive(false);
+    }
+
     void Start()
     {
         startCountDownTimer.OnStartCoundDown(OnEndStartCountDownTimer);
@@ -102,6 +110,17 @@ public class InGameManager : MonoBehaviour
 
         mapPlusButtonObject.SetActive(false);
         mapMinusButtonObject.SetActive(false);
+
+        if (fullScreenMaxCount == 0)
+        {
+            fullScreenButtonObject.SetActive(false);
+            fullScreenCountTextArea.SetActive(false);
+        }
+        else
+        {
+            fullScreenButtonObject.SetActive(true);
+            fullScreenCountTextArea.SetActive(true);
+        }
 
         // PlayerƒvƒŒƒnƒu‚ðGameObjectŒ^‚ÅŽæ“¾
         GameObject obj = (GameObject)Resources.Load("Player/InGame/Player_" + (string.IsNullOrEmpty(InGameDataTransfer.useCharacter) ? "Gray" : InGameDataTransfer.useCharacter));

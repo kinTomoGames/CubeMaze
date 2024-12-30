@@ -25,6 +25,9 @@ namespace MazeSelect
         private TMP_Text levelText = default;
 
         [SerializeField]
+        private TMP_Text mapFullScreenMaxCountText = default;
+
+        [SerializeField]
         private Button rankingButton = default;
 
         private IMazeSelectInfoDialogDelegate dialogDelegate;
@@ -32,7 +35,7 @@ namespace MazeSelect
         private MazeTerrain mazeTerrain;
         private int dataIndex = -1;
 
-        public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int dataIndex)
+        public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int dataIndex, int fullScreenMaxCount)
         {
             // ダイアログ基盤の初期化
             this.Init("迷路選択", OnOkButton, OnCancelButton);
@@ -41,6 +44,7 @@ namespace MazeSelect
 
             this.terrainText.text = terrainText;
             this.levelText.text = (dataIndex + 1).ToString();
+            this.mapFullScreenMaxCountText.text = string.Format("マップ拡大上限回数 {0}", fullScreenMaxCount.ToString());
 
             string mazeIamgePath = string.Format("Texture/MazeImage/{0}/{0}_{1}", terrain.ToString(), dataIndex + 1);
 
