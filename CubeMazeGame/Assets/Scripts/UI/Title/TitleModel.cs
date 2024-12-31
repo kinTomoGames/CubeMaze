@@ -6,6 +6,10 @@ using UnityEngine;
 using System;
 using UnityEngine.Events;
 using MasterData;
+using Data;
+using Api;
+using static Cinemachine.DocumentationSortingAttribute;
+using UnityEngine.InputSystem;
 
 namespace Title
 {
@@ -92,6 +96,8 @@ namespace Title
                 {
                     SaveUseCharacter(useCharacter.Value);
                 }
+                // 迷路のクリアレベルを保存
+                SaveMazeClearLevel(userData);
 
                 callback.Invoke(true);
             }
@@ -243,6 +249,28 @@ namespace Title
         private void SaveUseCharacter(string characterName)
         {
             InternalData.SaveUseCharacter(characterName);
+        }
+
+        /// <summary>
+        /// 迷路のクリアレベルを保存
+        /// </summary>
+        /// <param name="userData"></param>
+        private void SaveMazeClearLevel(Dictionary<string, UserDataRecord> userData)
+        {
+            foreach (MazeTerrain terrain in Enum.GetValues(typeof(MazeTerrain)))
+            {
+                var key = string.Format("{0}_ClearLevel", terrain.ToString());
+
+                var clearLevel = 0;
+                // 成功時
+                if (userData != null && userData.TryGetValue(key, out UserDataRecord clearLevelValue))
+                {
+                    // クリアレベルがある場合
+                    clearLevel = int.Parse(clearLevelValue.Value);
+                }
+
+                InternalData.SaveMazeClearLevel(terrain, clearLevel);
+            }
         }
 
         /// <summary>

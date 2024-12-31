@@ -7,7 +7,7 @@ namespace MazeSelect
 {
     public interface IMazeSelectModelEventDelegate
     {
-        public void OnMazeData(List<MazeData> mazeData);
+        public void OnMazeData(bool isSuccess, List<MazeData> mazeData);
     }
 
     public class MazeSelectModel
@@ -29,9 +29,9 @@ namespace MazeSelect
         /// 迷路データを取得した後のコールバック
         /// </summary>
         /// <param name="data">迷路データリスト</param>
-        private void OnLoadData(List<MazeData> data)
+        private void OnLoadData(bool isSuccess, List<MazeData> data)
         {
-            eventDelegate.OnMazeData(data);
+            eventDelegate.OnMazeData(isSuccess, data);
         }
 
         /// <summary>

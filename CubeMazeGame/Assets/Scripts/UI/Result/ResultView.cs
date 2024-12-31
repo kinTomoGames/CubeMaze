@@ -7,6 +7,9 @@ namespace Result
     public class ResultView : ResultPresenterView
     {
         [SerializeField]
+        private TMP_Text mazeNameText;
+
+        [SerializeField]
         private TMP_Text clearTimeText;
 
         [SerializeField]
@@ -40,8 +43,10 @@ namespace Result
         private Button rankingButton;
 
         private IResultEventDelegate resultEventDelegate;
-        public override void Init(string timerText)
+
+        public override void Init(string timerText, string mazeNameText, int mazeLevel)
         {
+            this.mazeNameText.text = string.Format("{0} Lv.{1}", mazeNameText, mazeLevel);
             clearTimeText.text = timerText;
 
             homeButton.onClick.AddListener(OnHomeButton);

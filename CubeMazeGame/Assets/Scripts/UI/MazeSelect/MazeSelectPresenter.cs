@@ -15,7 +15,8 @@ namespace MazeSelect
         public string GetMazeTerrainSpriteName(int dataIndex);
         public int GetLevelCountFromIndex(int dataIndex);
         public bool IsAnimation();
-        public void SelectMaze(int dataIndex);
+        public void SelectMaze(int dataIndex, bool isOpen);
+        public bool GetIsOpenMaze(int dataIndex);
     }
 
     public abstract class MazeSelectPresenterView : MonoBehaviour
@@ -26,7 +27,7 @@ namespace MazeSelect
         public abstract void SetEventDelegate(IMazeSelectEventDelegate eventDelegate);
     }
 
-    public class MazeSelectPresenter : MonoBehaviour, IMazeSelectEventDelegate, IMazeSelectModelEventDelegate, IAnimationHandler, IMazeSelectInfoDialogDelegate
+    public class MazeSelectPresenter : MonoBehaviour, IMazeSelectEventDelegate, IMazeSelectModelEventDelegate, IAnimationHandler, IMazeSelectInfoDialogDelegate, IMazeSelectNotOpenDialogDelegate
     {
         [SerializeField]
         private MazeSelectView view = default;
@@ -42,6 +43,9 @@ namespace MazeSelect
 
         [SerializeField]
         private MazeSelectInfoDialog mazeSelectInfoDialog = default;
+
+        [SerializeField]
+        private MazeSelectNotOpenDialog mazeSelectNotOpenDialog = default;
 
         [SerializeField]
         private GameObject mazeSelectInfoDialogGameObject = default;
@@ -102,7 +106,7 @@ namespace MazeSelect
         /// 迷路データを取得した後のコールバック
         /// </summary>
         /// <param name="mazeData"></param>
-        public void OnMazeData(List<MazeData> mazeData)
+        public void OnMazeData(bool isSuccess, List<MazeData> mazeData)
         {
             foreach (MazeData data in mazeData)
             {
@@ -167,11 +171,34 @@ namespace MazeSelect
         }
 
         /// <summary>
+        /// 迷路がオープンしているかどうかを取得
+        /// </summary>
+        /// <param name="dataIndex"></param>
+        /// <returns></returns>
+        public bool GetIsOpenMaze(int dataIndex)
+        {
+            return manager.GetIsOpenMaze(selectedThumbnailIndex, dataIndex);
+        }
+
+        /// <summary>
         /// 迷路を選択した場合
         /// </summary>
         /// <param name="dataIndex"></param>
-        public void SelectMaze(int dataIndex)
+        public void SelectMaze(int dataIndex, bool isOpen)
         {
+            if (!isOpen)
+            {
+                // オープンしていない場合
+                mazeSelectNotOpenDialog.Init(this, dataIndex);
+
+                mazeSelectInfoDialog.gameObject.SetActive(false);
+                mazeSelectNotOpenDialog.gameObject.SetActive(true);
+
+                // 選択ダイアログの表示
+                mazeSelectInfoDialogGameObject.SetActive(true);
+                return;
+            }
+
             // データインデックスから迷路の地形を取得する
             var terrain = manager.GetMazeTerrainFromIndex(selectedThumbnailIndex);
 
@@ -183,7 +210,9 @@ namespace MazeSelect
             // 選択ダイアログの初期化
             mazeSelectInfoDialog.Init(this, terrain, terrainText, dataIndex, maxCount);
 
-            // 選択ダイアログの非表示
+            mazeSelectInfoDialog.gameObject.SetActive(true);
+            mazeSelectNotOpenDialog.gameObject.SetActive(false);
+            // 選択ダイアログの表示
             mazeSelectInfoDialogGameObject.SetActive(true);
         }
 
@@ -204,6 +233,16 @@ namespace MazeSelect
 
             // OKの場合、シーン移動
             LoadInGameScene(dataIndex);
+        }
+
+        /// <summary>
+        /// 遊べない迷路を選択した後のダイアログを閉じる場合
+        /// </summary>
+        /// <exception cref="System.NotImplementedException"></exception>
+        public void OnClickCloseButton()
+        {
+            // 選択ダイアログの表示
+            mazeSelectInfoDialogGameObject.SetActive(false);
         }
 
         public void OnClickRankingButton(MazeTerrain terrain, int level)

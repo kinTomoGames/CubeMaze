@@ -97,9 +97,12 @@ namespace MazeSelect
 
                 levelSelectChildren.Add(view);
 
+                // 迷路がオープンしているかどうか
+                bool isOpen = mazeSelectEventDelegate.GetIsOpenMaze(index);
+
                 // 選択ボタンのコンポーネントを初期化
                 var childComponent = view.GetComponent<LevelSelectChildComponent>();
-                childComponent.Init(this, index + 1);
+                childComponent.Init(this, index + 1, isOpen);
             }
         }
 
@@ -107,14 +110,14 @@ namespace MazeSelect
         /// レベルを選択した場合、コールバックされる
         /// </summary>
         /// <param name="level"></param>
-        public void OnSelectLevel(int level)
+        public void OnSelectLevel(int level, bool isOpen)
         {
             if (mazeSelectEventDelegate.IsAnimation())
             {
                 return;
             }
             Debug.Log("OnSelectLevel: " + level);
-            mazeSelectEventDelegate.SelectMaze(level - 1);
+            mazeSelectEventDelegate.SelectMaze(level - 1, isOpen);
         }
     }
 }

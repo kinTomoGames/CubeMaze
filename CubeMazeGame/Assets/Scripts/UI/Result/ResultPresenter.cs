@@ -2,7 +2,6 @@ using AnimationHander;
 using Data;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static Cinemachine.DocumentationSortingAttribute;
 
 namespace Result
 {
@@ -16,7 +15,7 @@ namespace Result
     public abstract class ResultPresenterView : MonoBehaviour
     {
         // ResultViewの初期化用抽象メソッド
-        public abstract void Init(string timerText);
+        public abstract void Init(string timerText, string mazeNameText, int mazeLevel);
         // ResultViewにインターフェースを引継ぎする抽象メソッド
         public abstract void SetEventDelegate(IResultEventDelegate eventDelegate);
     }
@@ -62,7 +61,7 @@ namespace Result
                 model.UpdateRanking(isSuccess =>
                 {
                     // 続いて経験値を更新する
-                    model.UpdateExp((isSuccess, updateLevel, updateExp, mazeExp) =>
+                    model.UpdateResult((isSuccess, updateLevel, updateExp, mazeExp) =>
                     {
                         if (!isSuccess)
                         {
@@ -97,9 +96,13 @@ namespace Result
         {
             // タイマーテキストを取得する
             var timerText = model.GetTimerText();
+            // 迷路名を取得する
+            var mazeName = model.GetMazeName();
+            // 迷路のレベルを取得する
+            var mazeLevel = model.GetMazeLevel();
 
             // ResultViewの初期化
-            view.Init(timerText);
+            view.Init(timerText, mazeName, mazeLevel);
             // ResultViewにインターフェースを渡す
             view.SetEventDelegate(this);
         }

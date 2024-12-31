@@ -50,9 +50,9 @@ namespace Result
         }
 
         /// <summary>
-        /// 経験値を更新する
+        /// リザルトから情報を更新する
         /// </summary>
-        public void UpdateExp(Action<bool, int, int, int> callback)
+        public void UpdateResult(Action<bool, int, int, int> callback)
         {
             // 現在のユーザーレベル
             var currentLevel = InternalData.GetPlayerLevel();
@@ -85,14 +85,24 @@ namespace Result
                 updateLevel = currentLevel;
             }
 
-            // 経験値とレベルを更新する
-            ExpApiClient.UpdateExpAndLevel(updateExp, updateLevel, isUpdateLevel, isSuccess =>
+            string clearLevelKey = string.Format("{0}_ClearLevel", GetMazeTerrain().ToString());
+            int clearLevel = GetMazeLevel();
+
+            // リザルトから情報を更新する
+            ResultApiClient.UpdateResult(updateExp, updateLevel, isUpdateLevel, clearLevelKey, clearLevel, isSuccess =>
             {
                 Debug.Log("Complete UpdateExp isSuccess:" + isSuccess);
+                if (!isSuccess)
+                {
+                    // エラー時
+                    callback.Invoke(isSuccess, updateLevel, updateExp, mazeExp);
+                    return;
+                }
 
                 // 更新後のレベルと経験値のアプリ内データを更新しておく
                 InternalData.SavePlayerLevel(updateLevel);
                 InternalData.SavePlayerExp(updateExp);
+                InternalData.SaveMazeClearLevel(GetMazeTerrain(), GetMazeLevel());
 
                 callback.Invoke(isSuccess, updateLevel, updateExp, mazeExp);
             });
@@ -180,6 +190,15 @@ namespace Result
         public string GetTimerText()
         {
             return string.Format("{0}:{1:D2}.{2:D2}", GetTimerMinutes(), GetTimerSeconds(), GetTimerMilliseconds());
+        }
+
+        /// <summary>
+        /// 迷路の名前を取得する
+        /// </summary>
+        /// <returns></returns>
+        public string GetMazeName()
+        {
+             return MazeSelectManager.GetMazeTextName(GetMazeTerrain());
         }
 
         /// <summary>

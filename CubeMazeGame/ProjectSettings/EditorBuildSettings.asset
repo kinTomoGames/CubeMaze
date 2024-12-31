@@ -43,7 +43,28 @@ EditorBuildSettings:
     guid: ae2dbaaa67f25684e858a6a50a5224a5
   - enabled: 1
     path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_1.unity
+    guid: e46fa228c721d084ebca1edf10693a8b
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_2.unity
     guid: 7bb251c1bfa9ca54ab045003b1fc34f2
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_3.unity
+    guid: 7ef72dd72fa92e34588f91328ca2b01d
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_4.unity
+    guid: 24efea200fccda14b9ab8dc30efee88c
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_5.unity
+    guid: 9d5b3dc53b0cd3a4ba7095cbaea5d044
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_6.unity
+    guid: f22fd3b9aac0d8241894c8728682d73f
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_7.unity
+    guid: b545c34fa88a4664aa539320a4040f1a
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_8.unity
+    guid: 68732988893eb7540b78c49d46b0bc3c
   - enabled: 1
     path: Assets/Scenes/UI/ResultScene.unity
     guid: 79b905edda041c941a78f2014bd7f4e9

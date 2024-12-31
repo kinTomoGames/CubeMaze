@@ -44,7 +44,7 @@ namespace MazeSelect
 
             this.terrainText.text = terrainText;
             this.levelText.text = (dataIndex + 1).ToString();
-            this.mapFullScreenMaxCountText.text = string.Format("マップ拡大上限回数 {0}", fullScreenMaxCount.ToString());
+            this.mapFullScreenMaxCountText.text = string.Format("拡大マップ上限回数 {0}", fullScreenMaxCount.ToString());
 
             string mazeIamgePath = string.Format("Texture/MazeImage/{0}/{0}_{1}", terrain.ToString(), dataIndex + 1);
 

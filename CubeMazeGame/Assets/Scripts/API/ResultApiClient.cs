@@ -7,13 +7,13 @@ using System;
 
 namespace Api
 {
-    public class ExpApiClient
+    public class ResultApiClient
     {
         /// <summary>
-        /// 経験値を更新する
+        /// リザルトから情報を更新する
         /// </summary>
         /// <param name="updateExp">更新後の経験値</param>
-        public static void UpdateExpAndLevel(int updateExp, int updateLevel, bool isUpdateLevel, Action<bool> callback)
+        public static void UpdateResult(int updateExp, int updateLevel, bool isUpdateLevel, string clearLevelKey, int clearLevel, Action<bool> callback)
         {
             var request = new UpdateUserDataRequest();
 
@@ -28,7 +28,10 @@ namespace Api
                         "Exp" , updateExp.ToString()
                     },
                     {
-                        "Level", updateLevel.ToString()
+                        "Level" , updateLevel.ToString()
+                    },
+                    {
+                        clearLevelKey , clearLevel.ToString()
                     }
                 };
             }
@@ -39,6 +42,9 @@ namespace Api
                 {
                     {
                         "Exp" , updateExp.ToString()
+                    },
+                    {
+                        clearLevelKey , clearLevel.ToString()
                     }
                 };
             }

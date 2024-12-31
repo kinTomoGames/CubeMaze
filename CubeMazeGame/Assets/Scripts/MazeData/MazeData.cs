@@ -22,8 +22,9 @@ namespace Data
         public MazeTerrain terrain;
         public int exp;
         public int fullScreenMaxCount;
+        public bool isOpen;
 
-        public MazeData(string id, int levelNumber, string sceneName, MazeTerrain terrain, int exp, int fullScreenMaxCount)
+        public MazeData(string id, int levelNumber, string sceneName, MazeTerrain terrain, int exp, int fullScreenMaxCount, bool isClear)
         {
             this.id = id;
             this.levelNumber = levelNumber;
@@ -31,6 +32,7 @@ namespace Data
             this.terrain = terrain;
             this.exp = exp;
             this.fullScreenMaxCount = fullScreenMaxCount;
+            this.isOpen = isClear;
         }
     }
 

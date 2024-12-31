@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using Data;
 using UnityEngine;
+using static Cinemachine.DocumentationSortingAttribute;
 
 public class InternalData
 {
@@ -11,6 +13,7 @@ public class InternalData
     private static readonly string KEY_PLAYER_LEVEL_SAVE = "KEY_PLAYER_LEVEL_SAVE";
     private static readonly string KEY_PLAYER_EXP_SAVE = "KEY_PLAYER_EXP_SAVE";
     private static readonly string KEY_USE_CHARACTER_SAVE = "KEY_USE_CHARACTER_SAVE";
+    private static readonly string KEY_CLEAR_LEVEL_SAVE = "KEY_{0}_CLEAR_LEVEL_SAVE";
 
     /// <summary>
     /// カスタムIDを取得
@@ -99,5 +102,27 @@ public class InternalData
     public static void SaveUseCharacter(string character)
     {
         PlayerPrefs.SetString(KEY_USE_CHARACTER_SAVE, character);
+    }
+
+    /// <summary>
+    /// 迷路のクリアレベルを取得
+    /// </summary>
+    /// <param name="terrain"></param>
+    /// <returns></returns>
+    public static int GetMazeClearLevel(MazeTerrain terrain)
+    {
+        string key = string.Format(KEY_CLEAR_LEVEL_SAVE, terrain.ToString());
+        return PlayerPrefs.GetInt(key);
+    }
+
+    /// <summary>
+    /// 迷路のクリアレベルを保存
+    /// </summary>
+    /// <param name="terrain"></param>
+    /// <param name="level"></param>
+    public static void SaveMazeClearLevel(MazeTerrain terrain, int level)
+    {
+        string key = string.Format(KEY_CLEAR_LEVEL_SAVE, terrain.ToString());
+        PlayerPrefs.SetInt(key, level);
     }
 }

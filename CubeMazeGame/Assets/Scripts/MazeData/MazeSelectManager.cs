@@ -119,6 +119,17 @@ namespace Data
         }
 
         /// <summary>
+        /// 迷路がオープンしているかどうか
+        /// </summary>
+        /// <param name="selectedThumbnailIndex">サムネイルのインデックス</param>
+        /// <param name="levelIndex">レベルのインデックス</param>
+        /// <returns></returns>
+        public bool GetIsOpenMaze(int selectedThumbnailIndex, int levelIndex)
+        {
+            return dataList[selectedThumbnailIndex].mazeDataList[levelIndex].isOpen;
+        }
+
+        /// <summary>
         /// 迷路の地形表示用テキストを取得する
         /// </summary>
         /// <param name="terrain"></param>

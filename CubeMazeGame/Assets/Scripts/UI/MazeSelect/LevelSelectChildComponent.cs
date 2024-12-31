@@ -7,7 +7,7 @@ namespace MazeSelect
 {
     public interface ILevelSelectChildComponent
     {
-        public void OnSelectLevel(int level);
+        public void OnSelectLevel(int level, bool isOpen);
     }
 
     public class LevelSelectChildComponent : MonoBehaviour
@@ -18,23 +18,30 @@ namespace MazeSelect
         [SerializeField]
         private Text text = default;
 
-        private MazeSelectView mazeSelectView = default;
+        [SerializeField]
+        private GameObject lockImageObject = default;
+
+        private ILevelSelectChildComponent mazeSelectView = default;
 
         private int levelNumber;
+
+        private bool isOpen = false;
         
-        public void Init(MazeSelectView mazeSelectView, int levelNumber)
+        public void Init(ILevelSelectChildComponent mazeSelectView, int levelNumber, bool isOpen)
         {
             this.mazeSelectView = mazeSelectView;
             this.levelNumber = levelNumber;
+            this.isOpen = isOpen;
 
             this.text.text = levelNumber.ToString();
+            lockImageObject.SetActive(!isOpen);
 
             button.onClick.AddListener(OnClick);
         }
 
         private void OnClick()
         {
-            mazeSelectView.OnSelectLevel(levelNumber);
+            mazeSelectView.OnSelectLevel(levelNumber, isOpen);
         }
     }
 }

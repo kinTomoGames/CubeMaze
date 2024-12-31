@@ -4,13 +4,14 @@ using PlayFab;
 using PlayFab.ClientModels;
 using Data;
 using System;
+using Api;
 
 public class MazeDataManager
 {
-    private static Action<List<MazeData>> callback;
+    private static Action<bool, List<MazeData>> callback;
 
     // PlayFabから迷路データを取得
-    public static void LoadData(Action<List<MazeData>> action)
+    public static void LoadData(Action<bool, List<MazeData>> action)
     {
         callback = action;
 
@@ -27,28 +28,33 @@ public class MazeDataManager
         // JSON配列をラップしてパース
         var mazeDataList = JsonUtility.FromJson<MazeDataForJsonList>(decodedJsonString);
 
-        List<MazeData> returnData = new List<MazeData>();
+        int redBrickClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.RedBrick);
+        int whiteBrickClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.WhiteBrick);
 
-        // データの表示
+        List<MazeData> returnData = new List<MazeData>();
+        // 迷路データを追加
         foreach (var mazeData in mazeDataList.MazeData)
         {
             switch (mazeData.terrain)
             {
                 case "Red_Brick":
-                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.RedBrick, mazeData.exp, mazeData.full_screen_max_count));
+                    bool isOpenRedBrick = mazeData.level_number <= (redBrickClearLevel + 1);
+                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.RedBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenRedBrick));
                     break;
                 case "White_Brick":
-                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.WhiteBrick, mazeData.exp, mazeData.full_screen_max_count));
+                    bool isOpenWhiteBrick = mazeData.level_number <= (whiteBrickClearLevel + 1);
+                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.WhiteBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenWhiteBrick));
                     break;
                 default:
                     break;
             }
         }
-        callback.Invoke(returnData);
+        callback.Invoke(true, returnData);
     }
 
     private static void OnError(PlayFabError error)
     {
         Debug.LogError("Failed to retrieve title data: " + error.GenerateErrorReport());
+        callback.Invoke(false, new List<MazeData>());
     }
 }
