@@ -15,7 +15,7 @@ namespace Result
     public abstract class ResultPresenterView : MonoBehaviour
     {
         // ResultViewの初期化用抽象メソッド
-        public abstract void Init(string timerText, string mazeNameText, int mazeLevel);
+        public abstract void Init(string timerText, string mazeNameText, int mazeLevel, MazeTerrain terrain);
         // ResultViewにインターフェースを引継ぎする抽象メソッド
         public abstract void SetEventDelegate(IResultEventDelegate eventDelegate);
     }
@@ -100,9 +100,11 @@ namespace Result
             var mazeName = model.GetMazeName();
             // 迷路のレベルを取得する
             var mazeLevel = model.GetMazeLevel();
+            // 迷路の地形を取得する
+            var terrain = model.GetMazeTerrain();
 
             // ResultViewの初期化
-            view.Init(timerText, mazeName, mazeLevel);
+            view.Init(timerText, mazeName, mazeLevel, terrain);
             // ResultViewにインターフェースを渡す
             view.SetEventDelegate(this);
         }

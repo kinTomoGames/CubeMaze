@@ -45,6 +45,14 @@ public class MazeDataManager
                     bool isOpenWhiteBrick = mazeData.level_number <= (whiteBrickClearLevel + 1);
                     returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.WhiteBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenWhiteBrick));
                     break;
+                case "Season":
+                    bool isOpenSeason = whiteBrickClearLevel >= 8 && whiteBrickClearLevel >= 8;
+#if DEBUG
+                    isOpenSeason = true;           
+#endif
+
+                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.Season, mazeData.exp, mazeData.full_screen_max_count, isOpenSeason));
+                    break;
                 default:
                     break;
             }

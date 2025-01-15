@@ -1,3 +1,4 @@
+using Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -44,9 +45,11 @@ namespace Result
 
         private IResultEventDelegate resultEventDelegate;
 
-        public override void Init(string timerText, string mazeNameText, int mazeLevel)
+        public override void Init(string timerText, string mazeNameText, int mazeLevel, MazeTerrain terrain)
         {
-            this.mazeNameText.text = string.Format("{0} Lv.{1}", mazeNameText, mazeLevel);
+            this.mazeNameText.text = terrain == MazeTerrain.Season
+                ? string.Format("{0} {1}", mazeNameText, mazeLevel)
+                : string.Format("{0} Lv.{1}", mazeNameText, mazeLevel);
             clearTimeText.text = timerText;
 
             homeButton.onClick.AddListener(OnHomeButton);

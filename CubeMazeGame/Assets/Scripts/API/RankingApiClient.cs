@@ -148,6 +148,11 @@ namespace Api
         /// <returns></returns>
         private static string GetRankingName(MazeTerrain terrain, int mazeLeval)
         {
+            if (terrain == MazeTerrain.Season)
+            {
+                // ƒV[ƒYƒ“‚Ìê‡
+                return string.Format("{0}_{1}", terrain.ToString(), mazeLeval);
+            }
             return string.Format("{0}_Level{1}", terrain.ToString(), mazeLeval);
         }
 

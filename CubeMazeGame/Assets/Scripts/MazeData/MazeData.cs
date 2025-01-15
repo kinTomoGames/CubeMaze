@@ -7,7 +7,10 @@ namespace Data
     {
         // ƒŒƒ“ƒKŒn
         RedBrick,
-        WhiteBrick
+        WhiteBrick,
+
+        // ƒV[ƒYƒ“Œn
+        Season
     }
 
     /// <summary>

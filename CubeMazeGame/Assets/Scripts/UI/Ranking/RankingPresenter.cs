@@ -48,7 +48,9 @@ namespace Ranking
 
             // –À˜H–¼
             var mazeName = MazeSelectManager.GetMazeTextName(model.GetMazeTerrain());
-            var mazeNameText = string.Format("{0} Lv.{1}", mazeName, model.GetMazeLevel());
+            var mazeNameText = model.GetMazeTerrain() == MazeTerrain.Season 
+                ? string.Format("{0} {1}", mazeName, model.GetMazeLevel())
+                : string.Format("{0} Lv.{1}", mazeName, model.GetMazeLevel());
 
             view.Init(mazeNameText);
             view.SetEventDelegate(this);

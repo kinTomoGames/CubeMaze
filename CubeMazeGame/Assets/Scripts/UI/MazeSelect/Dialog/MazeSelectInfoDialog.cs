@@ -43,7 +43,9 @@ namespace MazeSelect
             rankingButton.onClick.AddListener(OnRankingButton);
 
             this.terrainText.text = terrainText;
-            this.levelText.text = (dataIndex + 1).ToString();
+            this.levelText.text = terrain == MazeTerrain.Season
+                ? (dataIndex + 1).ToString()
+                : string.Format("Lv. {0}", (dataIndex + 1).ToString());
             this.mapFullScreenMaxCountText.text = string.Format("ägëÂÉ}ÉbÉvè„å¿âÒêî {0}", fullScreenMaxCount.ToString());
 
             string mazeIamgePath = string.Format("Texture/MazeImage/{0}/{0}_{1}", terrain.ToString(), dataIndex + 1);

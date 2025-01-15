@@ -77,6 +77,23 @@ namespace Result
                 // 最大値を超えている場合レベルアップ
                 updateExp = plusExp - maxExp;
                 updateLevel = currentLevel + 1;
+
+                // ユーザーレベルからレベル毎の最大経験値数を取得する
+                var nextMaxExp = MasterDataManager.instance.GetMaxExpForLevel(updateLevel);
+
+                var isUpdateLevelNext = nextMaxExp <= updateExp;
+
+                var sumNextMaxExp = nextMaxExp;
+                // さらに最大値を超えている場合レベルアップ
+                while (isUpdateLevelNext)
+                {
+                    updateExp = updateExp - (nextMaxExp);
+                    updateLevel += 1;
+
+                    nextMaxExp = MasterDataManager.instance.GetMaxExpForLevel(updateLevel);
+
+                    isUpdateLevelNext = nextMaxExp <= updateExp;
+                }
             }
             else
             {

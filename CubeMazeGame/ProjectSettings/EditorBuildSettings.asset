@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/UI/MazeSelectScene.unity
     guid: 5b6aa4eb24574ec49ba20ea8e66b993f
   - enabled: 1
-    path: Assets/Scenes/InGameScenes/Stage_1.unity
+    path: Assets/Scenes/InGameScenes/CreateStage.unity
     guid: 8cf54e661a48e6c4b88ecb8f72e67e11
   - enabled: 1
     path: Assets/Scenes/InGameScenes/Red_Brick/Red_Brick_Stage_1.unity
@@ -65,6 +65,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/InGameScenes/White_Brick/White_Brick_Stage_8.unity
     guid: 68732988893eb7540b78c49d46b0bc3c
+  - enabled: 1
+    path: Assets/Scenes/InGameScenes/Season/Season_Stage_1.unity
+    guid: b1438808841450c44afbba48c9c3ab0d
   - enabled: 1
     path: Assets/Scenes/UI/ResultScene.unity
     guid: 79b905edda041c941a78f2014bd7f4e9

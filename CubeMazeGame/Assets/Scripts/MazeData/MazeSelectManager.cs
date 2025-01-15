@@ -142,6 +142,8 @@ namespace Data
                     return "ÔƒŒƒ“ƒK";
                 case MazeTerrain.WhiteBrick:
                     return "”’ƒŒƒ“ƒK";
+                case MazeTerrain.Season:
+                    return "ƒV[ƒYƒ“";
                 default:
                     return "";
             }
