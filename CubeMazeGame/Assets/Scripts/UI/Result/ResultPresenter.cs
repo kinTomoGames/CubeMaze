@@ -51,6 +51,22 @@ namespace Result
             // ロード画面を表示
             loadingView.SetActive(true);
 
+            // リザルト画面のメイン処理
+
+            // ResultViewの初期化
+            ViewInit();
+
+            overViewAnimationHander.SetHandler(this);
+
+            // 使用しているキャラクターを生成する
+            useCharacter = model.InstantiateUseCharacter();
+
+            // OverView中は使用キャラクターを隠す
+            useCharacter.SetActive(false);
+        }
+
+        private void ResultProcess()
+        {
             // 現在の自分のランキングを取得する
             model.GetMyRankingTime((myRankingTime) =>
             {
@@ -76,17 +92,6 @@ namespace Result
                     });
                 });
             });
-
-            // ResultViewの初期化
-            ViewInit();
-
-            overViewAnimationHander.SetHandler(this);
-
-            // 使用しているキャラクターを生成する
-            useCharacter = model.InstantiateUseCharacter();
-
-            // OverView中は使用キャラクターを隠す
-            useCharacter.SetActive(false);
         }
 
         /// <summary>
