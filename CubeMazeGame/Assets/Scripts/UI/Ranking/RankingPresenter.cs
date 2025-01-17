@@ -18,7 +18,7 @@ namespace Ranking
         public abstract void SetEventDelegate(IRankingEventDelegate eventDelegate);
     }
 
-    public class RankingPresenter : MonoBehaviour, IRankingEventDelegate
+    public class RankingPresenter : MonoBehaviour, IRankingEventDelegate, IHeaderProcessDelegate
     {
         [SerializeField]
         private RankingView view = default;
@@ -41,8 +41,15 @@ namespace Ranking
         [SerializeField]
         private HeaderPresenter headerPresenter = default;
 
+        private bool isCompletedHeaderInitProcess = false;
+
+        private bool isCompletedRankingInitProcess = false;
+
         void Start()
         {
+            isCompletedHeaderInitProcess = false;
+            isCompletedRankingInitProcess = false;
+
             // ロード画面を表示
             loadingView.SetActive(true);
 
@@ -55,6 +62,7 @@ namespace Ranking
             view.Init(mazeNameText);
             view.SetEventDelegate(this);
 
+            headerPresenter.SetHeaderProcessDelegate(this);
             headerPresenter.SetIsRankingScene(true);
 
             // ランキングを取得する
@@ -95,6 +103,8 @@ namespace Ranking
 
                 view.SetMyRankingInfo(myRank, myRankingTime);
 
+                isCompletedRankingInitProcess = true;
+
                 // ロード画面の終了
                 FinishLoadingView();
             });
@@ -123,15 +133,37 @@ namespace Ranking
         }
 
         /// <summary>
-        /// ロード画面の終了
+        /// ロード画面の終了処理
         /// </summary>
         private void FinishLoadingView()
         {
-            // ロード画面の非表示
-            loadingView.SetActive(false);
+            if (isCompletedHeaderInitProcess && isCompletedRankingInitProcess)
+            {
+                // ヘッダーと迷路選択画面の初期プロセスが完了した場合
 
-            // オーバー画面の表示
-            overView.SetActive(true);
+                // overViewのアニメーション開始
+                overView.SetActive(true);
+
+                // ロード画面の非表示
+                loadingView.SetActive(false);
+            }
+        }
+
+        /// <summary>
+        /// Headerプロセスが完了した時のコールバック
+        /// </summary>
+        /// <param name="isSuccess"></param>
+        public void OnCompleteHeaderProcessInitialize(bool isSuccess)
+        {
+            if (!isSuccess)
+            {
+                // エラー時
+                return;
+            }
+            isCompletedHeaderInitProcess = true;
+
+            // ロード画面を終了する
+            FinishLoadingView();
         }
 
         public void LoadScene(string sceneName)

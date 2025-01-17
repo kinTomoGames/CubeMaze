@@ -2068,8 +2068,72 @@ PrefabInstance:
       propertyPath: m_Name
       value: Header
       objectReference: {fileID: 0}
+    - target: {fileID: 2818998342634324805, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818998342634324805, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818998342634324805, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2818998342634324805, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3318871013361440543, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
       propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3368375932338112657, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3368375932338112657, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3368375932338112657, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3368375932338112657, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5103835463290635772, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5103835463290635772, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5103835463290635772, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5103835463290635772, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139120809489818274, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139120809489818274, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139120809489818274, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139120809489818274, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7519604873632725153, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
@@ -2154,6 +2218,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 527582108304866555, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
   m_PrefabInstance: {fileID: 1471363071}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1471363073 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7446017166902904919, guid: 6d8b289d3ca9abc4184836ffd7613937, type: 3}
+  m_PrefabInstance: {fileID: 1471363071}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fa1f2f9aa149a7875934241f66a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1475546543
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3607,6 +3682,7 @@ MonoBehaviour:
   mazeSelectInfoDialog: {fileID: 497554701}
   mazeSelectNotOpenDialog: {fileID: 226756951}
   mazeSelectInfoDialogGameObject: {fileID: 1488462547}
+  headerPresenter: {fileID: 1471363073}
 --- !u!114 &3418304924122951278
 MonoBehaviour:
   m_ObjectHideFlags: 0

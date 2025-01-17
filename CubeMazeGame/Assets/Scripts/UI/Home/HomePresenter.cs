@@ -1,4 +1,5 @@
 using AnimationHander;
+using Header;
 using UnityEngine;
 
 namespace Home
@@ -18,7 +19,7 @@ namespace Home
         public abstract void SetEventDelegate(IHomeEventDelegate eventDelegate);
     }
 
-    public class HomePresenter : MonoBehaviour, IHomeEventDelegate, IAnimationHandler
+    public class HomePresenter : MonoBehaviour, IHomeEventDelegate, IAnimationHandler, IHeaderProcessDelegate
     {
         [SerializeField]
         private HomeView view = default;
@@ -32,6 +33,12 @@ namespace Home
         [SerializeField]
         private GameObject overView = default;
 
+        [SerializeField]
+        private GameObject loadingView = default;
+
+        [SerializeField]
+        private HeaderPresenter headerPresenter = default;
+
         private GameObject useCharacter = default;
 
         private bool isOverViewAnimation = false;
@@ -43,13 +50,15 @@ namespace Home
 
         void Start()
         {
-            overView.SetActive(true);
-            isOverViewAnimation = true;
+            // ロード画面の表示
+            loadingView.SetActive(true);
 
             // HomeViewの初期化
             view.Init();
             // HomeViewにインターフェースを渡す
             view.SetEventDelegate(this);
+            // HeaderPresenterにインターフェースを渡す
+            headerPresenter.SetHeaderProcessDelegate(this);
 
             overViewAnimationHander.SetHandler(this);
 
@@ -58,6 +67,19 @@ namespace Home
 
             // OverView中は使用キャラクターを隠す
             useCharacter.SetActive(false);
+        }
+
+        /// <summary>
+        /// ロード画面の終了処理
+        /// </summary>
+        private void FinishLoadingView()
+        {
+            // overViewのアニメーション開始
+            overView.SetActive(true);
+            isOverViewAnimation = true;
+
+            // ロード画面の非表示
+            loadingView.SetActive(false);
         }
 
         /// <summary>
@@ -78,6 +100,21 @@ namespace Home
 
             // 使用キャラクターを表示させる
             useCharacter.SetActive(true);
+        }
+
+        /// <summary>
+        /// Headerプロセスが完了した時のコールバック
+        /// </summary>
+        /// <param name="isSuccess"></param>
+        public void OnCompleteHeaderProcessInitialize(bool isSuccess)
+        {
+            if (!isSuccess)
+            {
+                // エラー時
+                return;
+            }
+            // ロード画面を終了する
+            FinishLoadingView();
         }
     }
 }

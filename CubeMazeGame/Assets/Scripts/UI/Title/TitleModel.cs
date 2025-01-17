@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using PlayFab.ClientModels;
 using PlayFab;
@@ -7,9 +6,6 @@ using System;
 using UnityEngine.Events;
 using MasterData;
 using Data;
-using Api;
-using static Cinemachine.DocumentationSortingAttribute;
-using UnityEngine.InputSystem;
 
 namespace Title
 {
@@ -68,7 +64,8 @@ namespace Title
             {
                 // アカウント新規作成できたらIDを保存
                 Debug.Log("Create Success");
-                SaveCustomID(result.PlayFabId);
+                SaveCustomID();
+                SavePlayFabId(result.PlayFabId);
 
                 // プレイヤー名を設定する
                 SetPlayerName();
@@ -95,6 +92,10 @@ namespace Title
                 if (userData.TryGetValue("UseCharacter", out UserDataRecord useCharacter))
                 {
                     SaveUseCharacter(useCharacter.Value);
+                }
+                if (userData.TryGetValue("SeasonStamina", out UserDataRecord seasonStamina))
+                {
+                    SaveNowSeasonStamina(int.Parse(seasonStamina.Value));
                 }
                 // 迷路のクリアレベルを保存
                 SaveMazeClearLevel(userData);
@@ -133,7 +134,8 @@ namespace Title
                 { "Name", registerPlayerName },
                 { "Level", "1" },
                 { "Exp" , "0" },
-                { "UseCharacter", "Gray" }
+                { "UseCharacter", "Gray" },
+                { "SeasonStamina" , "3" }
                 },
                 Permission = UserDataPermission.Public
             };
@@ -153,6 +155,7 @@ namespace Title
             SavePlayerLevel(1);
             SavePlayerExp(0);
             SaveUseCharacter("Gray");
+            SaveNowSeasonStamina(3);
 
             var request = new UpdateUserTitleDisplayNameRequest
             {
@@ -213,9 +216,18 @@ namespace Title
         /// <summary>
         /// カスタムIDを保存
         /// </summary>
-        private void SaveCustomID(string playFabId)
+        private void SaveCustomID()
         {
-            InternalData.SaveCustomID(customId, playFabId);
+            InternalData.SaveCustomID(customId);
+        }
+
+        /// <summary>
+        /// PlayFabIDを保存
+        /// </summary>
+        /// <param name="playFabId"></param>
+        private void SavePlayFabId(string playFabId)
+        {
+            InternalData.SavePlayFabId(playFabId);
         }
 
         /// <summary>
@@ -249,6 +261,15 @@ namespace Title
         private void SaveUseCharacter(string characterName)
         {
             InternalData.SaveUseCharacter(characterName);
+        }
+
+        /// <summary>
+        /// シーズンスタミナを保存
+        /// </summary>
+        /// <param name="stamina"></param>
+        private void SaveNowSeasonStamina(int stamina)
+        {
+            InternalData.SaveNowSeasonStamina(stamina);
         }
 
         /// <summary>

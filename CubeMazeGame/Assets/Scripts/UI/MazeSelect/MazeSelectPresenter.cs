@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using AnimationHander;
 using Data;
+using Header;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -27,7 +28,7 @@ namespace MazeSelect
         public abstract void SetEventDelegate(IMazeSelectEventDelegate eventDelegate);
     }
 
-    public class MazeSelectPresenter : MonoBehaviour, IMazeSelectEventDelegate, IMazeSelectModelEventDelegate, IAnimationHandler, IMazeSelectInfoDialogDelegate, IMazeSelectNotOpenDialogDelegate
+    public class MazeSelectPresenter : MonoBehaviour, IMazeSelectEventDelegate, IMazeSelectModelEventDelegate, IAnimationHandler, IMazeSelectInfoDialogDelegate, IMazeSelectNotOpenDialogDelegate, IHeaderProcessDelegate
     {
         [SerializeField]
         private MazeSelectView view = default;
@@ -50,6 +51,9 @@ namespace MazeSelect
         [SerializeField]
         private GameObject mazeSelectInfoDialogGameObject = default;
 
+        [SerializeField]
+        private HeaderPresenter headerPresenter = default;
+
         private MazeSelectModel model = default;
 
         private MazeSelectManager manager = default;
@@ -57,6 +61,10 @@ namespace MazeSelect
         private int selectedThumbnailIndex = 0;
 
         private bool isOverViewAnimation = false;
+
+        private bool isCompletedHeaderInitProcess = false;
+
+        private bool isCompletedMazeSelectInitProcess = false;
 
         public bool IsAnimation()
         {
@@ -70,6 +78,9 @@ namespace MazeSelect
 
         void Start()
         {
+            isCompletedHeaderInitProcess = false;
+            isCompletedMazeSelectInitProcess = false;
+
             // 選択ダイアログの非表示
             mazeSelectInfoDialogGameObject.SetActive(false);
 
@@ -78,6 +89,7 @@ namespace MazeSelect
 
             // HeaderViewにインターフェースを渡す
             view.SetEventDelegate(this);
+            headerPresenter.SetHeaderProcessDelegate(this);
 
             // マネージャーの生成
             manager = new MazeSelectManager();
@@ -90,6 +102,11 @@ namespace MazeSelect
             model.GetMazeData(this);
 
             hander.SetHandler(this);
+        }
+
+        void OnEnable()
+        {
+            Debug.Log("入ったよ！");
         }
 
         /// <summary>
@@ -122,12 +139,28 @@ namespace MazeSelect
             // MazeSelectViewの初期化
             view.Init(thumbnailMaxCount, levelMaxCount);
 
-            // overViewのアニメーション開始
-            overView.SetActive(true);
-            isOverViewAnimation = true;
+            isCompletedMazeSelectInitProcess = true;
 
-            // ロード画面の非表示
-            loadingView.SetActive(false);
+            // ロード画面の非表示し、overViewのアニメーション開始
+            FinishLoadingView();
+        }
+
+        /// <summary>
+        /// ロード画面の終了処理
+        /// </summary>
+        private void FinishLoadingView()
+        {
+            if (isCompletedHeaderInitProcess && isCompletedMazeSelectInitProcess)
+            {
+                // ヘッダーと迷路選択画面の初期プロセスが完了した場合
+
+                // overViewのアニメーション開始
+                overView.SetActive(true);
+                isOverViewAnimation = true;
+
+                // ロード画面の非表示
+                loadingView.SetActive(false);
+            }
         }
 
         /// <summary>
@@ -286,6 +319,23 @@ namespace MazeSelect
 
             // シーン移動
             SceneLoader.Instance.LoadSceneAsync(sceneName);
+        }
+
+        /// <summary>
+        /// Headerプロセスが完了した時のコールバック
+        /// </summary>
+        /// <param name="isSuccess"></param>
+        public void OnCompleteHeaderProcessInitialize(bool isSuccess)
+        {
+            if (!isSuccess)
+            {
+                // エラー時
+                return;
+            }
+            isCompletedHeaderInitProcess = true;
+
+            // ロード画面を終了する
+            FinishLoadingView();
         }
     }
 }

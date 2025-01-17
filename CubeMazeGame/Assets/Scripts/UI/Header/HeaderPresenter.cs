@@ -1,6 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using Home;
+using SeasonStamina;
 using UnityEngine;
 
 namespace Header
@@ -9,6 +7,11 @@ namespace Header
     public interface IHeaderEventDelegate
     {
         public void LoadScene(string sceneName);
+    }
+
+    public interface IHeaderProcessDelegate
+    {
+        public void OnCompleteHeaderProcessInitialize(bool isSuccess);
     }
 
     public abstract class HeaderPresenterView : MonoBehaviour
@@ -21,7 +24,7 @@ namespace Header
         public abstract void SetBackButtonImage();
     }
 
-    public class HeaderPresenter : MonoBehaviour, IHeaderEventDelegate
+    public class HeaderPresenter : MonoBehaviour, IHeaderEventDelegate, ISeasonStaminaController
     {
         [SerializeField]
         private HeaderView view = default;
@@ -29,7 +32,12 @@ namespace Header
         [SerializeField]
         private HeaderModel model = default;
 
+        [SerializeField]
+        private SeasonStaminaController seasonStaminaController = default;
+
         private bool isRankingScene = false;
+
+        private IHeaderProcessDelegate headerProcessDelegate;
 
         void Start()
         {
@@ -37,6 +45,14 @@ namespace Header
             view.Init(model.GetPlayerName(), model.GetPlayerLevel());
             // HeaderViewにインターフェースを渡す
             view.SetEventDelegate(this);
+
+            // シーズンスタミナを更新する
+            seasonStaminaController.SetDelegate(this);
+        }
+
+        public void SetHeaderProcessDelegate(IHeaderProcessDelegate processDelegate)
+        {
+            headerProcessDelegate = processDelegate;
         }
 
         /// <summary>
@@ -72,6 +88,15 @@ namespace Header
             {
                 SceneLoader.Instance.LoadSceneAsync(sceneName);
             }
+        }
+
+        /// <summary>
+        /// シーズンスタミナ更新処理が完了した時のコールバック
+        /// </summary>
+        /// <param name="isSuccess"></param>
+        public void OnCompleteUpdatingSeasonStamina(bool isSuccess)
+        {
+            headerProcessDelegate.OnCompleteHeaderProcessInitialize(isSuccess);
         }
     }
 }
