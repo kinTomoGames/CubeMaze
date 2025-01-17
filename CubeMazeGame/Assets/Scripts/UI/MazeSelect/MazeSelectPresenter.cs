@@ -229,10 +229,11 @@ namespace MazeSelect
 
                 mazeSelectNotOpenDialog.Init(this, openCondition);
 
+                // 迷路開放ダイアログの表示
                 mazeSelectInfoDialog.gameObject.SetActive(false);
                 mazeSelectNotOpenDialog.gameObject.SetActive(true);
 
-                // 選択ダイアログの表示
+                // ダイアログの表示
                 mazeSelectInfoDialogGameObject.SetActive(true);
                 return;
             }
@@ -248,9 +249,10 @@ namespace MazeSelect
             // 選択ダイアログの初期化
             mazeSelectInfoDialog.Init(this, terrain, terrainText, dataIndex, maxCount);
 
+            // 選択ダイアログの表示
             mazeSelectInfoDialog.gameObject.SetActive(true);
             mazeSelectNotOpenDialog.gameObject.SetActive(false);
-            // 選択ダイアログの表示
+            // ダイアログの表示
             mazeSelectInfoDialogGameObject.SetActive(true);
         }
 
