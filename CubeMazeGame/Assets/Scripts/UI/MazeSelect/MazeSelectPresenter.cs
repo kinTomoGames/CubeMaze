@@ -223,8 +223,11 @@ namespace MazeSelect
         {
             if (!isOpen)
             {
-                // ƒI[ƒvƒ“‚µ‚Ä‚¢‚È‚¢ê‡
-                mazeSelectNotOpenDialog.Init(this, dataIndex);
+                // ‰ğ•ú‚µ‚Ä‚¢‚È‚¢ê‡
+                // ‰ğ•úğŒ‚ğæ“¾‚·‚é
+                var openCondition = manager.GetMazeOpenCondition(selectedThumbnailIndex, dataIndex);
+
+                mazeSelectNotOpenDialog.Init(this, openCondition);
 
                 mazeSelectInfoDialog.gameObject.SetActive(false);
                 mazeSelectNotOpenDialog.gameObject.SetActive(true);

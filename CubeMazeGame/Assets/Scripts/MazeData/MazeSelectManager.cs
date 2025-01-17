@@ -119,7 +119,7 @@ namespace Data
         }
 
         /// <summary>
-        /// 迷路がオープンしているかどうか
+        /// 迷路が解放しているかどうか
         /// </summary>
         /// <param name="selectedThumbnailIndex">サムネイルのインデックス</param>
         /// <param name="levelIndex">レベルのインデックス</param>
@@ -127,6 +127,17 @@ namespace Data
         public bool GetIsOpenMaze(int selectedThumbnailIndex, int levelIndex)
         {
             return dataList[selectedThumbnailIndex].mazeDataList[levelIndex].isOpen;
+        }
+
+        /// <summary>
+        /// 迷路が解放条件
+        /// </summary>
+        /// <param name="selectedThumbnailIndex">サムネイルのインデックス</param>
+        /// <param name="levelIndex">レベルのインデックス</param>
+        /// <returns></returns>
+        public string GetMazeOpenCondition(int selectedThumbnailIndex, int levelIndex)
+        {
+            return dataList[selectedThumbnailIndex].mazeDataList[levelIndex].openCondition;
         }
 
         /// <summary>

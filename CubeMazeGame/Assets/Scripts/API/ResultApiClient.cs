@@ -1,8 +1,6 @@
-using System.Collections;
 using System.Collections.Generic;
 using PlayFab.ClientModels;
 using PlayFab;
-using UnityEngine;
 using System;
 
 namespace Api
@@ -13,41 +11,26 @@ namespace Api
         /// リザルトから情報を更新する
         /// </summary>
         /// <param name="updateExp">更新後の経験値</param>
-        public static void UpdateResult(int updateExp, int updateLevel, bool isUpdateLevel, string clearLevelKey, int clearLevel, Action<bool> callback)
+        public static void UpdateResult(int updateExp, int updateLevel, bool isUpdateLevel, string clearLevelKey, int clearLevel, bool isMaxClearLevel, Action<bool> callback)
         {
             var request = new UpdateUserDataRequest();
 
             request.Permission = UserDataPermission.Public;
 
+            var requestData = new Dictionary<string, string>();
+            requestData.Add("Exp", updateExp.ToString());
+
             if (isUpdateLevel)
             {
-                // レベルアップした場合
-                request.Data = new Dictionary<string, string>
-                {
-                    {
-                        "Exp" , updateExp.ToString()
-                    },
-                    {
-                        "Level" , updateLevel.ToString()
-                    },
-                    {
-                        clearLevelKey , clearLevel.ToString()
-                    }
-                };
+                requestData.Add("Level", updateLevel.ToString());
             }
-            else
+
+            if (isMaxClearLevel)
             {
-                // レベルアップしていない場合
-                request.Data = new Dictionary<string, string>
-                {
-                    {
-                        "Exp" , updateExp.ToString()
-                    },
-                    {
-                        clearLevelKey , clearLevel.ToString()
-                    }
-                };
+                requestData.Add(clearLevelKey, clearLevel.ToString());
             }
+
+            request.Data = requestData;
 
             PlayFabClientAPI.UpdateUserData(request, result =>
             {

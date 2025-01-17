@@ -19,12 +19,12 @@ namespace MazeSelect
 
         private IMazeSelectNotOpenDialogDelegate dialogDelegate = null;
 
-        public void Init(IMazeSelectNotOpenDialogDelegate dialogDelegate, int dataIndex)
+        public void Init(IMazeSelectNotOpenDialogDelegate dialogDelegate, string openCondition)
         {
             // ダイアログ基盤の初期化
             this.Init("迷路選択", OnOkButton, OnCancelButton);
 
-            this.messageText.text = string.Format("Lv.{0}をクリアすると解除されます。", dataIndex);
+            this.messageText.text = openCondition;
 
             this.dialogDelegate = dialogDelegate;
         }

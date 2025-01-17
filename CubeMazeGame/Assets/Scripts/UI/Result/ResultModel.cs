@@ -105,8 +105,12 @@ namespace Result
             string clearLevelKey = string.Format("{0}_ClearLevel", GetMazeTerrain().ToString());
             int clearLevel = GetMazeLevel();
 
+            int maxClearLevel = InternalData.GetMazeClearLevel(GetMazeTerrain());
+
+            bool isMaxClearLevel = clearLevel > maxClearLevel;
+
             // リザルトから情報を更新する
-            ResultApiClient.UpdateResult(updateExp, updateLevel, isUpdateLevel, clearLevelKey, clearLevel, isSuccess =>
+            ResultApiClient.UpdateResult(updateExp, updateLevel, isUpdateLevel, clearLevelKey, clearLevel, isMaxClearLevel, isSuccess =>
             {
                 Debug.Log("Complete UpdateExp isSuccess:" + isSuccess);
                 if (!isSuccess)
@@ -119,7 +123,10 @@ namespace Result
                 // 更新後のレベルと経験値のアプリ内データを更新しておく
                 InternalData.SavePlayerLevel(updateLevel);
                 InternalData.SavePlayerExp(updateExp);
-                InternalData.SaveMazeClearLevel(GetMazeTerrain(), GetMazeLevel());
+                if (isMaxClearLevel)
+                {
+                    InternalData.SaveMazeClearLevel(GetMazeTerrain(), GetMazeLevel());
+                }
 
                 callback.Invoke(isSuccess, updateLevel, updateExp, mazeExp);
             });

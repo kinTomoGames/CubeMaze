@@ -39,20 +39,25 @@ public class MazeDataManager
             {
                 case "Red_Brick":
                     bool isOpenRedBrick = mazeData.level_number <= (redBrickClearLevel + 1);
-                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.RedBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenRedBrick));
+                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.RedBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenRedBrick, mazeData.open_condition));
                     break;
                 case "White_Brick":
                     bool isOpenWhiteBrick = mazeData.level_number <= (whiteBrickClearLevel + 1);
-                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.WhiteBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenWhiteBrick));
+                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.WhiteBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenWhiteBrick, mazeData.open_condition));
                     break;
                 case "Season":
-                    bool isOpenSeason = whiteBrickClearLevel >= 8 && whiteBrickClearLevel >= 8;
-#if DEBUG
-                    isOpenSeason = true;
-#endif
+                    switch (mazeData.level_number)
+                    {
+                        case 1:
+                            // ƒV[ƒYƒ“1‚Ìê‡
+                            bool isOpenSeason = whiteBrickClearLevel >= 8 && whiteBrickClearLevel >= 8;
 
-                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.Season, mazeData.exp, mazeData.full_screen_max_count, isOpenSeason));
-                    break;
+                            returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.Season, mazeData.exp, mazeData.full_screen_max_count, isOpenSeason, mazeData.open_condition));
+                            break;
+                        default:
+                            break;
+                    }
+                   break;
                 default:
                     break;
             }
