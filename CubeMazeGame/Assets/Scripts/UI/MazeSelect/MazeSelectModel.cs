@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using API;
 using Data;
 using UnityEngine;
 
@@ -7,7 +9,7 @@ namespace MazeSelect
 {
     public interface IMazeSelectModelEventDelegate
     {
-        public void OnMazeData(bool isSuccess, List<MazeData> mazeData);
+        public void OnMazeData(bool isSuccess, List<MazeData> mazeData, int season);
     }
 
     public class MazeSelectModel
@@ -29,9 +31,21 @@ namespace MazeSelect
         /// 迷路データを取得した後のコールバック
         /// </summary>
         /// <param name="data">迷路データリスト</param>
-        private void OnLoadData(bool isSuccess, List<MazeData> data)
+        private void OnLoadData(bool isSuccess, List<MazeData> data, int season)
         {
-            eventDelegate.OnMazeData(isSuccess, data);
+            eventDelegate.OnMazeData(isSuccess, data, season);
+        }
+
+        /// <summary>
+        /// シーズンの取得
+        /// </summary>
+        /// <param name="callback"></param>
+        public void GetSeason(Action<bool, int> callback)
+        {
+            SeasonApi.GetSeason((isSuccess, season) =>
+            {
+                callback.Invoke(isSuccess, season);
+            });
         }
 
         /// <summary>

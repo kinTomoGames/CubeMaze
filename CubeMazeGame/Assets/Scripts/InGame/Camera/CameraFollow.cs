@@ -62,6 +62,12 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
 
         cameraInterface = player.GetComponent<ICamera>();
 
+        // VirtualCameraをプレイヤーに向ける対応
+        virtualCamera.LookAt = player.transform;
+    }
+
+    public void SetCameraTransform()
+    {
         // 前進する時のカメラとプレイヤーの初期の距離を指定
         forwordDiff = player.transform.position - this.transform.position;
         // 後退する時のカメラとプレイヤーの初期の距離を指定
@@ -72,9 +78,6 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
 
         // 左折する時のカメラとプレイヤーの初期の距離を指定
         leftDiff = player.transform.position - this.transform.position - new Vector3(2.5f, 0.0f, 2.5f);
-
-        // VirtualCameraをプレイヤーに向ける対応
-        virtualCamera.LookAt = player.transform;
     }
 
     void Update()

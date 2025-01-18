@@ -145,7 +145,7 @@ namespace Data
         /// </summary>
         /// <param name="terrain"></param>
         /// <returns></returns>
-        public static string GetMazeTextName(MazeTerrain terrain)
+        public static string GetMazeTextName(MazeTerrain terrain, int levelIndex)
         {
             switch (terrain)
             {
@@ -154,7 +154,7 @@ namespace Data
                 case MazeTerrain.WhiteBrick:
                     return "白レンガ";
                 case MazeTerrain.Season:
-                    return "シーズン";
+                    return string.Format("シーズン {0}", levelIndex);
                 default:
                     return "";
             }

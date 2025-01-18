@@ -26,8 +26,6 @@ namespace Result
 
                 var timeList = SplitStringFromEnd(timeString, 2);
 
-                Debug.Log(string.Join(", ", timeList));
-
                 string clearTimeText = FormatTimeString(timeList);
                 Debug.Log(clearTimeText);
 
@@ -222,7 +220,7 @@ namespace Result
         /// <returns></returns>
         public string GetMazeName()
         {
-             return MazeSelectManager.GetMazeTextName(GetMazeTerrain());
+             return MazeSelectManager.GetMazeTextName(GetMazeTerrain(), GetMazeLevel());
         }
 
         /// <summary>

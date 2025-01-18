@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -125,24 +126,37 @@ public class InGameManager : MonoBehaviour
         // PlayerプレハブをGameObject型で取得
         GameObject obj = (GameObject)Resources.Load("Player/InGame/Player_" + (string.IsNullOrEmpty(InGameDataTransfer.useCharacter) ? "Gray" : InGameDataTransfer.useCharacter));
         // Playerプレハブを元に、インスタンスを生成、
-        GameObject playerInstance = Instantiate(obj, new Vector3(2.0f, 0.5f, 2.5f), Quaternion.identity);
+        GameObject playerInstance = Instantiate(obj, new Vector3(2.0f, 3f, 2.5f), Quaternion.identity);
 
         // プレイヤー情報を取得する
         player = playerInstance.GetComponent<Player>();
         // プレイヤーにInGameManagerインスタンスを渡す
         player.SetGameManager(this);
-
-        // プレイヤー情報が必要なクラスにそれぞれ共有
-        cameraFollow.SetPlayer(player);
-        forwardButoon.SetGameObject(player.gameObject);
         
         // ミニマップにプレイヤーを登録する
         miniMap.Target = player.transform;
+
+        // プレイヤー情報が必要なクラスに共有
+        forwardButoon.SetGameObject(player.gameObject);
+
+        // カメラ設定
+        StartCoroutine(CameraInitSetting());
     }
 
-    void Update()
+    /// <summary>
+    /// カメラ初期設定の遅延処理
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator CameraInitSetting()
     {
-        
+        // プレイヤー情報をカメラクラスに共有
+        cameraFollow.SetPlayer(player);
+
+        // 3秒待つ
+        yield return new WaitForSeconds(3f);
+
+        // プレイヤー位置からカメラの位置を設定するための距離を設定
+        cameraFollow.SetCameraTransform();
     }
 
     /// <summary>

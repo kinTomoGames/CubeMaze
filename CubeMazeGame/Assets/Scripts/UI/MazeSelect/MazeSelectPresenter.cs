@@ -1,8 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using AnimationHander;
+using API;
 using Data;
 using Header;
+using SeasonStamina;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -60,6 +62,8 @@ namespace MazeSelect
 
         private int selectedThumbnailIndex = 0;
 
+        private int inSeasonNumber = 0;
+
         private bool isOverViewAnimation = false;
 
         private bool isCompletedHeaderInitProcess = false;
@@ -104,11 +108,6 @@ namespace MazeSelect
             hander.SetHandler(this);
         }
 
-        void OnEnable()
-        {
-            Debug.Log("入ったよ！");
-        }
-
         /// <summary>
         /// サムネイルを変更したかどうか
         /// </summary>
@@ -123,8 +122,15 @@ namespace MazeSelect
         /// 迷路データを取得した後のコールバック
         /// </summary>
         /// <param name="mazeData"></param>
-        public void OnMazeData(bool isSuccess, List<MazeData> mazeData)
+        public void OnMazeData(bool isSuccess, List<MazeData> mazeData, int season)
         {
+            if (!isSuccess)
+            {
+                // エラー時
+                return;
+            }
+
+            // 迷路情報を管理クラスに格納する
             foreach (MazeData data in mazeData)
             {
                 manager.Add(data);
@@ -140,6 +146,7 @@ namespace MazeSelect
             view.Init(thumbnailMaxCount, levelMaxCount);
 
             isCompletedMazeSelectInitProcess = true;
+            inSeasonNumber = season;
 
             // ロード画面の非表示し、overViewのアニメーション開始
             FinishLoadingView();
@@ -242,12 +249,12 @@ namespace MazeSelect
             var terrain = manager.GetMazeTerrainFromIndex(selectedThumbnailIndex);
 
             // 地形から地形表示用テキストを取得する
-            var terrainText = MazeSelectManager.GetMazeTextName(terrain);
+            var terrainText = MazeSelectManager.GetMazeTextName(terrain, dataIndex + 1);
 
             // マップ拡大上限を取得
             var maxCount = manager.GetMazeFullScreenMaxCount(selectedThumbnailIndex, dataIndex);
             // 選択ダイアログの初期化
-            mazeSelectInfoDialog.Init(this, terrain, terrainText, dataIndex, maxCount);
+            mazeSelectInfoDialog.Init(this, terrain, terrainText, dataIndex, maxCount, inSeasonNumber);
 
             // 選択ダイアログの表示
             mazeSelectInfoDialog.gameObject.SetActive(true);
@@ -268,11 +275,123 @@ namespace MazeSelect
                 mazeSelectInfoDialogGameObject.SetActive(false);
                 return;
             }
+            // OKの場合
             // ロード画面の表示
             loadingView.SetActive(true);
 
-            // OKの場合、シーン移動
-            LoadInGameScene(dataIndex);
+            if (manager.GetMazeSceneName(selectedThumbnailIndex, dataIndex).Contains("Season"))
+            {
+                // シーズンの場合の処理を開始
+                SeasonStartProcess(dataIndex + 1);
+            }
+            else
+            {
+                // シーズン以外の場合、シーン移動
+                LoadInGameScene(dataIndex);
+            }
+        }
+
+        /// <summary>
+        /// シーズンの開始処理
+        /// </summary>
+        /// <param name="selectSeason"></param>
+        private void SeasonStartProcess(int selectSeason)
+        {
+            // 最初に現在開催中のシーズンを取得する
+            model.GetSeason((isSuccess, season) =>
+            {
+                if (!isSuccess)
+                {
+                    // エラー時
+                    return;
+                }
+                // 成功時
+                if (season == selectSeason)
+                {
+                    // 選択したシーズンと現在開催中のシーズンが同じ場合
+                    
+                    if (InternalData.GetNowSeasonStamina() > 0)
+                    {
+                        // 内部データのシーズンスタミナがある場合
+                        // サーバーからシーズンスタミナを取得する
+                        SeasonApi.GetSeasonStamina((isSuccess, seasonStamina) =>
+                        {
+                            if (!isSuccess)
+                            {
+                                // エラー時
+                                return;
+                            }
+                            // 成功時
+                            if (seasonStamina > 0)
+                            {
+                                // サーバーのシーズンスタミナがある場合
+                                // 消費後のスタミナを取得する
+                                var staminaAfterConsumption = seasonStamina - 1;
+                                // スタミナを消費して開始する
+                                StartByConsumingStamina(selectSeason, staminaAfterConsumption);
+                            }
+                            else
+                            {
+                                // サーバーのシーズンスタミナがない場合
+                                // ここは通らないはず。通る場合は改ざんしている可能性あり
+                            }
+                        });
+                    }
+                    else
+                    {
+                        // シーズンスタミナがない場合
+                        // 翌日になっていてシーズンスタミナが更新される場合があるので確認する
+                        headerPresenter.UpdateSeasonStamina((isSuccess, isUpdatingMaxSeasonStamina) =>
+                        {
+                            if (!isSuccess)
+                            {
+                                // エラー時
+                                return;
+                            }
+
+                            if (isUpdatingMaxSeasonStamina)
+                            {
+                                // シーズンスタミナを最大まで更新された場合
+                                // 消費後のスタミナを取得する
+                                var staminaAfterConsumption = SeasonStaminaController.SEASON_STAMINA_MAX_COUNT - 1;
+                                StartByConsumingStamina(selectSeason, staminaAfterConsumption);
+                            }
+                            else
+                            {
+                                // スタミナが更新されなかった場合
+                                // TODO:: 動画広告を表示してからゲームを開始するかどうかのダイアログを表示してOKの場合開始する
+                            }
+                        });
+                    }
+                }
+                else
+                {
+                    // 現在開催中ではないシーズンの場合、シーン移動
+                    LoadInGameScene(selectSeason - 1);
+                }
+            });
+        }
+
+        /// <summary>
+        /// スタミナを消費して開始する
+        /// </summary>
+        private void StartByConsumingStamina(int selectSeason, int staminaAfterConsumption)
+        {
+            // スタミナを消費する
+            SeasonApi.SaveSeasonStamina(staminaAfterConsumption, isSuccess =>
+            {
+                if (!isSuccess)
+                {
+                    // エラー時
+                    return;
+                }
+                // 成功時、内部データのシーズンスタミナを更新する
+                InternalData.SaveNowSeasonStamina(staminaAfterConsumption);
+
+                Debug.Log("Season Maze Start!");
+                // シーンをロードしてゲームを開始
+                LoadInGameScene(selectSeason - 1);
+            });
         }
 
         /// <summary>
@@ -302,7 +421,7 @@ namespace MazeSelect
         }
 
         /// <summary>
-        /// シーン移動する
+        /// インゲームシーンに移動する
         /// </summary>
         /// <param name="dataIndex">レベル -1</param>
         public void LoadInGameScene(int dataIndex)

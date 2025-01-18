@@ -8,10 +8,10 @@ using Api;
 
 public class MazeDataManager
 {
-    private static Action<bool, List<MazeData>> callback;
+    private static Action<bool, List<MazeData>, int> callback;
 
     // PlayFabから迷路データを取得
-    public static void LoadData(Action<bool, List<MazeData>> action)
+    public static void LoadData(Action<bool, List<MazeData>, int> action)
     {
         callback = action;
 
@@ -20,10 +20,11 @@ public class MazeDataManager
 
     private static void OnSuccess(GetTitleDataResult result)
     {
-        var data = result.Data["MazeData"];
+        var mazeResultData = result.Data["MazeData"];
+        var seasonResultData = int.Parse(result.Data["Season"]);
 
         // 1. エスケープ文字を正常なJSONに変換
-        string decodedJsonString = data.Replace("\\\"", "\"");
+        string decodedJsonString = mazeResultData.Replace("\\\"", "\"");
 
         // JSON配列をラップしてパース
         var mazeDataList = JsonUtility.FromJson<MazeDataForJsonList>(decodedJsonString);
@@ -62,12 +63,12 @@ public class MazeDataManager
                     break;
             }
         }
-        callback.Invoke(true, returnData);
+        callback.Invoke(true, returnData, seasonResultData);
     }
 
     private static void OnError(PlayFabError error)
     {
         Debug.LogError("Failed to retrieve title data: " + error.GenerateErrorReport());
-        callback.Invoke(false, new List<MazeData>());
+        callback.Invoke(false, new List<MazeData>(), -1);
     }
 }

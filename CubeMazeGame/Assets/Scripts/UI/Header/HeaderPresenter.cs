@@ -1,3 +1,4 @@
+using System;
 using SeasonStamina;
 using UnityEngine;
 
@@ -53,6 +54,16 @@ namespace Header
         public void SetHeaderProcessDelegate(IHeaderProcessDelegate processDelegate)
         {
             headerProcessDelegate = processDelegate;
+        }
+
+        
+        public void UpdateSeasonStamina(Action<bool, bool> callback)
+        {
+            // シーズンスタミナを更新
+            seasonStaminaController.UpdateSeasonStamina((isSuccess, isUpdatingMaxSeasonStamina) =>
+            {
+                callback.Invoke(isSuccess, isUpdatingMaxSeasonStamina);
+            });
         }
 
         /// <summary>

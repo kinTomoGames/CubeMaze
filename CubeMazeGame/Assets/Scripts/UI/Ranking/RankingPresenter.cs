@@ -54,10 +54,11 @@ namespace Ranking
             loadingView.SetActive(true);
 
             // –À˜H–¼
-            var mazeName = MazeSelectManager.GetMazeTextName(model.GetMazeTerrain());
+            var mazeLevel = model.GetMazeLevel();
+            var mazeName = MazeSelectManager.GetMazeTextName(model.GetMazeTerrain(), mazeLevel);
             var mazeNameText = model.GetMazeTerrain() == MazeTerrain.Season 
-                ? string.Format("{0} {1}", mazeName, model.GetMazeLevel())
-                : string.Format("{0} Lv.{1}", mazeName, model.GetMazeLevel());
+                ? mazeName
+                : string.Format("{0} Lv.{1}", mazeName, mazeLevel);
 
             view.Init(mazeNameText);
             view.SetEventDelegate(this);

@@ -52,6 +52,7 @@ namespace Result
             loadingView.SetActive(true);
 
             // ƒŠƒUƒ‹ƒg‰æ–Ê‚ÌƒƒCƒ“ˆ—
+            ResultProcess();
 
             // ResultView‚Ì‰Šú‰»
             ViewInit();

@@ -48,7 +48,7 @@ namespace Result
         public override void Init(string timerText, string mazeNameText, int mazeLevel, MazeTerrain terrain)
         {
             this.mazeNameText.text = terrain == MazeTerrain.Season
-                ? string.Format("{0} {1}", mazeNameText, mazeLevel)
+                ? mazeNameText
                 : string.Format("{0} Lv.{1}", mazeNameText, mazeLevel);
             clearTimeText.text = timerText;
 

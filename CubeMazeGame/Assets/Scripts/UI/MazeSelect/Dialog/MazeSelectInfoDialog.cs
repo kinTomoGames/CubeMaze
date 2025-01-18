@@ -30,25 +30,51 @@ namespace MazeSelect
         [SerializeField]
         private Button rankingButton = default;
 
+        [SerializeField]
+        private GameObject mazeLevelTextArea = default;
+
+        [SerializeField]
+        private GameObject seasonStaminaConsumingTextArea = default;
+
+        [SerializeField]
+        private TMP_Text seasonStaminaConsumingText = default;
+
         private IMazeSelectInfoDialogDelegate dialogDelegate;
 
         private MazeTerrain mazeTerrain;
         private int dataIndex = -1;
 
-        public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int dataIndex, int fullScreenMaxCount)
+        public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int dataIndex, int fullScreenMaxCount, int inSeasonNumber)
         {
             // ダイアログ基盤の初期化
             this.Init("迷路選択", OnOkButton, OnCancelButton);
 
             rankingButton.onClick.AddListener(OnRankingButton);
 
+            bool isSeason = terrain == MazeTerrain.Season;
+            int mazeLevel = dataIndex + 1;
+
             this.terrainText.text = terrainText;
-            this.levelText.text = terrain == MazeTerrain.Season
-                ? (dataIndex + 1).ToString()
-                : string.Format("Lv. {0}", (dataIndex + 1).ToString());
+
             this.mapFullScreenMaxCountText.text = string.Format("マップ拡大上限回数 {0}", fullScreenMaxCount.ToString());
 
-            string mazeIamgePath = string.Format("Texture/MazeImage/{0}/{0}_{1}", terrain.ToString(), dataIndex + 1);
+            string mazeIamgePath = string.Format("Texture/MazeImage/{0}/{0}_{1}", terrain.ToString(), mazeLevel);
+
+            if (isSeason)
+            {
+                // シーズンの場合
+                mazeLevelTextArea.SetActive(false);
+                seasonStaminaConsumingTextArea.SetActive(true);
+                // シーズン中の迷路の場合、消費数を1とする
+                seasonStaminaConsumingText.text = inSeasonNumber == mazeLevel ? "1" : "0";
+            }
+            else
+            {
+                // シーズン以外の場合
+                mazeLevelTextArea.SetActive(true);
+                seasonStaminaConsumingTextArea.SetActive(false);
+                this.levelText.text = string.Format("Lv. {0}", mazeLevel.ToString());
+            }
 
             this.mazeImage.sprite = Resources.Load<Sprite>(mazeIamgePath);
 

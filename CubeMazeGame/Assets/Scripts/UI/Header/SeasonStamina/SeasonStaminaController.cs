@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using API;
 using PlayFab;
 using PlayFab.ClientModels;
 using UnityEngine;
@@ -22,11 +23,11 @@ namespace SeasonStamina
         [SerializeField]
         private GameObject stamina3;
 
-        private const string SEASON_STAMINA_KEY = "SeasonStamina";
-
-        private const int SEASON_STAMINA_MAX_COUNT = 3;
+        public static int SEASON_STAMINA_MAX_COUNT = 3;
 
         private ISeasonStaminaController seasonStaminaControllerDelegate;
+
+        private Action<bool, bool> callback = null;
 
         void Start()
         {
@@ -78,15 +79,19 @@ namespace SeasonStamina
         /// <summary>
         /// シーズンスタミナを更新する
         /// </summary>
-        private void UpdateSeasonStamina()
+        public void UpdateSeasonStamina(Action<bool, bool> callback = null)
         {
+            if (callback != null)
+            {
+                this.callback = callback;
+            }
             // 現在のサーバー時間を取得する
-            GetServerNowTime((isSuccess, nowTime) =>
+            ServerTimeApi.GetServerNowTime((isSuccess, nowTime) =>
             {
                 if (!isSuccess)
                 {
                     // エラー時
-                    seasonStaminaControllerDelegate.OnCompleteUpdatingSeasonStamina(false);
+                    returnData(false, false);
                     return;
                 }
                 // 保存しておいた最新の時間を取得する
@@ -97,7 +102,7 @@ namespace SeasonStamina
                     // 時間が保存されていない場合、現在日時を保存する
                     InternalData.SaveNewTime(nowTime);
 
-                    seasonStaminaControllerDelegate.OnCompleteUpdatingSeasonStamina(true);
+                    returnData(true, false);
                     return;
                 }
 
@@ -111,29 +116,7 @@ namespace SeasonStamina
                 // 日時が変更されていない場合、現在日時を保存しておく
                 InternalData.SaveNewTime(nowTime);
 
-                seasonStaminaControllerDelegate.OnCompleteUpdatingSeasonStamina(true);
-            });
-        }
-
-        /// <summary>
-        /// サーバーの現在時間を取得する
-        /// </summary>
-        /// <param name="callback"></param>
-        private void GetServerNowTime(Action<bool, DateTime> callback)
-        {
-            PlayFabClientAPI.GetTime(new GetTimeRequest(), result =>
-            {
-                Debug.Log("Success GetServerNowTime");
-                var nowUtcTime = result.Time;
-                var nowJstTime = nowUtcTime.AddHours(9);
-
-                callback.Invoke(true, nowJstTime);
-            },
-            error =>
-            {
-                // エラー時
-                Debug.LogError("Failed GetServerNowTime statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
-                callback.Invoke(false, new DateTime());
+                returnData(true, false);
             });
         }
 
@@ -142,24 +125,18 @@ namespace SeasonStamina
         /// </summary>
         private void UpdateMaxSeasonStamina(DateTime nowTime)
         {
-            var request = new GetUserDataRequest
+            // 現在のシーズンスタミナを取得する
+            SeasonApi.GetSeasonStamina((isSuccess, season) =>
             {
-                PlayFabId = InternalData.GetPlayFabId(),
-                Keys = new List<string> { "SeasonStamina" } // シーズンスタミナを指定
-            };
-
-            PlayFabClientAPI.GetUserData(request, result =>
-            {
-                Debug.Log("Success UpdateMaxSeasonStamina");
-
-                int seasonStamina = 0;
-                if (result.Data != null && result.Data.ContainsKey("SeasonStamina"))
+                if (!isSuccess)
                 {
-                    // シーズンスタミナを取得する
-                    seasonStamina = int.Parse(result.Data["SeasonStamina"].Value);
+                    // エラー時
+                    returnData(false, false);
+                    return;
                 }
+                // 成功時
 
-                if (seasonStamina < SEASON_STAMINA_MAX_COUNT)
+                if (season < SEASON_STAMINA_MAX_COUNT)
                 {
                     // シーズンスタミナが最大値より少ない場合、最大値まで回復する
                     SaveMaxSeasonStamina(nowTime);
@@ -170,13 +147,8 @@ namespace SeasonStamina
                     // 現在日時を保存しておく
                     InternalData.SaveNewTime(nowTime);
 
-                    seasonStaminaControllerDelegate.OnCompleteUpdatingSeasonStamina(true);
+                    returnData(true, false);
                 }
-            }, error =>
-            {
-                // エラー時
-                Debug.LogError("Failed UpdateMaxSeasonStamina statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
-                seasonStaminaControllerDelegate.OnCompleteUpdatingSeasonStamina(false);
             });
         }
 
@@ -185,18 +157,16 @@ namespace SeasonStamina
         /// </summary>
         private void SaveMaxSeasonStamina(DateTime nowTime)
         {
-            var request = new UpdateUserDataRequest()
+            // シーズンスタミナを最大まで回復させる
+            SeasonApi.SaveSeasonStamina(SEASON_STAMINA_MAX_COUNT, isSuccess =>
             {
-                Data = new Dictionary<string, string>
-            {
-                { SEASON_STAMINA_KEY, SEASON_STAMINA_MAX_COUNT.ToString() }
-                },
-                Permission = UserDataPermission.Public
-            };
-
-            PlayFabClientAPI.UpdateUserData(request, result =>
-            {
-                Debug.Log("Success SaveMaxSeasonStamina");
+                if (!isSuccess)
+                {
+                    // エラー時
+                    returnData(false, false);
+                    return;
+                }
+                // 成功時
                 // シーズンスタミナ画像の更新
                 UpdateSeasonStaminaImage(SEASON_STAMINA_MAX_COUNT);
 
@@ -206,13 +176,28 @@ namespace SeasonStamina
                 // 現在日時を保存しておく
                 InternalData.SaveNewTime(nowTime);
 
-                seasonStaminaControllerDelegate.OnCompleteUpdatingSeasonStamina(true);
-            }, error =>
-            {
-                // エラー時
-                Debug.LogError("Failed SaveMaxSeasonStamina statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
-                seasonStaminaControllerDelegate.OnCompleteUpdatingSeasonStamina(false);
+                Debug.Log("Success SaveMaxSeasonStamina");
+
+                returnData(true, true);
             });
+        }
+
+        /// <summary>
+        /// データ返却用メソッド
+        /// </summary>
+        /// <param name="isSuccess">成功したかどうか</param>
+        /// <param name="isUpdatingMaxSeasonStamina">Maxまでスタミナを回復したかどうか</param>
+        private void returnData(bool isSuccess, bool isUpdatingMaxSeasonStamina)
+        {
+            if (callback == null)
+            {
+                seasonStaminaControllerDelegate.OnCompleteUpdatingSeasonStamina(isSuccess);
+            }
+            else
+            {
+                callback.Invoke(isSuccess, isUpdatingMaxSeasonStamina);
+                callback = null;
+            }
         }
     }
 }
