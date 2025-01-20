@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8639960340674475709}
   - component: {fileID: 3364759703934987284}
   m_Layer: 5
-  m_Name: UseCharImage
+  m_Name: UseCharIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d86d8676231d63241b405e8b46060a31, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9b09a2f20ec09fc41a3a89edac8483a7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -656,7 +656,7 @@ MonoBehaviour:
   userLevelText: {fileID: 7718505416409690195}
   userNameText: {fileID: 1916706558173537145}
   timeText: {fileID: 682334848217413117}
-  useCharacterImage: {fileID: 3364759703934987284}
+  useCharacterIcon: {fileID: 3364759703934987284}
 --- !u!1 &5329237440280850247
 GameObject:
   m_ObjectHideFlags: 0

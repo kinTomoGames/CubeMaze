@@ -50,6 +50,7 @@ namespace Home
                 return;
             }
             Debug.Log("ƒLƒƒƒ‰•ÏX");
+            homeEventDelegate.LoadScene(OutGameScenes.ChangeCharacterScene.ToString());
         }
 
         private void OnCharTrainingButton()

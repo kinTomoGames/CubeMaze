@@ -54,7 +54,7 @@ namespace MazeSelect
         /// <returns></returns>
         public string GetUseCharacter()
         {
-            return InternalData.GetUseCharacter();
+            return InternalData.GetUseCharacterName();
         }
     }
 }

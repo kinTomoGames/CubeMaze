@@ -113,7 +113,7 @@ public class InternalData
     /// 使用キャラを取得
     /// </summary>
     /// <returns></returns>
-    public static string GetUseCharacter()
+    public static string GetUseCharacterName()
     {
         return PlayerPrefs.GetString(KEY_USE_CHARACTER_SAVE, "Gray");
     }
@@ -122,9 +122,9 @@ public class InternalData
     /// 使用キャラを保存
     /// </summary>
     /// <param name="level"></param>
-    public static void SaveUseCharacter(string character)
+    public static void SaveUseCharacterName(string characterName)
     {
-        PlayerPrefs.SetString(KEY_USE_CHARACTER_SAVE, character);
+        PlayerPrefs.SetString(KEY_USE_CHARACTER_SAVE, characterName);
     }
 
     /// <summary>

@@ -15,6 +15,8 @@ public class BouncingObject : MonoBehaviour
 
     private bool isInit = false;
 
+    private bool isActiveBounching = false;
+
     private void Start()
     {
         initVector = rb.transform.position;
@@ -47,6 +49,9 @@ public class BouncingObject : MonoBehaviour
 
                 if (rb.useGravity)
                 {
+                    // 止める場合
+                    isActiveBounching = false;
+
                     rb.useGravity = false;
 
                     rb.transform.position = initVector;
@@ -54,6 +59,9 @@ public class BouncingObject : MonoBehaviour
                 }
                 else
                 {
+                    // 開始の場合
+                    isActiveBounching = true;
+
                     rb.useGravity = true;
 
                     rb.transform.position = initVector;
@@ -66,6 +74,9 @@ public class BouncingObject : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         if (isInit)
+            return;
+
+        if (!isActiveBounching)
             return;
 
         rb.velocity = Vector3.zero; // 速度をリセットして安定させる

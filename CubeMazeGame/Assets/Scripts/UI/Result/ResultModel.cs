@@ -133,7 +133,7 @@ namespace Result
         public GameObject InstantiateUseCharacter()
         {
             // PlayerプレハブをGameObject型で取得
-            GameObject obj = (GameObject)Resources.Load("Player/OutGame/Player_" + InternalData.GetUseCharacter());
+            GameObject obj = (GameObject)Resources.Load("Player/OutGame/Player_" + InternalData.GetUseCharacterName());
             // Playerプレハブを元に、インスタンスを生成、
             var character = Instantiate(obj, new Vector3(2f, 0.7f, 0f), Quaternion.identity);
 

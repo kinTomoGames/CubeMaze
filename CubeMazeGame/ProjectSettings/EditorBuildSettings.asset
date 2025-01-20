@@ -74,4 +74,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/UI/RankingScene.unity
     guid: a7212cd0119b6fa41ba83e8841fc7654
+  - enabled: 1
+    path: Assets/Scenes/UI/ChangeCharacterScene.unity
+    guid: 636be93d45b71cc499e0e5341f9b0013
   m_configObjects: {}

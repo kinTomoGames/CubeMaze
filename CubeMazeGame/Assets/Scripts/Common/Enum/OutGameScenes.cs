@@ -1,7 +1,9 @@
 enum OutGameScenes
 {
+    TitleScene,
     HomeScene,
     MazeSelectScene,
     ResultScene,
-    RankingScene
+    RankingScene,
+    ChangeCharacterScene
 }

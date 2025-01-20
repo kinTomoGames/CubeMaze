@@ -6,6 +6,7 @@ using System;
 using UnityEngine.Events;
 using MasterData;
 using Data;
+using API;
 
 namespace Title
 {
@@ -176,11 +177,23 @@ namespace Title
             callback.Invoke(false);
         }
 
+        /// <summary>
+        /// ñºëOìoò^ê¨å˜éû
+        /// </summary>
+        /// <param name="result"></param>
         private void OnSuccessSetDisplayPlayerName(UpdateUserTitleDisplayNameResult result)
         {
-            callback.Invoke(true);
+            // ÉfÉtÉHÉãÉgÉLÉÉÉâÉNÉ^Å[Çìoò^
+            CharacterApi.RegisterCharacter("Main", "Gray_Character", isSuccess =>
+            {
+                callback.Invoke(isSuccess);
+            });
         }
 
+        /// <summary>
+        /// ñºëOìoò^é∏îséû
+        /// </summary>
+        /// <param name="error"></param>
         private void OnErrorSetDisplayPlayerName(PlayFabError error)
         {
             Debug.LogError("Error SetDisplayPlayerName Statas Code:" + error.Error);
@@ -260,7 +273,7 @@ namespace Title
         /// </summary>
         private void SaveUseCharacter(string characterName)
         {
-            InternalData.SaveUseCharacter(characterName);
+            InternalData.SaveUseCharacterName(characterName);
         }
 
         /// <summary>
