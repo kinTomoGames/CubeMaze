@@ -99,9 +99,7 @@ namespace SeasonStamina
 
                 if (newTime == null)
                 {
-                    // 時間が保存されていない場合、現在日時を保存する
-                    InternalData.SaveNewTime(nowTime);
-
+                    // 時間が保存されていない場合
                     returnData(true, false);
                     return;
                 }
@@ -109,13 +107,11 @@ namespace SeasonStamina
                 if (nowTime.Date > newTime.Value.Date)
                 {
                     // 日時が変更されている場合、シーズンスタミナを上限まで回復させる
-                    UpdateMaxSeasonStamina(nowTime);
+                    UpdateMaxSeasonStamina();
                     return;
                 }
 
-                // 日時が変更されていない場合、現在日時を保存しておく
-                InternalData.SaveNewTime(nowTime);
-
+                // 日時が変更されていない場合
                 returnData(true, false);
             });
         }
@@ -123,7 +119,7 @@ namespace SeasonStamina
         /// <summary>
         /// シーズンスタミナを最大まで更新する
         /// </summary>
-        private void UpdateMaxSeasonStamina(DateTime nowTime)
+        private void UpdateMaxSeasonStamina()
         {
             // 現在のシーズンスタミナを取得する
             SeasonApi.GetSeasonStamina((isSuccess, season) =>
@@ -139,14 +135,11 @@ namespace SeasonStamina
                 if (season < SEASON_STAMINA_MAX_COUNT)
                 {
                     // シーズンスタミナが最大値より少ない場合、最大値まで回復する
-                    SaveMaxSeasonStamina(nowTime);
+                    SaveMaxSeasonStamina();
                 }
                 else
                 {
                     // 既にシーズンスタミナが最大値の場合
-                    // 現在日時を保存しておく
-                    InternalData.SaveNewTime(nowTime);
-
                     returnData(true, false);
                 }
             });
@@ -155,7 +148,7 @@ namespace SeasonStamina
         /// <summary>
         /// シーズンスタミナを最大まで回復させる
         /// </summary>
-        private void SaveMaxSeasonStamina(DateTime nowTime)
+        private void SaveMaxSeasonStamina()
         {
             // シーズンスタミナを最大まで回復させる
             SeasonApi.SaveSeasonStamina(SEASON_STAMINA_MAX_COUNT, isSuccess =>
@@ -172,9 +165,6 @@ namespace SeasonStamina
 
                 // スタミナを保存しておく
                 InternalData.SaveNowSeasonStamina(SEASON_STAMINA_MAX_COUNT);
-
-                // 現在日時を保存しておく
-                InternalData.SaveNewTime(nowTime);
 
                 Debug.Log("Success SaveMaxSeasonStamina");
 

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using Data;
 using PlayFab;
 using PlayFab.ClientModels;
 using UnityEngine;
@@ -9,30 +11,64 @@ namespace API
     public class SeasonApi
     {
         private const string SEASON_STAMINA_KEY = "SeasonStamina";
+        private const string SEASON_KEY = "Season";
+        private const string SEASON_FORMAT = "yyyy/MM/dd";
 
         /// <summary>
         /// シーズンの取得
         /// </summary>
         /// <param name="callback"></param>
-        public static void GetSeason(Action<bool, int> callback)
+        public static void GetSeason(Action<bool, SeasonDataList, SeasonData> callback)
         {
             var request = new GetTitleDataRequest()
             {
-                Keys = new List<string>{ "Season" }
+                Keys = new List<string>{ SEASON_KEY }
             };
 
             PlayFabClientAPI.GetTitleData(request, result =>
             {
                 Debug.Log("Success GetSeason");
-                var seasonResultData = int.Parse(result.Data["Season"]);
+                var seasonResultData = result.Data[SEASON_KEY];
 
                 Debug.Log("season:" + seasonResultData);
 
-                callback.Invoke(true, seasonResultData);
+                // エスケープ文字を正常なJSONに変換
+                string decodedJsonString = seasonResultData.Replace("\\\"", "\"");
+
+                // JSON配列をラップしてパース
+                var seasonDataList = JsonUtility.FromJson<SeasonDataList>(decodedJsonString);
+
+                // サーバー時間を取得する
+                ServerTimeApi.GetServerNowTime((isSuccess, nowTime) =>
+                {
+                    if (!isSuccess)
+                    {
+                        // エラー時
+                        return;
+                    }
+                    // 成功時
+                    foreach (var seasonData in seasonDataList.SeasonData)
+                    {
+                        var seasonStartDateString = seasonData.start_date.Split(" ")[0];
+                        var seasonEndDateString = seasonData.end_date.Split(" ")[0];
+
+                        DateTime seasonStartDate = DateTime.ParseExact(seasonStartDateString, SEASON_FORMAT, CultureInfo.InvariantCulture);
+                        DateTime seasonEndDate = DateTime.ParseExact(seasonEndDateString, SEASON_FORMAT, CultureInfo.InvariantCulture);
+
+                        if (seasonStartDate <= nowTime && nowTime <= seasonEndDate)
+                        {
+                            // シーズン中の場合
+                            callback.Invoke(true, seasonDataList, seasonData);
+                            return;
+                        }
+                    }
+
+                    callback.Invoke(false, null, null);
+                });
             },error =>
             {
                 Debug.LogError("Failed GetSeason statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
-                callback.Invoke(false, -1);
+                callback.Invoke(false, null, null);
             });
         }
 

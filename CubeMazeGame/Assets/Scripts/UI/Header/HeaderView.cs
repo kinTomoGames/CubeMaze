@@ -1,4 +1,5 @@
 using Home;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -21,6 +22,12 @@ namespace Header
 
         [SerializeField]
         private Sprite backButtonSprite = default;
+
+        [SerializeField]
+        private TMP_Text seasonText = default;
+
+        [SerializeField]
+        private TMP_Text seasonDateText = default;
 
         private IHeaderEventDelegate headerEventDelegate;
 
@@ -45,6 +52,17 @@ namespace Header
         public override void SetBackButtonImage()
         {
             backButtonImage.sprite = backButtonSprite;
+        }
+
+        /// <summary>
+        /// シーズンの表示設定
+        /// </summary>
+        /// <param name="season"></param>
+        /// <param name="seasonDate"></param>
+        public void SetSeasonView(int season, string seasonDate)
+        {
+            seasonText.text = string.Format("Season {0}", season.ToString());
+            seasonDateText.text = seasonDate;
         }
 
         private void OnBackButton()

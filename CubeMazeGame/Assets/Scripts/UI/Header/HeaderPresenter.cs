@@ -107,7 +107,33 @@ namespace Header
         /// <param name="isSuccess"></param>
         public void OnCompleteUpdatingSeasonStamina(bool isSuccess)
         {
-            headerProcessDelegate.OnCompleteHeaderProcessInitialize(isSuccess);
+            if (!isSuccess)
+            {
+                // エラー時
+                headerProcessDelegate.OnCompleteHeaderProcessInitialize(isSuccess);
+                return;
+            }
+            // 成功時、シーズンを取得する
+            model.GetSeason((isSuccessGetSeason, seasonData) =>
+            {
+                if (isSuccessGetSeason)
+                {
+                    // 成功時
+                    // シーズン開始日と終了日を取得する
+                    var startDateString = seasonData.start_date.Split(' ')[0];
+                    var endDateString = seasonData.end_date.Split(' ')[0];
+
+                    // シーズン表示用のテキストを作成
+                    var seasonDateText = string.Format("{0}～{1}", startDateString, endDateString);
+                    
+                    view.SetSeasonView(seasonData.season, seasonDateText);
+
+                    InternalData.SaveNowSeason(seasonData.season);
+                }
+
+                // 返却する
+                headerProcessDelegate.OnCompleteHeaderProcessInitialize(isSuccessGetSeason);
+            });
         }
     }
 }

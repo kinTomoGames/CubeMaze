@@ -4,9 +4,13 @@ using PlayFab;
 using PlayFab.ClientModels;
 using Data;
 using System;
+using API;
+using System.Globalization;
 
 public class MazeDataManager
 {
+    private const string SEASON_FORMAT = "yyyy/MM/dd";
+
     private static Action<bool, List<MazeData>, int> callback;
 
     // PlayFabから迷路データを取得
@@ -20,13 +24,19 @@ public class MazeDataManager
     private static void OnSuccess(GetTitleDataResult result)
     {
         var mazeResultData = result.Data["MazeData"];
-        var seasonResultData = int.Parse(result.Data["Season"]);
+        var seasonResultData = result.Data["Season"];
 
-        // 1. エスケープ文字を正常なJSONに変換
-        string decodedJsonString = mazeResultData.Replace("\\\"", "\"");
+        // エスケープ文字を正常なJSONに変換
+        string decodedMazeJsonString = mazeResultData.Replace("\\\"", "\"");
 
         // JSON配列をラップしてパース
-        var mazeDataList = JsonUtility.FromJson<MazeDataForJsonList>(decodedJsonString);
+        var mazeDataList = JsonUtility.FromJson<MazeDataForJsonList>(decodedMazeJsonString);
+
+        // エスケープ文字を正常なJSONに変換
+        string decodedSeasonJsonString = seasonResultData.Replace("\\\"", "\"");
+
+        // JSON配列をラップしてパース
+        var seasonDataList = JsonUtility.FromJson<SeasonDataList>(decodedSeasonJsonString);
 
         int redBrickClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.RedBrick);
         int whiteBrickClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.WhiteBrick);
@@ -62,12 +72,40 @@ public class MazeDataManager
                     break;
             }
         }
-        callback.Invoke(true, returnData, seasonResultData);
+
+        // サーバー時間を取得する
+        ServerTimeApi.GetServerNowTime((isSuccess, nowTime) =>
+        {
+            if (!isSuccess)
+            {
+                // エラー時
+                callback.Invoke(false, null, -1);
+                return;
+            }
+            // 成功時
+            foreach (var seasonData in seasonDataList.SeasonData)
+            {
+                var seasonStartDateString = seasonData.start_date.Split(" ")[0];
+                var seasonEndDateString = seasonData.end_date.Split(" ")[0];
+
+                DateTime seasonStartDate = DateTime.ParseExact(seasonStartDateString, SEASON_FORMAT, CultureInfo.InvariantCulture);
+                DateTime seasonEndDate = DateTime.ParseExact(seasonEndDateString, SEASON_FORMAT, CultureInfo.InvariantCulture);
+
+                if (seasonStartDate <= nowTime && nowTime <= seasonEndDate)
+                {
+                    // シーズン中の場合
+                    callback.Invoke(true, returnData, seasonData.season);
+                    return;
+                }
+            }
+
+            callback.Invoke(false, null, -1);
+        });
     }
 
     private static void OnError(PlayFabError error)
     {
         Debug.LogError("Failed to retrieve title data: " + error.GenerateErrorReport());
-        callback.Invoke(false, new List<MazeData>(), -1);
+        callback.Invoke(false, null, -1);
     }
 }

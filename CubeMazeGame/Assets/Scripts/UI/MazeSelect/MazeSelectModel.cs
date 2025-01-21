@@ -42,8 +42,9 @@ namespace MazeSelect
         /// <param name="callback"></param>
         public void GetSeason(Action<bool, int> callback)
         {
-            SeasonApi.GetSeason((isSuccess, season) =>
+            SeasonApi.GetSeason((isSuccess, seasonDateList, seasonData) =>
             {
+                var season = seasonData != null ? seasonData.season : 0;
                 callback.Invoke(isSuccess, season);
             });
         }

@@ -20,6 +20,7 @@ public class InternalData
     private static readonly string KEY_CLEAR_LEVEL_SAVE = "KEY_{0}_CLEAR_LEVEL_SAVE";
     private static readonly string KEY_NEW_TIME_SAVE = "KEY_NEW_TIME_SAVE";
     private static readonly string KEY_SEASON_STAMINA_SAVE = "KEY_SEASON_STAMINA_SAVE";
+    private static readonly string KEY_SEASON_SAVE = "KEY_SEASON_SAVE";
 
     /// <summary>
     /// カスタムIDを取得
@@ -205,5 +206,23 @@ public class InternalData
     public static void SaveNowSeasonStamina(int stamina)
     {
         PlayerPrefs.SetInt(KEY_SEASON_STAMINA_SAVE, stamina);
+    }
+
+    /// <summary>
+    /// 現在のシーズンを取得
+    /// </summary>
+    /// <returns></returns>
+    public static int GetNowSeason()
+    {
+        return PlayerPrefs.GetInt(KEY_SEASON_SAVE, 0);
+    }
+
+    /// <summary>
+    /// 現在のシーズンを保存
+    /// </summary>
+    /// <param name="season"></param>
+    public static void SaveNowSeason(int season)
+    {
+        PlayerPrefs.SetInt(KEY_SEASON_SAVE, season);
     }
 }

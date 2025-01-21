@@ -21,6 +21,8 @@ namespace API
                 // JST‚É•ÏŠ·‚·‚é
                 var nowJstTime = nowUtcTime.AddHours(9);
 
+                InternalData.SaveNewTime(nowJstTime);
+
                 callback.Invoke(true, nowJstTime);
             },
             error =>
