@@ -86,7 +86,7 @@ namespace SeasonStamina
                 this.callback = callback;
             }
             // 現在のサーバー時間を取得する
-            ServerTimeApi.GetServerNowTime((isSuccess, nowTime) =>
+            ServerTimeApi.GetServerNowTime((isSuccess, nowTime, beforeTime) =>
             {
                 if (!isSuccess)
                 {
@@ -94,17 +94,15 @@ namespace SeasonStamina
                     returnData(false, false);
                     return;
                 }
-                // 保存しておいた最新の時間を取得する
-                DateTime? newTime = InternalData.GetNewTime();
 
-                if (newTime == null)
+                if (beforeTime == null)
                 {
                     // 時間が保存されていない場合
                     returnData(true, false);
                     return;
                 }
 
-                if (nowTime.Date > newTime.Value.Date)
+                if (nowTime.Date > beforeTime.Value.Date)
                 {
                     // 日時が変更されている場合、シーズンスタミナを上限まで回復させる
                     UpdateMaxSeasonStamina();

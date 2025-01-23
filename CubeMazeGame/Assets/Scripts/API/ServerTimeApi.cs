@@ -11,7 +11,7 @@ namespace API
         /// サーバーの現在時間を取得する
         /// </summary>
         /// <param name="callback"></param>
-        public static void GetServerNowTime(Action<bool, DateTime> callback)
+        public static void GetServerNowTime(Action<bool, DateTime, DateTime?> callback)
         {
             PlayFabClientAPI.GetTime(new GetTimeRequest(), result =>
             {
@@ -21,15 +21,18 @@ namespace API
                 // JSTに変換する
                 var nowJstTime = nowUtcTime.AddHours(9);
 
+                // 前回の時間を取得する
+                var beforeJstTime = InternalData.GetNewTime();
+
                 InternalData.SaveNewTime(nowJstTime);
 
-                callback.Invoke(true, nowJstTime);
+                callback.Invoke(true, nowJstTime, beforeJstTime);
             },
             error =>
             {
                 // エラー時
                 Debug.LogError("Failed GetServerNowTime statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
-                callback.Invoke(false, new DateTime());
+                callback.Invoke(false, new DateTime(), null);
             });
         }
     }

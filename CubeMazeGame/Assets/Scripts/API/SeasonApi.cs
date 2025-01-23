@@ -39,7 +39,7 @@ namespace API
                 var seasonDataList = JsonUtility.FromJson<SeasonDataList>(decodedJsonString);
 
                 // サーバー時間を取得する
-                ServerTimeApi.GetServerNowTime((isSuccess, nowTime) =>
+                ServerTimeApi.GetServerNowTime((isSuccess, nowTime, beforeTime) =>
                 {
                     if (!isSuccess)
                     {

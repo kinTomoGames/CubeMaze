@@ -44,7 +44,7 @@ public class MazeDataManager
         int whiteBrickClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.WhiteBrick);
 
         // サーバー時間を取得する
-        ServerTimeApi.GetServerNowTime((isSuccess, nowTime) =>
+        ServerTimeApi.GetServerNowTime((isSuccess, nowTime, beforeTime) =>
         {
             if (!isSuccess)
             {
