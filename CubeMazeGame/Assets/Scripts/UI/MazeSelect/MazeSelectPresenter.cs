@@ -253,8 +253,12 @@ namespace MazeSelect
 
             // マップ拡大上限を取得
             var maxCount = manager.GetMazeFullScreenMaxCount(selectedThumbnailIndex, dataIndex);
+
+            // ランキング報酬を取得
+            var mazeRankingRewards = manager.GetMazeRankingRewards(selectedThumbnailIndex, dataIndex);
+
             // 選択ダイアログの初期化
-            mazeSelectInfoDialog.Init(this, terrain, terrainText, dataIndex, maxCount, inSeasonNumber);
+            mazeSelectInfoDialog.Init(this, terrain, terrainText, dataIndex, maxCount, inSeasonNumber, mazeRankingRewards);
 
             // 選択ダイアログの表示
             mazeSelectInfoDialog.gameObject.SetActive(true);
@@ -404,11 +408,12 @@ namespace MazeSelect
             mazeSelectInfoDialogGameObject.SetActive(false);
         }
 
-        public void OnClickRankingButton(MazeTerrain terrain, int level)
+        public void OnClickRankingButton(MazeTerrain terrain, int level, List<MazeRankingReward> mazeRankingRewards)
         {
             // ランキング表示情報を引き継ぐためにデータを格納
             RankingDataTransfer.mazeTerrain = terrain;
             RankingDataTransfer.mazeLevel = level;
+            RankingDataTransfer.mazeRankingReward = mazeRankingRewards;
 
             // ランキング画面に遷移
             LoadScene(OutGameScenes.RankingScene.ToString(), LoadSceneMode.Additive);
@@ -437,6 +442,8 @@ namespace MazeSelect
             InGameDataTransfer.mazeExp = manager.GetMazeExp(selectedThumbnailIndex, dataIndex);
             // 迷路のマップ拡大上限を格納
             InGameDataTransfer.fullScreenMaxCount = manager.GetMazeFullScreenMaxCount(selectedThumbnailIndex, dataIndex);
+            // 迷路ランキング報酬
+            InGameDataTransfer.mazeRankingRewards = manager.GetMazeRankingRewards(selectedThumbnailIndex, dataIndex);
 
             // シーン名を取得する
             var sceneName = manager.GetMazeSceneName(selectedThumbnailIndex, dataIndex);

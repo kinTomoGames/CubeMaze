@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Data;
 
 /// <summary>
@@ -16,6 +17,9 @@ public static class InGameDataTransfer
 
     // –À˜H‚ÌŠl“¾ŒoŒ±’l
     public static int mazeExp;
+
+    // –À˜Hƒ‰ƒ“ƒLƒ“ƒO•ñV
+    public static List<MazeRankingReward> mazeRankingRewards;
 
     // –À˜H‚Ìƒ}ƒbƒvŠg‘åãŒÀ
     public static int fullScreenMaxCount = 1;

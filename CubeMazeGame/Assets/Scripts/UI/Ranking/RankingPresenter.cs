@@ -8,12 +8,14 @@ namespace Ranking
     public interface IRankingEventDelegate
     {
         public void LoadScene(string sceneName);
+
+        public void ShowRankingRewardDialog();
     }
 
     public abstract class RankingPresenterView : MonoBehaviour
     {
         // RankingViewの初期化用抽象メソッド
-        public abstract void Init(string mazeNameText);
+        public abstract void Init(string mazeNameText, bool isSeason);
         // RankingViewにインターフェースを引継ぎする抽象メソッド
         public abstract void SetEventDelegate(IRankingEventDelegate eventDelegate);
     }
@@ -53,14 +55,17 @@ namespace Ranking
             // ロード画面を表示
             loadingView.SetActive(true);
 
+            // シーズンかどうか
+            bool isSeason = model.GetMazeTerrain() == MazeTerrain.Season;
+
             // 迷路名
             var mazeLevel = model.GetMazeLevel();
             var mazeName = MazeSelectManager.GetMazeTextName(model.GetMazeTerrain(), mazeLevel);
-            var mazeNameText = model.GetMazeTerrain() == MazeTerrain.Season 
+            var mazeNameText = isSeason
                 ? mazeName
                 : string.Format("{0} Lv.{1}", mazeName, mazeLevel);
 
-            view.Init(mazeNameText);
+            view.Init(mazeNameText, isSeason);
             view.SetEventDelegate(this);
 
             headerPresenter.SetHeaderProcessDelegate(this);
@@ -169,6 +174,14 @@ namespace Ranking
 
         public void LoadScene(string sceneName)
         {
+        }
+
+        /// <summary>
+        /// ランキング報酬ダイアログを表示する
+        /// </summary>
+        public void ShowRankingRewardDialog()
+        {
+
         }
     }
 }

@@ -141,6 +141,17 @@ namespace Data
         }
 
         /// <summary>
+        /// 迷路ランキング報酬を取得する
+        /// </summary>
+        /// <param name="selectedThumbnailIndex">サムネイルのインデックス</param>
+        /// <param name="levelIndex">レベルのインデックス</param>
+        /// <returns></returns>
+        public List<MazeRankingReward> GetMazeRankingRewards(int selectedThumbnailIndex, int levelIndex)
+        {
+            return dataList[selectedThumbnailIndex].mazeDataList[levelIndex].rankingRewards;
+        }
+
+        /// <summary>
         /// 迷路の地形表示用テキストを取得する
         /// </summary>
         /// <param name="terrain"></param>

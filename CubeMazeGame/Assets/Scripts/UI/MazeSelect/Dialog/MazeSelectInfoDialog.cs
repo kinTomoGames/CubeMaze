@@ -1,5 +1,6 @@
 
 
+using System.Collections.Generic;
 using Data;
 using TMPro;
 using UnityEngine;
@@ -10,7 +11,7 @@ namespace MazeSelect
     public interface IMazeSelectInfoDialogDelegate
     {
         public void OnClickDialogButton(bool isOk, int dataIndex);
-        public void OnClickRankingButton(MazeTerrain terrain, int level);
+        public void OnClickRankingButton(MazeTerrain terrain, int level, List<MazeRankingReward> mazeRankingRewards);
     }
 
     public class MazeSelectInfoDialog : DialogBase
@@ -43,8 +44,9 @@ namespace MazeSelect
 
         private MazeTerrain mazeTerrain;
         private int dataIndex = -1;
+        private List<MazeRankingReward> mazeRankingRewards;
 
-        public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int dataIndex, int fullScreenMaxCount, int inSeasonNumber)
+        public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int dataIndex, int fullScreenMaxCount, int inSeasonNumber, List<MazeRankingReward> mazeRankingRewards)
         {
             // ダイアログ基盤の初期化
             this.Init("迷路選択", OnOkButton, OnCancelButton);
@@ -53,6 +55,8 @@ namespace MazeSelect
 
             bool isSeason = terrain == MazeTerrain.Season;
             int mazeLevel = dataIndex + 1;
+
+            this.mazeRankingRewards = mazeRankingRewards;
 
             this.terrainText.text = terrainText;
 
@@ -90,7 +94,7 @@ namespace MazeSelect
 
         private void OnRankingButton()
         {
-            dialogDelegate.OnClickRankingButton(mazeTerrain, dataIndex + 1);
+            dialogDelegate.OnClickRankingButton(mazeTerrain, dataIndex + 1, mazeRankingRewards);
         }
 
         /// <summary>

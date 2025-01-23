@@ -107,5 +107,10 @@ namespace Ranking
         {
             return RankingDataTransfer.mazeLevel;
         }
+
+        public List<MazeRankingReward> GetMazeRankingRewards()
+        {
+            return RankingDataTransfer.mazeRankingReward;
+        }
     }
 }

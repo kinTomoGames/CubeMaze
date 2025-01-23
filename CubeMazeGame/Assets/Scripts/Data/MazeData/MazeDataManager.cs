@@ -6,6 +6,7 @@ using Data;
 using System;
 using API;
 using System.Globalization;
+using UnityEditor.PackageManager;
 
 public class MazeDataManager
 {
@@ -23,6 +24,7 @@ public class MazeDataManager
 
     private static void OnSuccess(GetTitleDataResult result)
     {
+        Debug.Log("Success LoadData");
         var mazeResultData = result.Data["MazeData"];
         var seasonResultData = result.Data["Season"];
 
@@ -40,38 +42,6 @@ public class MazeDataManager
 
         int redBrickClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.RedBrick);
         int whiteBrickClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.WhiteBrick);
-
-        List<MazeData> returnData = new List<MazeData>();
-        // 迷路データを追加
-        foreach (var mazeData in mazeDataList.MazeData)
-        {
-            switch (mazeData.terrain)
-            {
-                case "Red_Brick":
-                    bool isOpenRedBrick = mazeData.level_number <= (redBrickClearLevel + 1);
-                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.RedBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenRedBrick, mazeData.open_condition));
-                    break;
-                case "White_Brick":
-                    bool isOpenWhiteBrick = mazeData.level_number <= (whiteBrickClearLevel + 1);
-                    returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.WhiteBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenWhiteBrick, mazeData.open_condition));
-                    break;
-                case "Season":
-                    switch (mazeData.level_number)
-                    {
-                        case 1:
-                            // シーズン1の場合
-                            bool isOpenSeason = whiteBrickClearLevel >= 8 && whiteBrickClearLevel >= 8;
-
-                            returnData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.Season, mazeData.exp, mazeData.full_screen_max_count, isOpenSeason, mazeData.open_condition));
-                            break;
-                        default:
-                            break;
-                    }
-                   break;
-                default:
-                    break;
-            }
-        }
 
         // サーバー時間を取得する
         ServerTimeApi.GetServerNowTime((isSuccess, nowTime) =>
@@ -93,8 +63,8 @@ public class MazeDataManager
 
                 if (seasonStartDate <= nowTime && nowTime <= seasonEndDate)
                 {
-                    // シーズン中の場合
-                    callback.Invoke(true, returnData, seasonData.season);
+                    // シーズン中の場合、返却する
+                    ReturnProcess(mazeDataList, redBrickClearLevel, whiteBrickClearLevel, seasonData.season);
                     return;
                 }
             }
@@ -107,5 +77,62 @@ public class MazeDataManager
     {
         Debug.LogError("Failed to retrieve title data: " + error.GenerateErrorReport());
         callback.Invoke(false, null, -1);
+    }
+
+    /// <summary>
+    /// 返却処理
+    /// </summary>
+    /// <param name="mazeDataList"></param>
+    /// <param name="redBrickClearLevel"></param>
+    /// <param name="whiteBrickClearLevel"></param>
+    /// <param name="season"></param>
+    private static void ReturnProcess(MazeDataForJsonList mazeDataList, int redBrickClearLevel, int whiteBrickClearLevel, int season)
+    {
+        List<MazeData> returnMazeData = new List<MazeData>();
+        // 迷路データを追加
+        foreach (var mazeData in mazeDataList.MazeData)
+        {
+            switch (mazeData.terrain)
+            {
+                case "Red_Brick":
+                    bool isOpenRedBrick = mazeData.level_number <= (redBrickClearLevel + 1);
+                    returnMazeData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.RedBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenRedBrick, mazeData.open_condition, null));
+                    break;
+                case "White_Brick":
+                    bool isOpenWhiteBrick = mazeData.level_number <= (whiteBrickClearLevel + 1);
+                    returnMazeData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.WhiteBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenWhiteBrick, mazeData.open_condition, null));
+                    break;
+                case "Season":
+                    if (season < mazeData.level_number)
+                    {
+                        // シーズン以上の場合迷路データに含めない
+                        break;
+                    }
+                    switch (mazeData.level_number)
+                    {
+                        case 1:
+                            // シーズン1の場合
+                            bool isOpenSeason1 = whiteBrickClearLevel >= 8 && whiteBrickClearLevel >= 8;
+
+                            returnMazeData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.Season, mazeData.exp, mazeData.full_screen_max_count, isOpenSeason1, mazeData.open_condition, mazeData.ranking_Rewards));
+                            break;
+                        case 2:
+                            // シーズン2の場合
+                            // TODO:: 適当なデータで作成しているので本実装をする
+                            bool isOpenSeason2 = whiteBrickClearLevel >= 8 && whiteBrickClearLevel >= 8;
+
+                            returnMazeData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.Season, mazeData.exp, mazeData.full_screen_max_count, isOpenSeason2, mazeData.open_condition, mazeData.ranking_Rewards));
+                            break;
+                        default:
+                            break;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        // 返却
+        callback.Invoke(true, returnMazeData, season);
     }
 }

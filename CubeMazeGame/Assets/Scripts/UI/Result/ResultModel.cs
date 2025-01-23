@@ -180,6 +180,11 @@ namespace Result
             return InGameDataTransfer.mazeTerrain;
         }
 
+        public List<MazeRankingReward> GetMazeRankingRewards()
+        {
+            return InGameDataTransfer.mazeRankingRewards;
+        }
+
         public int GetMazeLevel()
         {
             return InGameDataTransfer.mazeLevel;

@@ -146,6 +146,7 @@ namespace Result
                 // ランキング画面に遷移する場合、ランキング表示情報のデータを格納する
                 RankingDataTransfer.mazeTerrain = model.GetMazeTerrain();
                 RankingDataTransfer.mazeLevel = model.GetMazeLevel();
+                RankingDataTransfer.mazeRankingReward = model.GetMazeRankingRewards();
             }
             SceneLoader.Instance.LoadSceneAsync(sceneName, isRankingScene ? LoadSceneMode.Additive : LoadSceneMode.Single);
         }

@@ -27,8 +27,10 @@ namespace Data
         public int fullScreenMaxCount;
         public bool isOpen;
         public string openCondition;
+        public List<MazeRankingReward> rankingRewards;
 
-        public MazeData(string id, int levelNumber, string sceneName, MazeTerrain terrain, int exp, int fullScreenMaxCount, bool isClear, string openCondition)
+
+        public MazeData(string id, int levelNumber, string sceneName, MazeTerrain terrain, int exp, int fullScreenMaxCount, bool isClear, string openCondition, List<MazeRankingReward> rankingRewards)
         {
             this.id = id;
             this.levelNumber = levelNumber;
@@ -38,7 +40,23 @@ namespace Data
             this.fullScreenMaxCount = fullScreenMaxCount;
             this.isOpen = isClear;
             this.openCondition = openCondition;
+            this.rankingRewards = rankingRewards;
         }
+    }
+
+    [Serializable]
+    public class MazeRankingRewardItemInfo
+    {
+        public string item_id;
+        public int number;
+    }
+
+    [Serializable]
+    public class MazeRankingReward
+    {
+        public List<MazeRankingRewardItemInfo> item_info;
+        public int start_place;
+        public int end_place;
     }
 
     /// <summary>
@@ -54,6 +72,7 @@ namespace Data
         public int exp;
         public int full_screen_max_count;
         public string open_condition;
+        public List<MazeRankingReward> ranking_Rewards;
     }
 
     /// <summary>

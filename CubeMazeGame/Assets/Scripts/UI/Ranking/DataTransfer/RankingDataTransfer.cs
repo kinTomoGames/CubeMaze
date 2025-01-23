@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Data;
 
 /// <summary>
@@ -10,4 +11,7 @@ public static class RankingDataTransfer
 
     // –À˜H‚ÌƒŒƒxƒ‹
     public static int mazeLevel;
+
+    // ƒ‰ƒ“ƒLƒ“ƒO•ñV
+    public static List<MazeRankingReward> mazeRankingReward;
 }
