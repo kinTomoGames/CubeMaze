@@ -20,7 +20,7 @@ namespace Ranking
         public abstract void SetEventDelegate(IRankingEventDelegate eventDelegate);
     }
 
-    public class RankingPresenter : MonoBehaviour, IRankingEventDelegate, IHeaderProcessDelegate
+    public class RankingPresenter : MonoBehaviour, IRankingEventDelegate, IHeaderProcessDelegate, IRankingRewardDialogDelegate
     {
         [SerializeField]
         private RankingView view = default;
@@ -43,6 +43,12 @@ namespace Ranking
         [SerializeField]
         private HeaderPresenter headerPresenter = default;
 
+        [SerializeField]
+        private GameObject rankingRewardDialogBackground = default;
+
+        [SerializeField]
+        private RankingRewardDialog rankingRewardDialog = default;
+
         private bool isCompletedHeaderInitProcess = false;
 
         private bool isCompletedRankingInitProcess = false;
@@ -51,6 +57,9 @@ namespace Ranking
         {
             isCompletedHeaderInitProcess = false;
             isCompletedRankingInitProcess = false;
+
+            // ランキング報酬ダイアログを閉じる
+            rankingRewardDialogBackground.SetActive(false);
 
             // ロード画面を表示
             loadingView.SetActive(true);
@@ -181,7 +190,19 @@ namespace Ranking
         /// </summary>
         public void ShowRankingRewardDialog()
         {
+            // ランキング報酬ダイアログの初期化
+            rankingRewardDialog.Init(this, model.GetMazeRankingRewards());
+            // ランキング報酬ダイアログの表示
+            rankingRewardDialogBackground.SetActive(true);
+        }
 
+        /// <summary>
+        /// ランキング報酬ダイアログを閉じる
+        /// </summary>
+        public void OnClickDialogCloseButton()
+        {
+            // ランキング報酬ダイアログを閉じる
+            rankingRewardDialogBackground.SetActive(false);
         }
     }
 }

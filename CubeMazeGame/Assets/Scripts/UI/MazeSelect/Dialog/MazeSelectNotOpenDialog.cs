@@ -1,7 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using Data;
-using MazeSelect;
 using TMPro;
 using UnityEngine;
 
