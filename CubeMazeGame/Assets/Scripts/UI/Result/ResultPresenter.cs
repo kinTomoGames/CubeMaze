@@ -64,6 +64,17 @@ namespace Result
 
             // OverView中は使用キャラクターを隠す
             useCharacter.SetActive(false);
+
+            // BGMの再生
+            PlayOutGameBgm();
+        }
+        
+        /// <summary>
+        /// BGMの再生
+        /// </summary>
+        private void PlayOutGameBgm()
+        {
+            BgmManager.Instance.PlayOutGameBgm();
         }
 
         private void ResultProcess()

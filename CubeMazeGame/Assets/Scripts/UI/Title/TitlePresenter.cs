@@ -48,6 +48,9 @@ namespace Title
             dialog.gameObject.SetActive(false);
             accountCreateDialog.Init(this);
 
+            // アウトゲーム用のBGMを再生
+            BgmManager.Instance.PlayOutGameBgm();
+
             // コルーチンの起動
             StartCoroutine(DelayCoroutine(1, () =>
             {

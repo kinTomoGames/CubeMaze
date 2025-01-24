@@ -87,8 +87,8 @@ public class Player : MonoBehaviour, ICamera, ILongButton
 
             if (timer >= 1.0f)
             {
-                // 1秒経過した場合
-                if (timer >= 5.0f)
+                // 6秒経過した場合
+                if (timer >= 6.0f)
                 {
                     // 5秒経過した場合
                     // タイマーをリセット

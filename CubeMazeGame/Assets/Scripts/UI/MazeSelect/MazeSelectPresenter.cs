@@ -431,6 +431,9 @@ namespace MazeSelect
         /// <param name="dataIndex">ƒŒƒxƒ‹ -1</param>
         public void LoadInGameScene(int dataIndex)
         {
+            // GBM‚ğ~‚ß‚é
+            BgmManager.Instance.StopPlayingBgm();
+
             // ƒQ[ƒ€î•ñ‚ğˆø‚«Œp‚®‚½‚ß‚Éƒf[ƒ^‚ğŠi”[
             // ’nŒ`ƒf[ƒ^‚ğŠi”[
             InGameDataTransfer.mazeTerrain = manager.GetMazeTerrainFromIndex(selectedThumbnailIndex);

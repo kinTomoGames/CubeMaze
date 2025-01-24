@@ -56,7 +56,15 @@ public class InGameManager : MonoBehaviour
 
     public bool IsGoal {
         get { return isGoal; }
-        set {  isGoal = value; }
+        set {
+            isGoal = value;
+
+            if (value)
+            {
+                // ゴールした場合、ゴール用のBGMを再生する
+                PlayGoalBgm();
+            }
+        }
     }
 
     private bool isOpenFullScreenMap = false;
@@ -139,15 +147,32 @@ public class InGameManager : MonoBehaviour
         // プレイヤー情報が必要なクラスに共有
         forwardButoon.SetGameObject(player.gameObject);
 
+        // BGMの再生
+        PlayInGameBgm();
+
         // カメラ設定
         StartCoroutine(CameraInitSetting());
+    }
+
+    /// <summary>
+    /// インゲームBGMの再生
+    /// </summary>
+    private void PlayInGameBgm()
+    {
+        // BGMの再生
+        BgmManager.Instance.PlayInGameBgm();
+    }
+
+    private void PlayGoalBgm()
+    {
+        BgmManager.Instance.PlayGoalBgm();
     }
 
     /// <summary>
     /// カメラ初期設定の遅延処理
     /// </summary>
     /// <returns></returns>
-    IEnumerator CameraInitSetting()
+    private IEnumerator CameraInitSetting()
     {
         // プレイヤー情報をカメラクラスに共有
         cameraFollow.SetPlayer(player);
