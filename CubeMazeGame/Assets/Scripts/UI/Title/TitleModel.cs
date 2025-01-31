@@ -98,6 +98,10 @@ namespace Title
                 {
                     SaveNowSeasonStamina(int.Parse(seasonStamina.Value));
                 }
+                if (userData.TryGetValue("IsBgmPlay", out UserDataRecord isBgmPlay))
+                {
+                    SaveIsBgmPlay(bool.Parse(isBgmPlay.Value));
+                }
                 // –À˜H‚ÌƒNƒŠƒAƒŒƒxƒ‹‚ğ•Û‘¶
                 SaveMazeClearLevel(userData);
 
@@ -136,7 +140,8 @@ namespace Title
                 { "Level", "1" },
                 { "Exp" , "0" },
                 { "UseCharacter", "Gray" },
-                { "SeasonStamina" , "3" }
+                { "SeasonStamina", "3" },
+                { "IsBgmPlay", "true" }
                 },
                 Permission = UserDataPermission.Public
             };
@@ -157,6 +162,7 @@ namespace Title
             SavePlayerExp(0);
             SaveUseCharacter("Gray");
             SaveNowSeasonStamina(3);
+            SaveIsBgmPlay(true);
 
             var request = new UpdateUserTitleDisplayNameRequest
             {
@@ -283,6 +289,15 @@ namespace Title
         private void SaveNowSeasonStamina(int stamina)
         {
             InternalData.SaveNowSeasonStamina(stamina);
+        }
+
+        /// <summary>
+        /// BGMÄ¶î•ñ‚ğ•Û‘¶
+        /// </summary>
+        /// <param name="stamina"></param>
+        private void SaveIsBgmPlay(bool isBgmPlay)
+        {
+            InternalData.SaveIsBgmPlay(isBgmPlay);
         }
 
         /// <summary>

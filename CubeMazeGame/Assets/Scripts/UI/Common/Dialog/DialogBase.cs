@@ -29,6 +29,8 @@ public class DialogBase : MonoBehaviour
             // タイトル設定
             this.title.text = title;
 
+        RemoveListener();
+
         // ボタンクリックハンドリング登録
         okButton?.onClick.AddListener(okButtonCallback);
         // キャンセルボタンはOptionなのでこちらで管理する
@@ -39,5 +41,11 @@ public class DialogBase : MonoBehaviour
     {
         if (animator != null)
             animator.enabled = true;
+    }
+
+    private void RemoveListener()
+    {
+        okButton?.onClick.RemoveAllListeners();
+        cancelButton?.onClick.RemoveAllListeners();
     }
 }

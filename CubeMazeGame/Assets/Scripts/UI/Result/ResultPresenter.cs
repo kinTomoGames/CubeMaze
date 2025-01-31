@@ -74,7 +74,7 @@ namespace Result
         /// </summary>
         private void PlayOutGameBgm()
         {
-            BgmManager.Instance.PlayOutGameBgm();
+            BgmManager.Instance.PlayOutGameBgm(false);
         }
 
         private void ResultProcess()

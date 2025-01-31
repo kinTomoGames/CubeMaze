@@ -49,7 +49,7 @@ namespace Title
             accountCreateDialog.Init(this);
 
             // アウトゲーム用のBGMを再生
-            BgmManager.Instance.PlayOutGameBgm();
+            BgmManager.Instance.PlayOutGameBgm(false);
 
             // コルーチンの起動
             StartCoroutine(DelayCoroutine(1, () =>

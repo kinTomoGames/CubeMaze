@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.InputSystem.InputSettings;
 
 public class BgmManager : MonoBehaviour
 {
@@ -36,8 +37,16 @@ public class BgmManager : MonoBehaviour
     /// <summary>
     /// ƒAƒEƒgƒQ[ƒ€Œn‚ÌBGM‚ğÄ¶
     /// </summary>
-    public void PlayOutGameBgm()
+    public void PlayOutGameBgm(bool isSetting)
     {
+        if (!isSetting)
+        {
+            if (!InternalData.GetIsBgmPlay())
+            {
+                // Ä¶‚µ‚È‚¢İ’è‚Ìê‡
+                return;
+            }
+        }
         StopPlayingBgm();
 
         audioSource.pitch = 1.0f;
@@ -54,6 +63,12 @@ public class BgmManager : MonoBehaviour
     /// </summary>
     public void PlayInGameBgm()
     {
+        if (!InternalData.GetIsBgmPlay())
+        {
+            // Ä¶‚µ‚È‚¢İ’è‚Ìê‡
+            return;
+        }
+
         StopPlayingBgm();
 
         audioSource.pitch = 1.0f;
@@ -70,6 +85,12 @@ public class BgmManager : MonoBehaviour
     /// </summary>
     public void PlayGoalBgm()
     {
+        if (!InternalData.GetIsBgmPlay())
+        {
+            // Ä¶‚µ‚È‚¢İ’è‚Ìê‡
+            return;
+        }
+
         StopPlayingBgm();
 
         // ƒS[ƒ‹‚ÌBGM‚Í1.5”{‘¬‚É‚·‚é

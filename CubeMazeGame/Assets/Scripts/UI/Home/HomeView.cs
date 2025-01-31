@@ -69,6 +69,7 @@ namespace Home
                 return;
             }
             Debug.Log("ƒƒjƒ…[");
+            homeEventDelegate.LoadScene(OutGameScenes.MenuScene.ToString());
         }
     }
 }

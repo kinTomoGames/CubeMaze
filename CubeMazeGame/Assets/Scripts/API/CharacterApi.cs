@@ -15,7 +15,6 @@ namespace API
             public bool grantedItems;
         }
 
-
         private const string USE_CHARACTER_KEY = "UseCharacter";
 
         /// <summary>
@@ -105,7 +104,7 @@ namespace API
 
             PlayFabClientAPI.UpdateUserData(request, result =>
             {
-                // 
+                // ¬Œ÷Žž
                 Debug.Log("Success SaveUseCharacterName");
                 callback.Invoke(true);
             }, error =>

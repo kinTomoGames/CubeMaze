@@ -21,6 +21,7 @@ public class InternalData
     private static readonly string KEY_NEW_TIME_SAVE = "KEY_NEW_TIME_SAVE";
     private static readonly string KEY_SEASON_STAMINA_SAVE = "KEY_SEASON_STAMINA_SAVE";
     private static readonly string KEY_SEASON_SAVE = "KEY_SEASON_SAVE";
+    private static readonly string KEY_IS_BGM_PLAY_SAVE = "KEY_IS_BGM_PLAY_SAVE";
 
     /// <summary>
     /// ƒJƒXƒ^ƒ€ID‚ğæ“¾
@@ -224,5 +225,25 @@ public class InternalData
     public static void SaveNowSeason(int season)
     {
         PlayerPrefs.SetInt(KEY_SEASON_SAVE, season);
+    }
+
+    /// <summary>
+    /// BGMÄ¶î•ñ‚ğæ“¾
+    /// </summary>
+    /// <returns></returns>
+    public static bool GetIsBgmPlay()
+    {
+        int isBgmPlayInt = PlayerPrefs.GetInt(KEY_IS_BGM_PLAY_SAVE, 1);
+        return isBgmPlayInt == 1;
+    }
+
+    /// <summary>
+    /// BGMÄ¶î•ñ‚ğ•Û‘¶
+    /// </summary>
+    /// <param name="isBgmPlay"></param>
+    public static void SaveIsBgmPlay(bool isBgmPlay)
+    {
+        int isBgmPlayInt = isBgmPlay ? 1 : 0;
+        PlayerPrefs.SetInt(KEY_IS_BGM_PLAY_SAVE, isBgmPlayInt);
     }
 }

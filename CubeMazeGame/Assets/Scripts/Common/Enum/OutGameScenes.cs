@@ -5,5 +5,6 @@ enum OutGameScenes
     MazeSelectScene,
     ResultScene,
     RankingScene,
-    ChangeCharacterScene
+    ChangeCharacterScene,
+    MenuScene
 }
