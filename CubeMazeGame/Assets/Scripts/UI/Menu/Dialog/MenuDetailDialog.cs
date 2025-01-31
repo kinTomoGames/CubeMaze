@@ -101,8 +101,8 @@ namespace Menu
                             }
                         }
                         break;
-                    case MenuType.Trophy:
-                        break;
+                    //case MenuType.Trophy:
+                    //    break;
                     case MenuType.LicenseList:
                         break;
                     case MenuType.PrivacyPolicy:
@@ -144,8 +144,8 @@ namespace Menu
                     // BGMèÓïÒÇÃèâä˙âª
                     ggmSettingArea.Init(this, initIsPlayBgm);
                     break;
-                case MenuType.Trophy:
-                    break;
+                //case MenuType.Trophy:
+                //    break;
                 case MenuType.LicenseList:
                     break;
                 case MenuType.PrivacyPolicy:

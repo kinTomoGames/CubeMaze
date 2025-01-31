@@ -8,7 +8,7 @@ namespace Menu
     {
         Notification,
         BgmSetting,
-        Trophy,
+        // Trophy, トロフィー機能は後々で良い
         LicenseList,
         PrivacyPolicy
     }

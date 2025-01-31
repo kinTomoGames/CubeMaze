@@ -14,8 +14,8 @@ namespace Menu
                     return "お知らせ";
                 case MenuType.BgmSetting:
                     return "BGM設定";
-                case MenuType.Trophy:
-                    return "トロフィー";
+                //case MenuType.Trophy:
+                //    return "トロフィー";
                 case MenuType.LicenseList:
                     return "ライセンス一覧";
                 case MenuType.PrivacyPolicy:
