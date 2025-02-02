@@ -1,5 +1,7 @@
 using System;
+using AnimationHander;
 using Data;
+using GoogleMobileAds.Api;
 using Header;
 using UnityEngine;
 
@@ -19,7 +21,7 @@ namespace Menu
         public abstract void SetEventDelegate(IMenuEventDelegate eventDelegate);
     }
 
-    public class MenuPresenter : MonoBehaviour, IMenuEventDelegate, IHeaderProcessDelegate, IMenuContentView, IMenuDetailDialogDelegate
+    public class MenuPresenter : MonoBehaviour, IMenuEventDelegate, IHeaderProcessDelegate, IMenuContentView, IMenuDetailDialogDelegate, IAnimationHandler
     {
         [SerializeField]
         private MenuView view = default;
@@ -37,6 +39,9 @@ namespace Menu
         private GameObject loadingView = default;
 
         [SerializeField]
+        private AnimationHandler overViewAnimationHander = default;
+
+        [SerializeField]
         private GameObject overView = default;
 
         [SerializeField]
@@ -47,6 +52,9 @@ namespace Menu
 
         [SerializeField]
         private MenuDetailDialog menuDetailDialog = default;
+
+        [SerializeField]
+        private AdmobUnitBanner banner = default;
 
         private const string PRIVACY_POLICY_URL = "https://kintomogames.github.io/index.html";
 
@@ -69,6 +77,8 @@ namespace Menu
             view.SetEventDelegate(this);
 
             headerPresenter.SetHeaderProcessDelegate(this);
+
+            overViewAnimationHander.SetHandler(this);
 
             // メニューコンテンツの追加処理
             AddScrollContentViewProcess();
@@ -130,6 +140,8 @@ namespace Menu
 
         public void LoadScene(string sceneName)
         {
+            // 広告バナーの破棄
+            banner.DestroyBanner();
         }
 
         public void OnCompleteHeaderProcessInitialize(bool isSuccess)
@@ -211,6 +223,12 @@ namespace Menu
                 return;
             }
             menuDetailDialogBackground.SetActive(false);
+        }
+
+        public void OnAnimationComplete()
+        {
+            // 広告バナーの表示
+            banner.ShowBanner(AdPosition.BottomLeft);
         }
     }
 }

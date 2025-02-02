@@ -1,4 +1,5 @@
 using System;
+using GoogleMobileAds.Api;
 using SeasonStamina;
 using UnityEngine;
 
@@ -35,6 +36,9 @@ namespace Header
 
         [SerializeField]
         private SeasonStaminaController seasonStaminaController = default;
+
+        [SerializeField]
+        private AdmobUnitBanner banner = default;
 
         private bool isRankingScene = false;
 
@@ -89,6 +93,13 @@ namespace Header
         {
             if (isRankingScene)
             {
+                if (banner == null)
+                {
+                    banner = GameObject.Find("AdMobBanner").GetComponent<AdmobUnitBanner>();
+                }
+                // 広告バナーの破棄
+                banner.ShowBanner(AdPosition.BottomRight);
+
                 // ランキング画面の場合
                 SetIsRankingScene(false);
 
@@ -97,6 +108,9 @@ namespace Header
             }
             else
             {
+                // 広告バナーの破棄
+                banner.DestroyBanner();
+
                 SceneLoader.Instance.LoadSceneAsync(sceneName);
             }
         }

@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using System.Reflection;
 using AnimationHander;
 using API;
 using Data;
+using GoogleMobileAds.Api;
 using Header;
 using UnityEngine;
 using UnityEngine.UI;
@@ -55,6 +57,9 @@ namespace ChangeCharacter
 
         [SerializeField]
         private Button selectOkButton = default;
+
+        [SerializeField]
+        private AdmobUnitBanner banner = default;
 
         private GameObject useCharacter = default;
 
@@ -158,6 +163,9 @@ namespace ChangeCharacter
 
         public void LoadScene(string sceneName)
         {
+            // 広告バナーの破棄
+            banner.DestroyBanner();
+
             SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
 
@@ -166,6 +174,9 @@ namespace ChangeCharacter
         /// </summary>
         public void OnAnimationComplete()
         {
+            // 広告バナーの表示
+            banner.ShowBanner(AdPosition.BottomLeft);
+
             // 使用キャラクターを表示させる
             useCharacter.SetActive(true);
         }

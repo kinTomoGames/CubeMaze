@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using AnimationHander;
 using API;
 using Data;
+using GoogleMobileAds.Api;
 using Header;
 using SeasonStamina;
 using UnityEngine;
@@ -36,7 +37,7 @@ namespace MazeSelect
         private MazeSelectView view = default;
 
         [SerializeField]
-        private AnimationHandler hander = default;
+        private AnimationHandler overViewAnimationHander = default;
 
         [SerializeField]
         private GameObject overView = default;
@@ -55,6 +56,9 @@ namespace MazeSelect
 
         [SerializeField]
         private HeaderPresenter headerPresenter = default;
+
+        [SerializeField]
+        private AdmobUnitBanner banner = default;
 
         private MazeSelectModel model = default;
 
@@ -105,7 +109,7 @@ namespace MazeSelect
             // Modelへ迷路データ取得依頼
             model.GetMazeData(this);
 
-            hander.SetHandler(this);
+            overViewAnimationHander.SetHandler(this);
         }
 
         /// <summary>
@@ -210,6 +214,9 @@ namespace MazeSelect
         public void OnAnimationComplete()
         {
             isOverViewAnimation = false;
+
+            // 広告バナーの表示
+            banner.ShowBanner(AdPosition.BottomRight);
         }
 
         /// <summary>
@@ -410,6 +417,9 @@ namespace MazeSelect
 
         public void OnClickRankingButton(MazeTerrain terrain, int level, List<MazeRankingReward> mazeRankingRewards)
         {
+            // 広告バナーの破棄
+            banner.DestroyBanner();
+
             // ランキング表示情報を引き継ぐためにデータを格納
             RankingDataTransfer.mazeTerrain = terrain;
             RankingDataTransfer.mazeLevel = level;
@@ -433,6 +443,9 @@ namespace MazeSelect
         {
             // GBMを止める
             BgmManager.Instance.StopPlayingBgm();
+
+            // 広告バナーの破棄
+            banner.DestroyBanner();
 
             // ゲーム情報を引き継ぐためにデータを格納
             // 地形データを格納

@@ -1,4 +1,6 @@
+using System.Reflection;
 using AnimationHander;
+using GoogleMobileAds.Api;
 using Header;
 using UnityEngine;
 
@@ -38,6 +40,9 @@ namespace Home
 
         [SerializeField]
         private HeaderPresenter headerPresenter = default;
+
+        [SerializeField]
+        private AdmobUnitBanner banner = default;
 
         private GameObject useCharacter = default;
 
@@ -88,6 +93,9 @@ namespace Home
         /// <param name="sceneName"></param>
         public void LoadScene(string sceneName)
         {
+            // 広告バナーの破棄
+            banner.DestroyBanner();
+
             SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
 
@@ -96,6 +104,9 @@ namespace Home
         /// </summary>
         public void OnAnimationComplete()
         {
+            // 広告バナーの表示
+            banner.ShowBanner(AdPosition.BottomLeft);
+
             isOverViewAnimation = false;
 
             // 使用キャラクターを表示させる

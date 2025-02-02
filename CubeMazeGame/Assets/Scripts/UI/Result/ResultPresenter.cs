@@ -1,5 +1,6 @@
 using AnimationHander;
 using Data;
+using GoogleMobileAds.Api;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -36,6 +37,9 @@ namespace Result
 
         [SerializeField]
         private GameObject overView = default;
+
+        [SerializeField]
+        private AdmobUnitBanner banner = default;
 
         private GameObject useCharacter = default;
 
@@ -146,12 +150,18 @@ namespace Result
         {
             isOverViewAnimation = false;
 
+            // 広告バナーの表示
+            banner.ShowBanner(AdPosition.BottomRight);
+
             // 使用キャラクターを表示させる
             useCharacter.SetActive(true);
         }
 
         public void LoadScene(string sceneName, bool isRankingScene)
         {
+            // 広告バナーの破棄
+            banner.DestroyBanner();
+
             if (isRankingScene)
             {
                 // ランキング画面に遷移する場合、ランキング表示情報のデータを格納する
@@ -159,6 +169,7 @@ namespace Result
                 RankingDataTransfer.mazeLevel = model.GetMazeLevel();
                 RankingDataTransfer.mazeRankingReward = model.GetMazeRankingRewards();
             }
+            
             SceneLoader.Instance.LoadSceneAsync(sceneName, isRankingScene ? LoadSceneMode.Additive : LoadSceneMode.Single);
         }
     }

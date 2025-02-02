@@ -121,7 +121,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 7028713581485866535}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.124777585
+  m_Size: 0.13781406
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -401,7 +401,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1139, y: -4167.415}
+  m_AnchoredPosition: {x: 1139, y: -3759.125}
   m_SizeDelta: {x: 2278, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6538011951364370494
@@ -452,7 +452,8 @@ MonoBehaviour:
     IN NO EVENT SHALL THE\r\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
     DAMAGES OR OTHER\r\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
     ARISING FROM,\r\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-    DEALINGS IN THE\r\nSOFTWARE.\n\n---------------\n\rFirebase\n---------------\n                                
+    DEALINGS IN THE\r\nSOFTWARE.\n\n------------------------------------------------\n\rFirebase
+    & Google Mobile Ads Unity Plugin\n------------------------------------------------\n                                
     Apache License\r\n                           Version 2.0, January 2004\r\n                       
     http://www.apache.org/licenses/\r\n\r\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION,
     AND DISTRIBUTION\r\n\r\n   1. Definitions.\r\n\r\n      \"License\" shall mean
@@ -591,31 +592,14 @@ MonoBehaviour:
     comment syntax for the file format. We also recommend that a\r\n      file or
     class name and description of purpose be included on the\r\n      same \"printed
     page\" as the copyright notice for easier\r\n      identification within third-party
-    archives.\r\n\r\n   Copyright [yyyy] [name of copyright owner]\r\n\r\n   Licensed
-    under the Apache License, Version 2.0 (the \"License\");\r\n   you may not use
-    this file except in compliance with the License.\r\n   You may obtain a copy
-    of the License at\r\n\r\n       http://www.apache.org/licenses/LICENSE-2.0\r\n\r\n  
-    Unless required by applicable law or agreed to in writing, software\r\n   distributed
-    under the License is distributed on an \"AS IS\" BASIS,\r\n   WITHOUT WARRANTIES
-    OR CONDITIONS OF ANY KIND, either express or implied.\r\n   See the License for
-    the specific language governing permissions and\r\n   limitations under the License.\r\n\r\n================================================================================\r\nThis
-    package uses MiniJSON\r\n\r\nCopyright (c) 2013 Calvin Rien\r\n\r\nBased on the
-    JSON parser by Patrick van Bergen\r\nhttp://techblog.procurios.nl/k/618/news/view/14605/14863/How-do-I-write-my-own-parser-for-JSON.html\r\n\r\nSimplified
-    it so that it doesn't throw exceptions\r\nand can be used in Unity iPhone with
-    maximum code stripping.\r\n\r\nPermission is hereby granted, free of charge,
-    to any person obtaining\r\na copy of this software and associated documentation
-    files (the\r\n\"Software\"), to deal in the Software without restriction, including\r\nwithout
-    limitation the rights to use, copy, modify, merge, publish,\r\ndistribute, sublicense,
-    and/or sell copies of the Software, and to\r\npermit persons to whom the Software
-    is furnished to do so, subject to\r\nthe following conditions:\r\n\r\nThe above
-    copyright notice and this permission notice shall be\r\nincluded in all copies
-    or substantial portions of the Software.\r\n\r\nTHE SOFTWARE IS PROVIDED \"AS
-    IS\", WITHOUT WARRANTY OF ANY KIND,\r\nEXPRESS OR IMPLIED, INCLUDING BUT NOT
-    LIMITED TO THE WARRANTIES OF\r\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
-    AND NONINFRINGEMENT.\r\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
-    LIABLE FOR ANY\r\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
-    CONTRACT,\r\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\r\nSOFTWARE
-    OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\r\n\n-------------\nOthers\n-------------\nThis
+    archives.\r\n\r\n   Copyright 2013 Google Inc.\r\n\r\n   Licensed under the Apache
+    License, Version 2.0 (the \"License\");\r\n   you may not use this file except
+    in compliance with the License.\r\n   You may obtain a copy of the License at\r\n\r\n      
+    http://www.apache.org/licenses/LICENSE-2.0\r\n\r\n   Unless required by applicable
+    law or agreed to in writing, software\r\n   distributed under the License is
+    distributed on an \"AS IS\" BASIS,\r\n   WITHOUT WARRANTIES OR CONDITIONS OF
+    ANY KIND, either express or implied.\r\n   See the License for the specific language
+    governing permissions and\r\n   limitations under the License.\r\n\n-------------\nOthers\n-------------\nThis
     application uses the following assets purchased from the Unity Asset Store:\r\n\u30FB\"2D
     Simple UI Pack\" by OArielG\r\n\u30FB\"FREE Stylized PBR Textures Pack\" by Lumo-Art
     3D\r\n\u30FB\"ProMaze - Procedural Maze Generator\" by SGT3V\r\n\u30FB\"Free
