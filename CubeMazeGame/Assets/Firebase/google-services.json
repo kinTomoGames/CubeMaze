@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "95030064785",
+    "project_id": "cubemazegameproject",
+    "storage_bucket": "cubemazegameproject.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:95030064785:android:698c51e516bdd746243130",
+        "android_client_info": {
+          "package_name": "com.kintomo.CubeMazeGame"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKlZT_fB_5ABl9WzL_VjnK7hLtNE195Hk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
