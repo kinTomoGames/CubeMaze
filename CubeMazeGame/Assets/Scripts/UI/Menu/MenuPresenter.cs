@@ -48,6 +48,8 @@ namespace Menu
         [SerializeField]
         private MenuDetailDialog menuDetailDialog = default;
 
+        private const string PRIVACY_POLICY_URL = "https://kintomogames.github.io/index.html";
+
         private NotificationDataList notificationDataList;
 
         private bool isCompletedHeaderInitProcess = false;
@@ -167,6 +169,12 @@ namespace Menu
         /// <param name="menuType"></param>
         public void OnClickMenu(MenuType menuType)
         {
+            if (menuType == MenuType.PrivacyPolicy)
+            {
+                // プライバシーポリシーの場合、外部リンクに飛ばす
+                Application.OpenURL(PRIVACY_POLICY_URL);
+                return;
+            }
             menuDetailDialog.Init(this, menuType, notificationDataList);
 
             menuDetailDialogBackground.SetActive(true);
