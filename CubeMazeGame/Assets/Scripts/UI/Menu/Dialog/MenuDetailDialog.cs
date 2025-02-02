@@ -104,6 +104,19 @@ namespace Menu
                     //case MenuType.Trophy:
                     //    break;
                     case MenuType.LicenseList:
+                        foreach (var menuDetailGameObject in menuDetailGameObjectList)
+                        {
+                            var licenseListArea = menuDetailGameObject.GetComponentInChildren<LicenseListArea>();
+                            if (licenseListArea != null)
+                            {
+                                menuDetailGameObject.SetActive(true);
+                                isFind = true;
+                            }
+                            else
+                            {
+                                menuDetailGameObject.SetActive(false);
+                            }
+                        }
                         break;
                     case MenuType.PrivacyPolicy:
                         break;
@@ -147,6 +160,10 @@ namespace Menu
                 //case MenuType.Trophy:
                 //    break;
                 case MenuType.LicenseList:
+                    var licenseListArea = content.GetComponentInChildren<LicenseListArea>();
+
+                    // ÉâÉCÉZÉìÉXÇÃèâä˙âª
+                    licenseListArea.Init();
                     break;
                 case MenuType.PrivacyPolicy:
                     break;

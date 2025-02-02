@@ -1079,6 +1079,7 @@ MonoBehaviour:
   menuDetailPrefabList:
   - {fileID: 2321260890753497813, guid: f70734fe18e685f428aee08d2c659cdd, type: 3}
   - {fileID: 7350099931145694405, guid: f9a9cf331744ce542b465b5624cf9a40, type: 3}
+  - {fileID: 7927099959013193201, guid: 5b0ccdb711fe1f343abb68c794e21ac6, type: 3}
 --- !u!1001 &573614134
 PrefabInstance:
   m_ObjectHideFlags: 0
