@@ -65,7 +65,7 @@ namespace Api
             updateRankingCallback.Invoke(false);
         }
 
-        public static void GetMyRanking(MazeTerrain terrain, int mazeLeval, int startPosition, int maxResultCount, Action<int, string, int> callback)
+        public static void GetMyRanking(MazeTerrain terrain, int mazeLeval, int startPosition, int maxResultCount, Action<bool, int, string, int> callback)
         {
             var playerName = InternalData.GetPlayerName();
 
@@ -74,7 +74,7 @@ namespace Api
                 if (!isSuccess)
                 {
                     // エラー時
-                    callback.Invoke(-1, "", 0);
+                    callback.Invoke(false, -1, "", 0);
                     return;
                 }
                 // 成功時
@@ -85,13 +85,13 @@ namespace Api
                     if (data.DisplayName == playerName)
                     {
                         // 自分のランキングの場合、返却
-                        callback.Invoke(data.Position + 1, data.DisplayName, data.StatValue);
+                        callback.Invoke(true, data.Position + 1, data.DisplayName, data.StatValue);
                         return;
                     }
                 }
 
                 // ランキングにない場合
-                callback.Invoke(-1, "", 0);
+                callback.Invoke(true, -1, "", 0);
             });
         }
 

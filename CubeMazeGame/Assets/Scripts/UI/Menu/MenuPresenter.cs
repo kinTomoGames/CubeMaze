@@ -1,6 +1,7 @@
 using System;
 using AnimationHander;
 using Data;
+using Error;
 using GoogleMobileAds.Api;
 using Header;
 using UnityEngine;
@@ -21,7 +22,7 @@ namespace Menu
         public abstract void SetEventDelegate(IMenuEventDelegate eventDelegate);
     }
 
-    public class MenuPresenter : MonoBehaviour, IMenuEventDelegate, IHeaderProcessDelegate, IMenuContentView, IMenuDetailDialogDelegate, IAnimationHandler
+    public class MenuPresenter : MonoBehaviour, IMenuEventDelegate, IHeaderProcessDelegate, IMenuContentView, IMenuDetailDialogDelegate, IAnimationHandler, IErrorDialog
     {
         [SerializeField]
         private MenuView view = default;
@@ -56,6 +57,12 @@ namespace Menu
         [SerializeField]
         private AdmobUnitBanner banner = default;
 
+        [SerializeField]
+        private GameObject errorDialogBackground = default;
+
+        [SerializeField]
+        private ErrorDialog errorDialog = default;
+
         private const string PRIVACY_POLICY_URL = "https://kintomogames.github.io/index.html";
 
         private NotificationDataList notificationDataList;
@@ -68,6 +75,8 @@ namespace Menu
         {
             isCompletedHeaderInitProcess = false;
             isCompletedMenuInitProcess = false;
+
+            errorDialogBackground.SetActive(false);
 
             // ロード画面を表示
             loadingView.SetActive(true);
@@ -109,6 +118,7 @@ namespace Menu
                 if (!isSuccess)
                 {
                     // エラー時
+                    ShowErrorDialog();
                     return;
                 }
                 // 成功時
@@ -138,10 +148,16 @@ namespace Menu
             }
         }
 
+        /// <summary>
+        /// シーン移動する
+        /// </summary>
+        /// <param name="sceneName"></param>
         public void LoadScene(string sceneName)
         {
             // 広告バナーの破棄
             banner.DestroyBanner();
+
+            SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
 
         public void OnCompleteHeaderProcessInitialize(bool isSuccess)
@@ -149,6 +165,7 @@ namespace Menu
             if (!isSuccess)
             {
                 // エラー時
+                ShowErrorDialog();
                 return;
             }
             // 成功時
@@ -210,6 +227,7 @@ namespace Menu
                     if (!isSuccess)
                     {
                         // エラー時
+                        ShowErrorDialog();
                         return;
                     }
                     // 成功時
@@ -229,6 +247,29 @@ namespace Menu
         {
             // 広告バナーの表示
             banner.ShowBanner(AdPosition.BottomLeft);
+        }
+
+        /// <summary>
+        /// エラーダイアログ表示
+        /// </summary>
+        private void ShowErrorDialog()
+        {
+            if (errorDialogBackground.activeSelf)
+            {
+                // 既に表示している場合は何もしない
+                return;
+            }
+            errorDialog.Init(this);
+            errorDialogBackground.SetActive(true);
+        }
+
+        /// <summary>
+        /// エラーダイアログのボタンクリックハンドリング
+        /// </summary>
+        public void OnClickErrorDialogButton()
+        {
+            // 再起動
+            LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }
 }

@@ -1,6 +1,8 @@
 using UnityEngine;
 using Header;
 using Data;
+using Error;
+using System.Reflection;
 
 namespace Ranking
 {
@@ -20,7 +22,7 @@ namespace Ranking
         public abstract void SetEventDelegate(IRankingEventDelegate eventDelegate);
     }
 
-    public class RankingPresenter : MonoBehaviour, IRankingEventDelegate, IHeaderProcessDelegate, IRankingRewardDialogDelegate
+    public class RankingPresenter : MonoBehaviour, IRankingEventDelegate, IHeaderProcessDelegate, IRankingRewardDialogDelegate, IErrorDialog
     {
         [SerializeField]
         private RankingView view = default;
@@ -49,6 +51,12 @@ namespace Ranking
         [SerializeField]
         private RankingRewardDialog rankingRewardDialog = default;
 
+        [SerializeField]
+        private GameObject errorDialogBackground = default;
+
+        [SerializeField]
+        private ErrorDialog errorDialog = default;
+
         private bool isCompletedHeaderInitProcess = false;
 
         private bool isCompletedRankingInitProcess = false;
@@ -57,6 +65,8 @@ namespace Ranking
         {
             isCompletedHeaderInitProcess = false;
             isCompletedRankingInitProcess = false;
+
+            errorDialogBackground.SetActive(false);
 
             // ランキング報酬ダイアログを閉じる
             rankingRewardDialogBackground.SetActive(false);
@@ -92,6 +102,12 @@ namespace Ranking
             // ランキングを取得する
             model.GetRanking(async (isSuccess, dataList) =>
             {
+                if (!isSuccess)
+                {
+                    // エラー時
+                    ShowErrorDialog();
+                    return;
+                }
                 int myRank = -1;
                 string myRankingTime = null;
                 foreach (var data in dataList)
@@ -173,6 +189,7 @@ namespace Ranking
             if (!isSuccess)
             {
                 // エラー時
+                ShowErrorDialog();
                 return;
             }
             isCompletedHeaderInitProcess = true;
@@ -181,8 +198,13 @@ namespace Ranking
             FinishLoadingView();
         }
 
+        /// <summary>
+        /// シーン移動する
+        /// </summary>
+        /// <param name="sceneName"></param>
         public void LoadScene(string sceneName)
         {
+            SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
 
         /// <summary>
@@ -203,6 +225,29 @@ namespace Ranking
         {
             // ランキング報酬ダイアログを閉じる
             rankingRewardDialogBackground.SetActive(false);
+        }
+
+        /// <summary>
+        /// エラーダイアログ表示
+        /// </summary>
+        private void ShowErrorDialog()
+        {
+            if (errorDialogBackground.activeSelf)
+            {
+                // 既に表示している場合は何もしない
+                return;
+            }
+            errorDialog.Init(this);
+            errorDialogBackground.SetActive(true);
+        }
+
+        /// <summary>
+        /// エラーダイアログのボタンクリックハンドリング
+        /// </summary>
+        public void OnClickErrorDialogButton()
+        {
+            // 再起動
+            LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }
 }

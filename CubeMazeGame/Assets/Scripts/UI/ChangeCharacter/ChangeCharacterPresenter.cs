@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using System.Reflection;
 using AnimationHander;
 using API;
 using Data;
+using Error;
 using GoogleMobileAds.Api;
 using Header;
 using UnityEngine;
@@ -29,7 +29,7 @@ namespace ChangeCharacter
         public abstract void SetEventDelegate(IChangeCharacterEventDelegate eventDelegate);
     }
 
-    public class ChangeCharacterPresenter : MonoBehaviour, IChangeCharacterEventDelegate, IAnimationHandler, IHeaderProcessDelegate, ICharacterContentVIewDelegate
+    public class ChangeCharacterPresenter : MonoBehaviour, IChangeCharacterEventDelegate, IAnimationHandler, IHeaderProcessDelegate, ICharacterContentVIewDelegate, IErrorDialog
     {
         [SerializeField]
         private ChangeCharacterView view = default;
@@ -61,6 +61,12 @@ namespace ChangeCharacter
         [SerializeField]
         private AdmobUnitBanner banner = default;
 
+        [SerializeField]
+        private GameObject errorDialogBackground = default;
+
+        [SerializeField]
+        private ErrorDialog errorDialog = default;
+
         private GameObject useCharacter = default;
 
         private List<CharacterContentView> characterContentViewList = default;
@@ -72,6 +78,7 @@ namespace ChangeCharacter
 
         void Start()
         {
+            errorDialogBackground.SetActive(false);
             // ロード画面の表示
             loadingView.SetActive(true);
 
@@ -115,6 +122,7 @@ namespace ChangeCharacter
                 if (!isSuccess)
                 {
                     // エラー時
+                    ShowErrorDialog();
                     return;
                 }
                 // 成功時
@@ -190,6 +198,7 @@ namespace ChangeCharacter
             if (!isSuccess)
             {
                 // エラー時
+                ShowErrorDialog();
                 return;
             }
             // ロード画面を終了する
@@ -262,6 +271,7 @@ namespace ChangeCharacter
                 if (!isSuccess)
                 {
                     // エラー時
+                    ShowErrorDialog();
                     return;
                 }
                 // 成功時
@@ -276,6 +286,29 @@ namespace ChangeCharacter
                 // 3Dキャラを表示
                 useCharacter.gameObject.SetActive(true);
             });
+        }
+
+        /// <summary>
+        /// エラーダイアログ表示
+        /// </summary>
+        private void ShowErrorDialog()
+        {
+            if (errorDialogBackground.activeSelf)
+            {
+                // 既に表示している場合は何もしない
+                return;
+            }
+            errorDialog.Init(this);
+            errorDialogBackground.SetActive(true);
+        }
+
+        /// <summary>
+        /// エラーダイアログのボタンクリックハンドリング
+        /// </summary>
+        public void OnClickErrorDialogButton()
+        {
+            // 再起動
+            LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }
 }

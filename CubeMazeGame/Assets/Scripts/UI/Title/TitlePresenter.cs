@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Error;
 using UnityEngine;
 
 namespace Title
@@ -20,7 +21,7 @@ namespace Title
         public abstract void SetStartButton();
     }
 
-    public class TitlePresenter : MonoBehaviour, ITitleEventDelegate, IAccountCreateDialog
+    public class TitlePresenter : MonoBehaviour, ITitleEventDelegate, IAccountCreateDialog, IErrorDialog
     {
         [SerializeField]
         private TitleView titleView = default;
@@ -37,8 +38,15 @@ namespace Title
         [SerializeField]
         private GameObject loadingScreen = default;
 
+        [SerializeField]
+        private GameObject errorDialogBackground = default;
+
+        [SerializeField]
+        private ErrorDialog errorDialog = default;
+
         void Start()
         {
+            errorDialogBackground.SetActive(false);
             loadingScreen.SetActive(false);
 
             titleView.Init();
@@ -106,13 +114,23 @@ namespace Title
                 LoadScene(OutGameScenes.HomeScene.ToString());
                 return;
             }
-            // TODO:: 失敗した時の処理
-            dialog.gameObject.SetActive(false);
+            // エラー時
+            errorDialog.Init(this);
+            errorDialogBackground.SetActive(true);
         }
 
         public void LoadScene(string sceneName)
         {
             SceneLoader.Instance.LoadSceneAsync(sceneName);
+        }
+
+        /// <summary>
+        /// エラーダイアログのボタンクリックハンドリング
+        /// </summary>
+        public void OnClickErrorDialogButton()
+        {
+            // 再起動
+            LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }
 }

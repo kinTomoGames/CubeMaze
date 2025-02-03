@@ -1,5 +1,6 @@
 using AnimationHander;
 using Data;
+using Error;
 using GoogleMobileAds.Api;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -21,7 +22,7 @@ namespace Result
         public abstract void SetEventDelegate(IResultEventDelegate eventDelegate);
     }
 
-    public class ResultPresenter : MonoBehaviour, IAnimationHandler, IResultEventDelegate
+    public class ResultPresenter : MonoBehaviour, IAnimationHandler, IResultEventDelegate, IErrorDialog
     {
         [SerializeField]
         private ResultView view = default;
@@ -41,6 +42,12 @@ namespace Result
         [SerializeField]
         private AdmobUnitBanner banner = default;
 
+        [SerializeField]
+        private GameObject errorDialogBackground = default;
+
+        [SerializeField]
+        private ErrorDialog errorDialog = default;
+
         private GameObject useCharacter = default;
 
         private bool isOverViewAnimation = false;
@@ -52,6 +59,7 @@ namespace Result
 
         void Start()
         {
+            errorDialogBackground.SetActive(false);
             // ロード画面を表示
             loadingView.SetActive(true);
 
@@ -84,20 +92,33 @@ namespace Result
         private void ResultProcess()
         {
             // 現在の自分のランキングを取得する
-            model.GetMyRankingTime((myRankingTime) =>
+            model.GetMyRankingTime((isSuccess, myRankingTime) =>
             {
+                if (!isSuccess)
+                {
+                    // エラー時
+                    ShowErrorDialog();
+                    return;
+                }
                 // New Recordかどうかを取得する
                 bool isNewRecord = model.IsNewRecord(model.GetTimerText(), myRankingTime);
 
                 // ランキングを更新する
                 model.UpdateRanking(isSuccess =>
                 {
+                    if (!isSuccess)
+                    {
+                        // エラー時
+                        ShowErrorDialog();
+                        return;
+                    }
                     // 続いて経験値を更新する
                     model.UpdateResult((isSuccess, updateLevel, updateExp, mazeExp) =>
                     {
                         if (!isSuccess)
                         {
-                            // エラーの場合
+                            // エラー時
+                            ShowErrorDialog();
                             return;
                         }
                         // Viewのレベルと経験値表示更新
@@ -171,6 +192,29 @@ namespace Result
             }
             
             SceneLoader.Instance.LoadSceneAsync(sceneName, isRankingScene ? LoadSceneMode.Additive : LoadSceneMode.Single);
+        }
+
+        /// <summary>
+        /// エラーダイアログ表示
+        /// </summary>
+        private void ShowErrorDialog()
+        {
+            if (errorDialogBackground.activeSelf)
+            {
+                // 既に表示している場合は何もしない
+                return;
+            }
+            errorDialog.Init(this);
+            errorDialogBackground.SetActive(true);
+        }
+
+        /// <summary>
+        /// エラーダイアログのボタンクリックハンドリング
+        /// </summary>
+        public void OnClickErrorDialogButton()
+        {
+            // 再起動
+            LoadScene(OutGameScenes.TitleScene.ToString(), false);
         }
     }
 }

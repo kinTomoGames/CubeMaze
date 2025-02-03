@@ -1,8 +1,8 @@
-using System.Collections;
 using System.Collections.Generic;
 using AnimationHander;
 using API;
 using Data;
+using Error;
 using GoogleMobileAds.Api;
 using Header;
 using SeasonStamina;
@@ -39,6 +39,7 @@ namespace MazeSelect
         , IMazeSelectNotOpenDialogDelegate
         , IHeaderProcessDelegate
         , IAdMobRewardDialog
+        , IErrorDialog
     {
         [SerializeField]
         private MazeSelectView view = default;
@@ -76,6 +77,12 @@ namespace MazeSelect
         [SerializeField]
         private AdmobUnitReward admobUnitReward = default;
 
+        [SerializeField]
+        private GameObject errorDialogBackground = default;
+
+        [SerializeField]
+        private ErrorDialog errorDialog = default;
+
         private MazeSelectModel model = default;
 
         private MazeSelectManager manager = default;
@@ -106,6 +113,7 @@ namespace MazeSelect
             isCompletedMazeSelectInitProcess = false;
 
             // ダイアログの非表示
+            errorDialogBackground.SetActive(false);
             mazeSelectInfoDialogGameObject.SetActive(false);
             adMobRewardDialogBackground.SetActive(false);
 
@@ -148,6 +156,7 @@ namespace MazeSelect
             if (!isSuccess)
             {
                 // エラー時
+                ShowErrorDialog();
                 return;
             }
 
@@ -333,6 +342,7 @@ namespace MazeSelect
                 if (!isSuccess)
                 {
                     // エラー時
+                    ShowErrorDialog();
                     return;
                 }
                 // 成功時
@@ -349,6 +359,7 @@ namespace MazeSelect
                             if (!isSuccess)
                             {
                                 // エラー時
+                                ShowErrorDialog();
                                 return;
                             }
                             // 成功時
@@ -364,6 +375,8 @@ namespace MazeSelect
                             {
                                 // サーバーのシーズンスタミナがない場合
                                 // ここは通らないはず。通る場合は改ざんしている可能性あり
+                                ShowErrorDialog();
+                                return;
                             }
                         });
                     }
@@ -376,6 +389,7 @@ namespace MazeSelect
                             if (!isSuccess)
                             {
                                 // エラー時
+                                ShowErrorDialog();
                                 return;
                             }
 
@@ -421,6 +435,7 @@ namespace MazeSelect
                 if (!isSuccess)
                 {
                     // エラー時
+                    ShowErrorDialog();
                     return;
                 }
                 // 成功時、内部データのシーズンスタミナを更新する
@@ -504,6 +519,7 @@ namespace MazeSelect
             if (!isSuccess)
             {
                 // エラー時
+                ShowErrorDialog();
                 return;
             }
             isCompletedHeaderInitProcess = true;
@@ -542,11 +558,36 @@ namespace MazeSelect
 
                     // 広告バナーの表示
                     banner.ShowBanner(AdPosition.BottomRight);
+
+                    ShowErrorDialog();
                     return;
                 }
                 // 成功時、インゲームを開始する
                 LoadInGameScene(selectSeason - 1);
             });
+        }
+
+        /// <summary>
+        /// エラーダイアログ表示
+        /// </summary>
+        private void ShowErrorDialog()
+        {
+            if (errorDialogBackground.activeSelf)
+            {
+                // 既に表示している場合は何もしない
+                return;
+            }
+            errorDialog.Init(this);
+            errorDialogBackground.SetActive(true);
+        }
+
+        /// <summary>
+        /// エラーダイアログのボタンクリックハンドリング
+        /// </summary>
+        public void OnClickErrorDialogButton()
+        {
+            // 再起動
+            LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }
 }

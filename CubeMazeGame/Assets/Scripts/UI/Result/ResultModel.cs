@@ -11,14 +11,20 @@ namespace Result
     {
         public static string defaultTime = "00:00.00";
 
-        public void GetMyRankingTime(Action<string> callback)
+        public void GetMyRankingTime(Action<bool, string> callback)
         {
-            RankingApiClient.GetMyRanking(GetMazeTerrain(), GetMazeLevel(), 0, 100, (myRanking, name, score) =>
+            RankingApiClient.GetMyRanking(GetMazeTerrain(), GetMazeLevel(), 0, 100, (isSuccess, myRanking, name, score) =>
             {
+                if (!isSuccess)
+                {
+                    // エラー時
+                    callback.Invoke(false, defaultTime);
+                    return;
+                }
                 if (myRanking < 0)
                 {
-                    // ランキング圏外かエラーの場合
-                    callback.Invoke(defaultTime);
+                    // ランキング圏外の場合
+                    callback.Invoke(true, defaultTime);
                     return;
                 }
                 // スコアに-1を掛けて元のタイムの値に変更
@@ -30,7 +36,7 @@ namespace Result
                 Debug.Log(clearTimeText);
 
                 // 自分のランキングを返却する
-                callback.Invoke(clearTimeText);
+                callback.Invoke(true, clearTimeText);
             });
         }
 

@@ -1,5 +1,5 @@
-using System.Reflection;
 using AnimationHander;
+using Error;
 using GoogleMobileAds.Api;
 using Header;
 using UnityEngine;
@@ -21,7 +21,7 @@ namespace Home
         public abstract void SetEventDelegate(IHomeEventDelegate eventDelegate);
     }
 
-    public class HomePresenter : MonoBehaviour, IHomeEventDelegate, IAnimationHandler, IHeaderProcessDelegate
+    public class HomePresenter : MonoBehaviour, IHomeEventDelegate, IAnimationHandler, IHeaderProcessDelegate, IErrorDialog
     {
         [SerializeField]
         private HomeView view = default;
@@ -44,6 +44,12 @@ namespace Home
         [SerializeField]
         private AdmobUnitBanner banner = default;
 
+        [SerializeField]
+        private GameObject errorDialogBackground = default;
+
+        [SerializeField]
+        private ErrorDialog errorDialog = default;
+
         private GameObject useCharacter = default;
 
         private bool isOverViewAnimation = false;
@@ -55,6 +61,7 @@ namespace Home
 
         void Start()
         {
+            errorDialogBackground.SetActive(false);
             // ロード画面の表示
             loadingView.SetActive(true);
 
@@ -122,10 +129,21 @@ namespace Home
             if (!isSuccess)
             {
                 // エラー時
+                errorDialog.Init(this);
+                errorDialogBackground.SetActive(true);
                 return;
             }
             // ロード画面を終了する
             FinishLoadingView();
+        }
+
+        /// <summary>
+        /// エラーダイアログのボタンクリックハンドリング
+        /// </summary>
+        public void OnClickErrorDialogButton()
+        {
+            // 再起動
+            LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }
 }
