@@ -4,19 +4,16 @@ using GoogleMobileAds.Api;
 public class AdmobUnitBanner : AdmobUnitBase
 {
     private BannerView bannerView;
-#if UNITY_ANDROID
-    private string bannerUnitId = "ca-app-pub-3940256099942544/6300978111";
-#elif UNITY_IPHONE
-    private string bannerUnitId = "ca-app-pub-3940256099942544/2934735716";
-#else
-  private string bannerUnitId = "ca-app-pub-3940256099942544/6300978111";
-#endif
+
+    private string bannerUnitId = null;
 
     private bool isInitialize = false;
 
     protected override void Initialize()
     {
         isInitialize = true;
+
+        bannerUnitId = InternalData.GetAdMobBannerId();
     }
 
     public void ShowBanner(AdPosition position)

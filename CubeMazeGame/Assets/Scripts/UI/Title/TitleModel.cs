@@ -28,7 +28,7 @@ namespace Title
 
             if (string.IsNullOrEmpty(PlayFabSettings.TitleId))
             {
-                PlayFabSettings.TitleId = "56BCD";
+                PlayFabSettings.TitleId = Debug.isDebugBuild ? "56BCD" : "C4DA2";
             }
 
             customId = LoadCustomID();
@@ -60,6 +60,27 @@ namespace Title
 
             // マスターデータをセットする
             MasterDataManager.instance.SetMasterData(result);
+
+#if UNITY_EDITOR
+            SaveAdMobBannerId("ca-app-pub-3940256099942544/6300978111");
+#elif UNITY_ANDROID
+            if (result.InfoResultPayload.TitleData.TryGetValue("AndroidBannerUnitId", out string androidBannerUnitId))
+            {
+                SaveAdMobBannerId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/6300978111" : androidBannerUnitId);
+            } else
+            {
+                SaveAdMobBannerId("ca-app-pub-3940256099942544/6300978111");
+            }
+#elif UNITY_IPHONE
+            if (result.InfoResultPayload.TitleData.TryGetValue("iOSBannerUnitId", out string iOSBannerUnitId))
+            {
+                SaveAdMobBannerId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/2934735716" : iOSBannerUnitId);
+            }
+            else
+            {
+                SaveAdMobBannerId("ca-app-pub-3940256099942544/2934735716");
+            }
+#endif
 
             if (result.NewlyCreated)
             {
@@ -298,6 +319,15 @@ namespace Title
         private void SaveIsBgmPlay(bool isBgmPlay)
         {
             InternalData.SaveIsBgmPlay(isBgmPlay);
+        }
+
+        /// <summary>
+        /// 広告バナーIDを保存
+        /// </summary>
+        /// <param name="stamina"></param>
+        private void SaveAdMobBannerId(string bannerId)
+        {
+            InternalData.SaveAdMobBannerId(bannerId);
         }
 
         /// <summary>

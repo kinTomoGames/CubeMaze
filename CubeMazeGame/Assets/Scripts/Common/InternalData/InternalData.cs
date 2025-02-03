@@ -22,6 +22,7 @@ public class InternalData
     private static readonly string KEY_SEASON_STAMINA_SAVE = "KEY_SEASON_STAMINA_SAVE";
     private static readonly string KEY_SEASON_SAVE = "KEY_SEASON_SAVE";
     private static readonly string KEY_IS_BGM_PLAY_SAVE = "KEY_IS_BGM_PLAY_SAVE";
+    private static readonly string KEY_ADMOB_ID_SAVE = "KEY_ADMOB_ID_SAVE";
 
     /// <summary>
     /// ƒJƒXƒ^ƒ€ID‚ðŽæ“¾
@@ -245,5 +246,23 @@ public class InternalData
     {
         int isBgmPlayInt = isBgmPlay ? 1 : 0;
         PlayerPrefs.SetInt(KEY_IS_BGM_PLAY_SAVE, isBgmPlayInt);
+    }
+
+    /// <summary>
+    /// AdMobID‚ðŽæ“¾
+    /// </summary>
+    /// <returns></returns>
+    public static string GetAdMobBannerId()
+    {
+        return PlayerPrefs.GetString(KEY_ADMOB_ID_SAVE, "ca-app-pub-3940256099942544/6300978111");
+    }
+
+    /// <summary>
+    /// AdMobID‚ð•Û‘¶
+    /// </summary>
+    /// <param name="bannerId"></param>
+    public static void SaveAdMobBannerId(string bannerId)
+    {
+        PlayerPrefs.SetString(KEY_ADMOB_ID_SAVE, bannerId);
     }
 }
