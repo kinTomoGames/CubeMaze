@@ -61,26 +61,8 @@ namespace Title
             // マスターデータをセットする
             MasterDataManager.instance.SetMasterData(result);
 
-#if UNITY_EDITOR
-            SaveAdMobBannerId("ca-app-pub-3940256099942544/6300978111");
-#elif UNITY_ANDROID
-            if (result.InfoResultPayload.TitleData.TryGetValue("AndroidBannerUnitId", out string androidBannerUnitId))
-            {
-                SaveAdMobBannerId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/6300978111" : androidBannerUnitId);
-            } else
-            {
-                SaveAdMobBannerId("ca-app-pub-3940256099942544/6300978111");
-            }
-#elif UNITY_IPHONE
-            if (result.InfoResultPayload.TitleData.TryGetValue("iOSBannerUnitId", out string iOSBannerUnitId))
-            {
-                SaveAdMobBannerId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/2934735716" : iOSBannerUnitId);
-            }
-            else
-            {
-                SaveAdMobBannerId("ca-app-pub-3940256099942544/2934735716");
-            }
-#endif
+            // AdMob設定
+            SetAdMobIdSetting(result);
 
             if (result.NewlyCreated)
             {
@@ -139,6 +121,51 @@ namespace Title
             Debug.LogError("Login Error Statas Code:" + error.Error);
             Debug.LogError("Login Error:" + error.GenerateErrorReport());
             callback.Invoke(false);
+        }
+
+        /// <summary>
+        /// AdMobのID設定
+        /// </summary>
+        /// <param name="result"></param>
+        private void SetAdMobIdSetting(LoginResult result)
+        {
+#if UNITY_EDITOR
+            SaveAdMobBannerId("ca-app-pub-3940256099942544/6300978111");
+            SaveAdMobRewardId("ca-app-pub-3940256099942544/5224354917");
+#elif UNITY_ANDROID
+            if (result.InfoResultPayload.TitleData.TryGetValue("AndroidBannerUnitId", out string androidBannerUnitId))
+            {
+                SaveAdMobBannerId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/6300978111" : androidBannerUnitId);
+            } else
+            {
+                SaveAdMobBannerId("ca-app-pub-3940256099942544/6300978111");
+            }
+            if (result.InfoResultPayload.TitleData.TryGetValue("AndroidRewardUnitId", out string androidRewardUnitId))
+            {
+                SaveAdMobRewardId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/5224354917" : androidRewardUnitId);
+            }
+            else
+            {
+                SaveAdMobRewardId("ca-app-pub-3940256099942544/5224354917");
+            }
+#elif UNITY_IPHONE
+            if (result.InfoResultPayload.TitleData.TryGetValue("iOSBannerUnitId", out string iOSBannerUnitId))
+            {
+                SaveAdMobBannerId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/2934735716" : iOSBannerUnitId);
+            }
+            else
+            {
+                SaveAdMobBannerId("ca-app-pub-3940256099942544/2934735716");
+            }
+            if (result.InfoResultPayload.TitleData.TryGetValue("iOSRewardUnitId", out string iOSRewardUnitId))
+            {
+                SaveAdMobRewardId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/1712485313" : iOSRewardUnitId);
+            }
+            else
+            {
+                SaveAdMobRewardId("ca-app-pub-3940256099942544/1712485313");
+            }
+#endif
         }
 
         /// <summary>
@@ -328,6 +355,15 @@ namespace Title
         private void SaveAdMobBannerId(string bannerId)
         {
             InternalData.SaveAdMobBannerId(bannerId);
+        }
+
+        /// <summary>
+        /// 広告リワードIDを保存
+        /// </summary>
+        /// <param name="stamina"></param>
+        private void SaveAdMobRewardId(string rewardId)
+        {
+            InternalData.SaveAdMobRewardId(rewardId);
         }
 
         /// <summary>

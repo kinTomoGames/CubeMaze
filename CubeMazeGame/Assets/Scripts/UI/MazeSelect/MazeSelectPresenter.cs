@@ -31,7 +31,14 @@ namespace MazeSelect
         public abstract void SetEventDelegate(IMazeSelectEventDelegate eventDelegate);
     }
 
-    public class MazeSelectPresenter : MonoBehaviour, IMazeSelectEventDelegate, IMazeSelectModelEventDelegate, IAnimationHandler, IMazeSelectInfoDialogDelegate, IMazeSelectNotOpenDialogDelegate, IHeaderProcessDelegate
+    public class MazeSelectPresenter : MonoBehaviour
+        , IMazeSelectEventDelegate
+        , IMazeSelectModelEventDelegate
+        , IAnimationHandler
+        , IMazeSelectInfoDialogDelegate
+        , IMazeSelectNotOpenDialogDelegate
+        , IHeaderProcessDelegate
+        , IAdMobRewardDialog
     {
         [SerializeField]
         private MazeSelectView view = default;
@@ -59,6 +66,15 @@ namespace MazeSelect
 
         [SerializeField]
         private AdmobUnitBanner banner = default;
+
+        [SerializeField]
+        private GameObject adMobRewardDialogBackground = default;
+
+        [SerializeField]
+        private AdMobRewardDialog adMobRewardDialog = default;
+
+        [SerializeField]
+        private AdmobUnitReward admobUnitReward = default;
 
         private MazeSelectModel model = default;
 
@@ -89,8 +105,9 @@ namespace MazeSelect
             isCompletedHeaderInitProcess = false;
             isCompletedMazeSelectInitProcess = false;
 
-            // 選択ダイアログの非表示
+            // ダイアログの非表示
             mazeSelectInfoDialogGameObject.SetActive(false);
+            adMobRewardDialogBackground.SetActive(false);
 
             // ロード画面の表示
             loadingView.SetActive(true);
@@ -287,6 +304,8 @@ namespace MazeSelect
                 return;
             }
             // OKの場合
+            // 広告バナーの破棄
+            banner.DestroyBanner();
             // ロード画面の表示
             loadingView.SetActive(true);
 
@@ -370,7 +389,15 @@ namespace MazeSelect
                             else
                             {
                                 // スタミナが更新されなかった場合
-                                // TODO:: 動画広告を表示してからゲームを開始するかどうかのダイアログを表示してOKの場合開始する
+                                // ロード画面の非表示
+                                loadingView.SetActive(false);
+                                // 広告バナーの表示
+                                banner.ShowBanner(AdPosition.BottomRight);
+
+                                // 動画広告を表示してからゲームを開始するかどうかのダイアログを表示してOKの場合開始する
+                                adMobRewardDialog.Init(this, selectSeason);
+
+                                adMobRewardDialogBackground.SetActive(true);
                             }
                         });
                     }
@@ -483,6 +510,43 @@ namespace MazeSelect
 
             // ロード画面を終了する
             FinishLoadingView();
+        }
+
+        /// <summary>
+        /// AdMob動画報酬ダイアログのボタンクリックコールバック
+        /// </summary>
+        /// <param name="isOk"></param>
+        public void OnClickAdMobRewardDialogButton(bool isOk, int selectSeason)
+        {
+            if (!isOk)
+            {
+                // 動画を観ない場合、ダイアログを閉じる
+                adMobRewardDialogBackground.SetActive(false);
+                return;
+            }
+            // 動画を観る場合、
+            // GBMを止める
+            BgmManager.Instance.StopPlayingBgm();
+
+            // 広告バナーの破棄
+            banner.DestroyBanner();
+
+            // 広告動画を再生する
+            admobUnitReward.ShowRewardAd(result =>
+            {
+                if (result == null)
+                {
+                    // エラー時
+                    // GBMを再生する
+                    BgmManager.Instance.PlayOutGameBgm(false);
+
+                    // 広告バナーの表示
+                    banner.ShowBanner(AdPosition.BottomRight);
+                    return;
+                }
+                // 成功時、インゲームを開始する
+                LoadInGameScene(selectSeason - 1);
+            });
         }
     }
 }

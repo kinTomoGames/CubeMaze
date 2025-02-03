@@ -48,4 +48,9 @@ public class DialogBase : MonoBehaviour
         okButton?.onClick.RemoveAllListeners();
         cancelButton?.onClick.RemoveAllListeners();
     }
+
+    protected void inactiveOkButton()
+    {
+        okButton.interactable = false;
+    }
 }

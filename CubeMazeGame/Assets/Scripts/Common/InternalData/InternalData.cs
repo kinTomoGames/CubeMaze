@@ -23,6 +23,7 @@ public class InternalData
     private static readonly string KEY_SEASON_SAVE = "KEY_SEASON_SAVE";
     private static readonly string KEY_IS_BGM_PLAY_SAVE = "KEY_IS_BGM_PLAY_SAVE";
     private static readonly string KEY_ADMOB_ID_SAVE = "KEY_ADMOB_ID_SAVE";
+    private static readonly string KEY_ADMOB_REWARD_ID_SAVE = "KEY_ADMOB_REWARD_ID_SAVE";
 
     /// <summary>
     /// カスタムIDを取得
@@ -249,7 +250,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// AdMobIDを取得
+    /// AdMobバナーIDを取得
     /// </summary>
     /// <returns></returns>
     public static string GetAdMobBannerId()
@@ -258,11 +259,29 @@ public class InternalData
     }
 
     /// <summary>
-    /// AdMobIDを保存
+    /// AdMobバナーIDを保存
     /// </summary>
     /// <param name="bannerId"></param>
     public static void SaveAdMobBannerId(string bannerId)
     {
         PlayerPrefs.SetString(KEY_ADMOB_ID_SAVE, bannerId);
+    }
+
+    /// <summary>
+    /// AdMobリワードIDを取得
+    /// </summary>
+    /// <returns></returns>
+    public static string GetAdMobRewardId()
+    {
+        return PlayerPrefs.GetString(KEY_ADMOB_REWARD_ID_SAVE, "ca-app-pub-3940256099942544/5224354917");
+    }
+
+    /// <summary>
+    /// AdMobリワードIDを保存
+    /// </summary>
+    /// <param name="bannerId"></param>
+    public static void SaveAdMobRewardId(string bannerId)
+    {
+        PlayerPrefs.SetString(KEY_ADMOB_REWARD_ID_SAVE, bannerId);
     }
 }
