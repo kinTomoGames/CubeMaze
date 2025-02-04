@@ -106,15 +106,21 @@ namespace Result
                 updateLevel = currentLevel;
             }
 
-            string clearLevelKey = string.Format("{0}_ClearLevel", GetMazeTerrain().ToString());
+            var mazeTerrain = GetMazeTerrain();
+
+            string clearLevelKey = string.Format("{0}_ClearLevel", mazeTerrain.ToString());
             int clearLevel = GetMazeLevel();
 
-            int maxClearLevel = InternalData.GetMazeClearLevel(GetMazeTerrain());
+            int maxClearLevel = InternalData.GetMazeClearLevel(mazeTerrain);
+
+            string clearLevelCountKey = string.Format("{0}_{1}_ClearLevelCount", mazeTerrain.ToString(), clearLevel);
+            // クリア回数をインクリメントする
+            int clearLevelCount = InternalData.GetMazeLevelClearCount(mazeTerrain, clearLevel) + 1;
 
             bool isMaxClearLevel = clearLevel > maxClearLevel;
 
             // リザルトから情報を更新する
-            ResultApiClient.UpdateResult(updateExp, updateLevel, isUpdateLevel, clearLevelKey, clearLevel, isMaxClearLevel, isSuccess =>
+            ResultApiClient.UpdateResult(updateExp, updateLevel, isUpdateLevel, clearLevelKey, clearLevel, clearLevelCountKey, clearLevelCount, isMaxClearLevel, isSuccess =>
             {
                 Debug.Log("Complete UpdateExp isSuccess:" + isSuccess);
                 if (!isSuccess)
@@ -127,6 +133,8 @@ namespace Result
                 // 更新後のレベルと経験値のアプリ内データを更新しておく
                 InternalData.SavePlayerLevel(updateLevel);
                 InternalData.SavePlayerExp(updateExp);
+                // クリア回数の更新
+                InternalData.SaveMazeLevelClearCount(mazeTerrain, clearLevel, clearLevelCount);
                 if (isMaxClearLevel)
                 {
                     InternalData.SaveMazeClearLevel(GetMazeTerrain(), GetMazeLevel());

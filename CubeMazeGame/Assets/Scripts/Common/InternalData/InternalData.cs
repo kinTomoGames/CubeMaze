@@ -24,6 +24,7 @@ public class InternalData
     private static readonly string KEY_IS_BGM_PLAY_SAVE = "KEY_IS_BGM_PLAY_SAVE";
     private static readonly string KEY_ADMOB_ID_SAVE = "KEY_ADMOB_ID_SAVE";
     private static readonly string KEY_ADMOB_REWARD_ID_SAVE = "KEY_ADMOB_REWARD_ID_SAVE";
+    private static readonly string KEY_CLEAR_LEVEL_COUNT_SAVE = "KEY_{0}_{1}_CLEAR_LEVEL_COUNT_SAVE";
 
     /// <summary>
     /// カスタムIDを取得
@@ -283,5 +284,27 @@ public class InternalData
     public static void SaveAdMobRewardId(string bannerId)
     {
         PlayerPrefs.SetString(KEY_ADMOB_REWARD_ID_SAVE, bannerId);
+    }
+
+    /// <summary>
+    /// 迷路のクリア数を取得
+    /// </summary>
+    /// <param name="terrain"></param>
+    /// <returns></returns>
+    public static int GetMazeLevelClearCount(MazeTerrain terrain, int level)
+    {
+        string key = string.Format(KEY_CLEAR_LEVEL_COUNT_SAVE, terrain.ToString(), level);
+        return PlayerPrefs.GetInt(key, 0);
+    }
+
+    /// <summary>
+    /// 迷路のクリア数を保存
+    /// </summary>
+    /// <param name="terrain"></param>
+    /// <param name="level"></param>
+    public static void SaveMazeLevelClearCount(MazeTerrain terrain, int level, int count)
+    {
+        string key = string.Format(KEY_CLEAR_LEVEL_COUNT_SAVE, terrain.ToString(), level);
+        PlayerPrefs.SetInt(key, count);
     }
 }

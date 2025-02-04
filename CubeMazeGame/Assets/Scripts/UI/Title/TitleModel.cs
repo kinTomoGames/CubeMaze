@@ -79,6 +79,7 @@ namespace Title
                 Debug.Log("Login Success");
 
                 var userData = result.InfoResultPayload.UserData;
+                var titleData = result.InfoResultPayload.TitleData;
 
                 // 各データを保存しておく
                 if (userData.TryGetValue("Name", out UserDataRecord name))
@@ -107,6 +108,8 @@ namespace Title
                 }
                 // 迷路のクリアレベルを保存
                 SaveMazeClearLevel(userData);
+                // 迷路のクリア回数を保存
+                SaveMazeClearCount(titleData, userData);
 
                 callback.Invoke(true);
             }
@@ -385,6 +388,51 @@ namespace Title
                 }
 
                 InternalData.SaveMazeClearLevel(terrain, clearLevel);
+            }
+        }
+
+        /// <summary>
+        /// 迷路のクリア回数を保存
+        /// </summary>
+        /// <param name="titleData"></param>
+        /// <param name="userData"></param>
+        private void SaveMazeClearCount(Dictionary<string, string> titleData, Dictionary<string, UserDataRecord> userData)
+        {
+            var mazeResultData = titleData["MazeData"];
+            // エスケープ文字を正常なJSONに変換
+            string decodedMazeJsonString = mazeResultData.Replace("\\\"", "\"");
+
+            // JSON配列をラップしてパース
+            var mazeDataList = JsonUtility.FromJson<MazeDataForJsonList>(decodedMazeJsonString);
+
+            foreach (var mazeData in mazeDataList.MazeData)
+            {
+                MazeTerrain terrain;
+                switch(mazeData.terrain)
+                {
+                    case "Red_Brick":
+                        terrain = MazeTerrain.RedBrick;
+                        break;
+                    case "White_Brick":
+                        terrain = MazeTerrain.WhiteBrick;
+                        break;
+                    case "Season":
+                        terrain = MazeTerrain.Season;
+                        break;
+                    default:
+                        return;
+                }
+
+                var level = mazeData.level_number;
+                var key = string.Format("{0}_{1}_ClearLevelCount", terrain.ToString(), level);
+                
+                if (userData != null && userData.TryGetValue(key, out UserDataRecord clearLevelCount))
+                {
+                    // クリア回数がある場合
+                    var count = int.Parse(clearLevelCount.Value);
+                    // クリア回数を保存する
+                    InternalData.SaveMazeLevelClearCount(terrain, level, count);
+                }
             }
         }
 

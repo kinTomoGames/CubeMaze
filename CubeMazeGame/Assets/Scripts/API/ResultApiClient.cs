@@ -11,7 +11,7 @@ namespace Api
         /// リザルトから情報を更新する
         /// </summary>
         /// <param name="updateExp">更新後の経験値</param>
-        public static void UpdateResult(int updateExp, int updateLevel, bool isUpdateLevel, string clearLevelKey, int clearLevel, bool isMaxClearLevel, Action<bool> callback)
+        public static void UpdateResult(int updateExp, int updateLevel, bool isUpdateLevel, string clearLevelKey, int clearLevel, string clearLevelCountKey, int clearLevelCount, bool isMaxClearLevel, Action<bool> callback)
         {
             var request = new UpdateUserDataRequest();
 
@@ -19,6 +19,7 @@ namespace Api
 
             var requestData = new Dictionary<string, string>();
             requestData.Add("Exp", updateExp.ToString());
+            requestData.Add(clearLevelCountKey, clearLevelCount.ToString());
 
             if (isUpdateLevel)
             {
