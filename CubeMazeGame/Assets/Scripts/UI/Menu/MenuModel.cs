@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using Data;
 using UnityEngine;
 
@@ -7,7 +7,7 @@ namespace Menu
     public class MenuModel : MonoBehaviour
     {
         /// <summary>
-        /// ’Ê’mƒf[ƒ^‚ğæ“¾‚·‚é
+        /// é€šçŸ¥ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         /// <param name="callback"></param>
         public void GetNotificationData(Action<bool, NotificationDataList> callback)
@@ -19,7 +19,7 @@ namespace Menu
         }
 
         /// <summary>
-        /// BGMÄ¶‚Ìİ’è•Û‘¶
+        /// BGMå†ç”Ÿã®è¨­å®šä¿å­˜
         /// </summary>
         /// <param name="isPlayBgm"></param>
         /// <param name="callback"></param>

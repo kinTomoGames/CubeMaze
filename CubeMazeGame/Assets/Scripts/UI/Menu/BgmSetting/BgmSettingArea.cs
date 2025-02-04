@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 
 namespace Menu
@@ -24,7 +24,7 @@ namespace Menu
         }
 
         /// <summary>
-        /// ƒgƒOƒ‹ó‘ÔŠÄ‹
+        /// ãƒˆã‚°ãƒ«çŠ¶æ…‹ç›£è¦–
         /// </summary>
         /// <param name="isOn"></param>
         private void OnValueChangedToggle(bool isOn)
@@ -33,12 +33,12 @@ namespace Menu
 
             if (isOn)
             {
-                // Ä¶ŠJn
+                // å†ç”Ÿé–‹å§‹
                 BgmManager.Instance.PlayOutGameBgm(true);
             }
             else
             {
-                // Ä¶’â~
+                // å†ç”Ÿåœæ­¢
                 BgmManager.Instance.StopPlayingBgm();
             }
 

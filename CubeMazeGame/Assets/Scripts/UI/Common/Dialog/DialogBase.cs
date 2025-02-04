@@ -1,10 +1,10 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
 /// <summary>
-/// ƒ_ƒCƒAƒƒO‚ÌŠî”ÕƒNƒ‰ƒX
+/// ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®åŸºç›¤ã‚¯ãƒ©ã‚¹
 /// </summary>
 public class DialogBase : MonoBehaviour
 {
@@ -26,14 +26,14 @@ public class DialogBase : MonoBehaviour
             animator.enabled = false;
 
         if (title != null)
-            // ƒ^ƒCƒgƒ‹İ’è
+            // ã‚¿ã‚¤ãƒˆãƒ«è¨­å®š
             this.title.text = title;
 
         RemoveListener();
 
-        // ƒ{ƒ^ƒ“ƒNƒŠƒbƒNƒnƒ“ƒhƒŠƒ“ƒO“o˜^
+        // ãƒœã‚¿ãƒ³ã‚¯ãƒªãƒƒã‚¯ãƒãƒ³ãƒ‰ãƒªãƒ³ã‚°ç™»éŒ²
         okButton?.onClick.AddListener(okButtonCallback);
-        // ƒLƒƒƒ“ƒZƒ‹ƒ{ƒ^ƒ“‚ÍOption‚È‚Ì‚Å‚±‚¿‚ç‚ÅŠÇ—‚·‚é
+        // ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒœã‚¿ãƒ³ã¯Optionãªã®ã§ã“ã¡ã‚‰ã§ç®¡ç†ã™ã‚‹
         cancelButton?.onClick.AddListener(cancelButtonCallback);
     }
 

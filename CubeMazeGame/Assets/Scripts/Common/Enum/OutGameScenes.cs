@@ -1,4 +1,4 @@
-enum OutGameScenes
+﻿enum OutGameScenes
 {
     TitleScene,
     HomeScene,

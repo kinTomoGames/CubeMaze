@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 
 namespace Title
@@ -40,7 +40,7 @@ namespace Title
 
             isClicked = true;
 
-            // ƒ`ƒFƒbƒN‰æ‘œ‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚ğ’â~‚³‚¹‚é
+            // ãƒã‚§ãƒƒã‚¯ç”»åƒã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’åœæ­¢ã•ã›ã‚‹
             //checkImageAnimator.enabled = false;
 
             titleEventDelegate.OnStartButton();

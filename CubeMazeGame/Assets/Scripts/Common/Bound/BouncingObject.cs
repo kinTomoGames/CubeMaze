@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using Title;
 using UnityEngine;
@@ -9,7 +9,7 @@ public class BouncingObject : MonoBehaviour
     private Rigidbody rb = default;
 
     [SerializeField]
-    private float bounceForce = 2f; // ’µ‚Ë‚é—Í
+    private float bounceForce = 2f; // è·³ã­ã‚‹åŠ›
 
     private Vector3 initVector = Vector3.zero;
 
@@ -24,10 +24,10 @@ public class BouncingObject : MonoBehaviour
         rb.useGravity = true;
         isInit = true;
 
-        // ƒRƒ‹[ƒ`ƒ“‚Ì‹N“®
+        // ã‚³ãƒ«ãƒ¼ãƒãƒ³ã®èµ·å‹•
         StartCoroutine(DelayCoroutine(1, () =>
         {
-            // 3•bŒã‚É‚±‚±‚Ìˆ—‚ªÀs‚³‚ê‚é
+            // 3ç§’å¾Œã«ã“ã“ã®å‡¦ç†ãŒå®Ÿè¡Œã•ã‚Œã‚‹
             isInit = false;
             rb.useGravity = false;
         }));
@@ -38,7 +38,7 @@ public class BouncingObject : MonoBehaviour
         if (isInit)
             return;
 
-        if (Input.GetMouseButtonDown(0)) // ƒ^ƒbƒv‚Ü‚½‚Íƒ}ƒEƒXƒNƒŠƒbƒN
+        if (Input.GetMouseButtonDown(0)) // ã‚¿ãƒƒãƒ—ã¾ãŸã¯ãƒã‚¦ã‚¹ã‚¯ãƒªãƒƒã‚¯
         {
             Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
             RaycastHit hit;
@@ -49,7 +49,7 @@ public class BouncingObject : MonoBehaviour
 
                 if (rb.useGravity)
                 {
-                    // ~‚ß‚éê‡
+                    // æ­¢ã‚ã‚‹å ´åˆ
                     isActiveBounching = false;
 
                     rb.useGravity = false;
@@ -59,7 +59,7 @@ public class BouncingObject : MonoBehaviour
                 }
                 else
                 {
-                    // ŠJn‚Ìê‡
+                    // é–‹å§‹ã®å ´åˆ
                     isActiveBounching = true;
 
                     rb.useGravity = true;
@@ -79,12 +79,12 @@ public class BouncingObject : MonoBehaviour
         if (!isActiveBounching)
             return;
 
-        rb.velocity = Vector3.zero; // ‘¬“x‚ğƒŠƒZƒbƒg‚µ‚ÄˆÀ’è‚³‚¹‚é
-        rb.AddForce(Vector3.up * bounceForce, ForceMode.Impulse); // ã•ûŒü‚É—Í‚ğ‰Á‚¦‚é
+        rb.velocity = Vector3.zero; // é€Ÿåº¦ã‚’ãƒªã‚»ãƒƒãƒˆã—ã¦å®‰å®šã•ã›ã‚‹
+        rb.AddForce(Vector3.up * bounceForce, ForceMode.Impulse); // ä¸Šæ–¹å‘ã«åŠ›ã‚’åŠ ãˆã‚‹
     }
 
     /// <summary>
-    /// ˆê’èŠÔŒã‚Éˆ—‚ğŒÄ‚Ño‚·ƒRƒ‹[ƒ`ƒ“
+    /// ä¸€å®šæ™‚é–“å¾Œã«å‡¦ç†ã‚’å‘¼ã³å‡ºã™ã‚³ãƒ«ãƒ¼ãƒãƒ³
     /// </summary>
     /// <param name="seconds"></param>
     /// <param name="action"></param>

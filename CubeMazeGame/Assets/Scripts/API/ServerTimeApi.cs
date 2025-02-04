@@ -1,4 +1,4 @@
-using PlayFab.ClientModels;
+ï»¿using PlayFab.ClientModels;
 using PlayFab;
 using System;
 using UnityEngine;
@@ -8,7 +8,7 @@ namespace API
     public class ServerTimeApi
     {
         /// <summary>
-        /// ƒT[ƒo[‚ÌŒ»İŠÔ‚ğæ“¾‚·‚é
+        /// ã‚µãƒ¼ãƒãƒ¼ã®ç¾åœ¨æ™‚é–“ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         /// <param name="callback"></param>
         public static void GetServerNowTime(Action<bool, DateTime, DateTime?> callback)
@@ -16,12 +16,12 @@ namespace API
             PlayFabClientAPI.GetTime(new GetTimeRequest(), result =>
             {
                 Debug.Log("Success GetServerNowTime");
-                // UTC‚ÅƒT[ƒo[ŠÔ‚ğæ“¾‚·‚é
+                // UTCã§ã‚µãƒ¼ãƒãƒ¼æ™‚é–“ã‚’å–å¾—ã™ã‚‹
                 var nowUtcTime = result.Time;
-                // JST‚É•ÏŠ·‚·‚é
+                // JSTã«å¤‰æ›ã™ã‚‹
                 var nowJstTime = nowUtcTime.AddHours(9);
 
-                // ‘O‰ñ‚ÌŠÔ‚ğæ“¾‚·‚é
+                // å‰å›ã®æ™‚é–“ã‚’å–å¾—ã™ã‚‹
                 var beforeJstTime = InternalData.GetNewTime();
 
                 InternalData.SaveNewTime(nowJstTime);
@@ -30,7 +30,7 @@ namespace API
             },
             error =>
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 Debug.LogError("Failed GetServerNowTime statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
                 callback.Invoke(false, new DateTime(), null);
             });

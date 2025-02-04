@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 
 public class Timer : MonoBehaviour
@@ -15,14 +15,14 @@ public class Timer : MonoBehaviour
     [SerializeField]
     private Text timerTextMinutes = default;
 
-    private float startTime = 0.0f; // ƒ^ƒCƒ}[ŠJn
-    private float pausedTime = 0.0f; // ˆê’â~’†‚ÌŒo‰ßŠÔ
+    private float startTime = 0.0f; // ã‚¿ã‚¤ãƒãƒ¼é–‹å§‹æ™‚åˆ»
+    private float pausedTime = 0.0f; // ä¸€æ™‚åœæ­¢ä¸­ã®çµŒéæ™‚é–“
 
     private bool isRunning = false;
 
     void Start()
     {
-        ResetTimer(); // ƒ^ƒCƒ}[‚ğ‰Šú‰»
+        ResetTimer(); // ã‚¿ã‚¤ãƒãƒ¼ã‚’åˆæœŸåŒ–
     }
 
     void Update()
@@ -34,38 +34,38 @@ public class Timer : MonoBehaviour
                 StartTimer();
             }
 
-            UpdateTimerDisplay(); // ƒ^ƒCƒ}[‚Ì•\¦‚ğXV
+            UpdateTimerDisplay(); // ã‚¿ã‚¤ãƒãƒ¼ã®è¡¨ç¤ºã‚’æ›´æ–°
         }
         else
         {
             if (isRunning)
             {
-                PauseTimer(); // ƒ^ƒCƒ}[‚ğ’â~
+                PauseTimer(); // ã‚¿ã‚¤ãƒãƒ¼ã‚’åœæ­¢
             }
         }
     }
 
     /// <summary>
-    /// ƒ^ƒCƒ}[‚Ì•\¦‚ğXV‚·‚é
+    /// ã‚¿ã‚¤ãƒãƒ¼ã®è¡¨ç¤ºã‚’æ›´æ–°ã™ã‚‹
     /// </summary>
     private void UpdateTimerDisplay()
     {
-        // Œ»İ‚ÌŒo‰ßŠÔ‚ğŒvZ
+        // ç¾åœ¨ã®çµŒéæ™‚é–“ã‚’è¨ˆç®—
         float elapsedTime = (isRunning ? Time.realtimeSinceStartup : pausedTime) - startTime;
 
-        // •ªA•bAƒ~ƒŠ•b‚ğŒvZ
-        int minutes = Mathf.FloorToInt(elapsedTime / 60f); // •ª
-        int seconds = Mathf.FloorToInt(elapsedTime % 60f); // •b
-        int milliseconds = Mathf.FloorToInt((elapsedTime * 100f) % 100f); // ƒ~ƒŠ•b
+        // åˆ†ã€ç§’ã€ãƒŸãƒªç§’ã‚’è¨ˆç®—
+        int minutes = Mathf.FloorToInt(elapsedTime / 60f); // åˆ†
+        int seconds = Mathf.FloorToInt(elapsedTime % 60f); // ç§’
+        int milliseconds = Mathf.FloorToInt((elapsedTime * 100f) % 100f); // ãƒŸãƒªç§’
 
-        // ƒtƒH[ƒ}ƒbƒg‚µ‚Ä•\¦
+        // ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã—ã¦è¡¨ç¤º
         timerTextMilliseconds.text = milliseconds.ToString("00");
         timerTextSeconds.text = seconds.ToString("00");
         timerTextMinutes.text = minutes.ToString("00");
     }
 
     /// <summary>
-    /// ƒ^ƒCƒ}[‚ğŠJn‚·‚é
+    /// ã‚¿ã‚¤ãƒãƒ¼ã‚’é–‹å§‹ã™ã‚‹
     /// </summary>
     private void StartTimer()
     {
@@ -77,7 +77,7 @@ public class Timer : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒ^ƒCƒ}[‚ğ’â~‚·‚é
+    /// ã‚¿ã‚¤ãƒãƒ¼ã‚’åœæ­¢ã™ã‚‹
     /// </summary>
     private void PauseTimer()
     {
@@ -89,7 +89,7 @@ public class Timer : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒ^ƒCƒ}[‚ğƒŠƒZƒbƒg‚·‚é
+    /// ã‚¿ã‚¤ãƒãƒ¼ã‚’ãƒªã‚»ãƒƒãƒˆã™ã‚‹
     /// </summary>
     public void ResetTimer()
     {
@@ -97,14 +97,14 @@ public class Timer : MonoBehaviour
         pausedTime = 0.0f;
         isRunning = false;
 
-        // ƒtƒH[ƒ}ƒbƒg‚µ‚Ä•\¦
+        // ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã—ã¦è¡¨ç¤º
         timerTextMilliseconds.text = "00";
         timerTextSeconds.text = "00";
         timerTextMinutes.text = "00";
     }
 
     /// <summary>
-    /// ƒ^ƒCƒ€‚ğæ“¾‚·‚é
+    /// ã‚¿ã‚¤ãƒ ã‚’å–å¾—ã™ã‚‹
     /// </summary>
     /// <returns></returns>
     public string[] GetTime()

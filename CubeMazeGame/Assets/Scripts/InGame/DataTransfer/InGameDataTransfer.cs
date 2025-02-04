@@ -1,35 +1,35 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using Data;
 
 /// <summary>
-/// ƒCƒ“ƒQ[ƒ€ƒf[ƒ^‚ğˆø‚«“n‚·—p‚ÌƒNƒ‰ƒX
+/// ã‚¤ãƒ³ã‚²ãƒ¼ãƒ ãƒ‡ãƒ¼ã‚¿ã‚’å¼•ãæ¸¡ã™ç”¨ã®ã‚¯ãƒ©ã‚¹
 /// </summary>
 public static class InGameDataTransfer
 {
-    // g—pƒLƒƒƒ‰
+    // ä½¿ç”¨ã‚­ãƒ£ãƒ©
     public static string useCharacter;
 
-    // –À˜H‚Ì’nŒ`
+    // è¿·è·¯ã®åœ°å½¢
     public static MazeTerrain mazeTerrain;
 
-    // –À˜H‚ÌƒŒƒxƒ‹
+    // è¿·è·¯ã®ãƒ¬ãƒ™ãƒ«
     public static int mazeLevel;
 
-    // –À˜H‚ÌŠl“¾ŒoŒ±’l
+    // è¿·è·¯ã®ç²å¾—çµŒé¨“å€¤
     public static int mazeExp;
 
-    // –À˜Hƒ‰ƒ“ƒLƒ“ƒO•ñV
+    // è¿·è·¯ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬
     public static List<MazeRankingReward> mazeRankingRewards;
 
-    // –À˜H‚Ìƒ}ƒbƒvŠg‘åãŒÀ
+    // è¿·è·¯ã®ãƒãƒƒãƒ—æ‹¡å¤§ä¸Šé™
     public static int fullScreenMaxCount = 1;
 
-    // •ªƒ^ƒCƒ}[
+    // åˆ†ã‚¿ã‚¤ãƒãƒ¼
     public static int timerMinutes;
 
-    // •bƒ^ƒCƒ}[
+    // ç§’ã‚¿ã‚¤ãƒãƒ¼
     public static int timerSeconds;
 
-    // ƒ~ƒŠ•bƒ^ƒCƒ}[
+    // ãƒŸãƒªç§’ã‚¿ã‚¤ãƒãƒ¼
     public static int timerMilliseconds;
 }

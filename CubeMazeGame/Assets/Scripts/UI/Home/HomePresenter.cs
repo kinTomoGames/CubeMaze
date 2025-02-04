@@ -1,4 +1,4 @@
-using AnimationHander;
+ï»¿using AnimationHander;
 using Error;
 using GoogleMobileAds.Api;
 using Header;
@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Home
 {
-    // HomeView‚©‚çHomePresenter‚ÉˆË—Š‚·‚éˆ—‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX
+    // HomeViewã‹ã‚‰HomePresenterã«ä¾é ¼ã™ã‚‹å‡¦ç†ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
     public interface IHomeEventDelegate
     {
         public bool IsAnimation();
@@ -15,9 +15,9 @@ namespace Home
 
     public abstract class HomePresenterView : MonoBehaviour
     {
-        // HomeView‚Ì‰Šú‰»—p’ŠÛƒƒ\ƒbƒh
+        // HomeViewã®åˆæœŸåŒ–ç”¨æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void Init();
-        // HomeView‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğˆøŒp‚¬‚·‚é’ŠÛƒƒ\ƒbƒh
+        // HomeViewã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’å¼•ç¶™ãã™ã‚‹æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void SetEventDelegate(IHomeEventDelegate eventDelegate);
     }
 
@@ -62,87 +62,87 @@ namespace Home
         void Start()
         {
             errorDialogBackground.SetActive(false);
-            // ƒ[ƒh‰æ–Ê‚Ì•\¦
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®è¡¨ç¤º
             loadingView.SetActive(true);
 
-            // HomeView‚Ì‰Šú‰»
+            // HomeViewã®åˆæœŸåŒ–
             view.Init();
-            // HomeView‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğ“n‚·
+            // HomeViewã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’æ¸¡ã™
             view.SetEventDelegate(this);
-            // HeaderPresenter‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğ“n‚·
+            // HeaderPresenterã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’æ¸¡ã™
             headerPresenter.SetHeaderProcessDelegate(this);
 
             overViewAnimationHander.SetHandler(this);
 
-            // g—p‚µ‚Ä‚¢‚éƒLƒƒƒ‰ƒNƒ^[‚ğ¶¬‚·‚é
+            // ä½¿ç”¨ã—ã¦ã„ã‚‹ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’ç”Ÿæˆã™ã‚‹
             useCharacter = model.InstantiateUseCharacter();
 
-            // OverView’†‚Íg—pƒLƒƒƒ‰ƒNƒ^[‚ğ‰B‚·
+            // OverViewä¸­ã¯ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’éš ã™
             useCharacter.SetActive(false);
         }
 
         /// <summary>
-        /// ƒ[ƒh‰æ–Ê‚ÌI—¹ˆ—
+        /// ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®çµ‚äº†å‡¦ç†
         /// </summary>
         private void FinishLoadingView()
         {
-            // overView‚ÌƒAƒjƒ[ƒVƒ‡ƒ“ŠJn
+            // overViewã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³é–‹å§‹
             overView.SetActive(true);
             isOverViewAnimation = true;
 
-            // ƒ[ƒh‰æ–Ê‚Ì”ñ•\¦
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®éè¡¨ç¤º
             loadingView.SetActive(false);
         }
 
         /// <summary>
-        /// ƒV[ƒ“ˆÚ“®‚·‚é
+        /// ã‚·ãƒ¼ãƒ³ç§»å‹•ã™ã‚‹
         /// </summary>
         /// <param name="sceneName"></param>
         public void LoadScene(string sceneName)
         {
-            // Lƒoƒi[‚Ì”jŠü
+            // åºƒå‘ŠãƒãƒŠãƒ¼ã®ç ´æ£„
             banner.DestroyBanner();
 
             SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
 
         /// <summary>
-        /// OverViewƒAƒjƒ[ƒVƒ‡ƒ“‚ÌI—¹ƒCƒxƒ“ƒg
+        /// OverViewã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®çµ‚äº†ã‚¤ãƒ™ãƒ³ãƒˆ
         /// </summary>
         public void OnAnimationComplete()
         {
-            // Lƒoƒi[‚Ì•\¦
+            // åºƒå‘ŠãƒãƒŠãƒ¼ã®è¡¨ç¤º
             banner.ShowBanner(AdPosition.BottomLeft);
 
             isOverViewAnimation = false;
 
-            // g—pƒLƒƒƒ‰ƒNƒ^[‚ğ•\¦‚³‚¹‚é
+            // ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’è¡¨ç¤ºã•ã›ã‚‹
             useCharacter.SetActive(true);
         }
 
         /// <summary>
-        /// HeaderƒvƒƒZƒX‚ªŠ®—¹‚µ‚½‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// Headerãƒ—ãƒ­ã‚»ã‚¹ãŒå®Œäº†ã—ãŸæ™‚ã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="isSuccess"></param>
         public void OnCompleteHeaderProcessInitialize(bool isSuccess)
         {
             if (!isSuccess)
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 errorDialog.Init(this);
                 errorDialogBackground.SetActive(true);
                 return;
             }
-            // ƒ[ƒh‰æ–Ê‚ğI—¹‚·‚é
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’çµ‚äº†ã™ã‚‹
             FinishLoadingView();
         }
 
         /// <summary>
-        /// ƒGƒ‰[ƒ_ƒCƒAƒƒO‚Ìƒ{ƒ^ƒ“ƒNƒŠƒbƒNƒnƒ“ƒhƒŠƒ“ƒO
+        /// ã‚¨ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®ãƒœã‚¿ãƒ³ã‚¯ãƒªãƒƒã‚¯ãƒãƒ³ãƒ‰ãƒªãƒ³ã‚°
         /// </summary>
         public void OnClickErrorDialogButton()
         {
-            // Ä‹N“®
+            // å†èµ·å‹•
             LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }

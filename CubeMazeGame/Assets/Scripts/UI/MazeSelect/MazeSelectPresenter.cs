@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using AnimationHander;
 using API;
 using Data;
@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 
 namespace MazeSelect
 {
-    // MazeSelectView‚©‚çHomePresenter‚ÉˆË—Š‚·‚éˆ—‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX
+    // MazeSelectViewã‹ã‚‰HomePresenterã«ä¾é ¼ã™ã‚‹å‡¦ç†ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
     public interface IMazeSelectEventDelegate
     {
         public bool IsChangeThmbnail(int changeIndex);
@@ -25,9 +25,9 @@ namespace MazeSelect
 
     public abstract class MazeSelectPresenterView : MonoBehaviour
     {
-        // MazeSelectView‚Ì‰Šú‰»—p’ŠÛƒƒ\ƒbƒh
+        // MazeSelectViewã®åˆæœŸåŒ–ç”¨æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void Init(int thumbnailMaxCount, int levelMaxCount);
-        // MazeSelectView‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğˆøŒp‚¬‚·‚é’ŠÛƒƒ\ƒbƒh
+        // MazeSelectViewã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’å¼•ç¶™ãã™ã‚‹æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void SetEventDelegate(IMazeSelectEventDelegate eventDelegate);
     }
 
@@ -112,96 +112,96 @@ namespace MazeSelect
             isCompletedHeaderInitProcess = false;
             isCompletedMazeSelectInitProcess = false;
 
-            // ƒ_ƒCƒAƒƒO‚Ì”ñ•\¦
+            // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®éè¡¨ç¤º
             errorDialogBackground.SetActive(false);
             mazeSelectInfoDialogGameObject.SetActive(false);
             adMobRewardDialogBackground.SetActive(false);
 
-            // ƒ[ƒh‰æ–Ê‚Ì•\¦
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®è¡¨ç¤º
             loadingView.SetActive(true);
 
-            // HeaderView‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğ“n‚·
+            // HeaderViewã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’æ¸¡ã™
             view.SetEventDelegate(this);
             headerPresenter.SetHeaderProcessDelegate(this);
 
-            // ƒ}ƒl[ƒWƒƒ[‚Ì¶¬
+            // ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã®ç”Ÿæˆ
             manager = new MazeSelectManager();
-            // ƒ}ƒl[ƒWƒƒ[‚Ì‰Šú‰»
+            // ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã®åˆæœŸåŒ–
             manager.Init();
 
-            // Model‚Ì¶¬
+            // Modelã®ç”Ÿæˆ
             model = new MazeSelectModel();
-            // Model‚Ö–À˜Hƒf[ƒ^æ“¾ˆË—Š
+            // Modelã¸è¿·è·¯ãƒ‡ãƒ¼ã‚¿å–å¾—ä¾é ¼
             model.GetMazeData(this);
 
             overViewAnimationHander.SetHandler(this);
         }
 
         /// <summary>
-        /// ƒTƒ€ƒlƒCƒ‹‚ğ•ÏX‚µ‚½‚©‚Ç‚¤‚©
+        /// ã‚µãƒ ãƒã‚¤ãƒ«ã‚’å¤‰æ›´ã—ãŸã‹ã©ã†ã‹
         /// </summary>
-        /// <param name="changeIndex">Šm”F‚·‚éƒTƒ€ƒlƒCƒ‹‚ÌIndex</param>
-        /// <returns>true‚Ìê‡A•ÏX</returns>
+        /// <param name="changeIndex">ç¢ºèªã™ã‚‹ã‚µãƒ ãƒã‚¤ãƒ«ã®Index</param>
+        /// <returns>trueã®å ´åˆã€å¤‰æ›´</returns>
         public bool IsChangeThmbnail(int changeIndex)
         {
             return selectedThumbnailIndex != changeIndex;
         }
 
         /// <summary>
-        /// –À˜Hƒf[ƒ^‚ğæ“¾‚µ‚½Œã‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// è¿·è·¯ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã—ãŸå¾Œã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="mazeData"></param>
         public void OnMazeData(bool isSuccess, List<MazeData> mazeData, int season)
         {
             if (!isSuccess)
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 ShowErrorDialog();
                 return;
             }
 
-            // –À˜Hî•ñ‚ğŠÇ—ƒNƒ‰ƒX‚ÉŠi”[‚·‚é
+            // è¿·è·¯æƒ…å ±ã‚’ç®¡ç†ã‚¯ãƒ©ã‚¹ã«æ ¼ç´ã™ã‚‹
             foreach (MazeData data in mazeData)
             {
                 manager.Add(data);
             }
 
-            // ƒTƒ€ƒlƒCƒ‹‚ÌÅ‘å”‚ğæ“¾‚·‚é
+            // ã‚µãƒ ãƒã‚¤ãƒ«ã®æœ€å¤§æ•°ã‚’å–å¾—ã™ã‚‹
             int thumbnailMaxCount = manager.GetMazeTerrainCount();
 
-            // ƒŒƒxƒ‹‚ÌÅ‘å”‚ğæ“¾‚·‚é(1”ÔÅ‰‚É‘I‘ğ‚³‚ê‚é‚Ì‚ÍRedBrick‚È‚Ì‚ÅŒÅ’è‚Åİ’è)
+            // ãƒ¬ãƒ™ãƒ«ã®æœ€å¤§æ•°ã‚’å–å¾—ã™ã‚‹(1ç•ªæœ€åˆã«é¸æŠã•ã‚Œã‚‹ã®ã¯RedBrickãªã®ã§å›ºå®šã§è¨­å®š)
             int levelMaxCount = manager.GetLevelCount(MazeTerrain.RedBrick);
 
-            // MazeSelectView‚Ì‰Šú‰»
+            // MazeSelectViewã®åˆæœŸåŒ–
             view.Init(thumbnailMaxCount, levelMaxCount);
 
             isCompletedMazeSelectInitProcess = true;
             inSeasonNumber = season;
 
-            // ƒ[ƒh‰æ–Ê‚Ì”ñ•\¦‚µAoverView‚ÌƒAƒjƒ[ƒVƒ‡ƒ“ŠJn
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®éè¡¨ç¤ºã—ã€overViewã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³é–‹å§‹
             FinishLoadingView();
         }
 
         /// <summary>
-        /// ƒ[ƒh‰æ–Ê‚ÌI—¹ˆ—
+        /// ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®çµ‚äº†å‡¦ç†
         /// </summary>
         private void FinishLoadingView()
         {
             if (isCompletedHeaderInitProcess && isCompletedMazeSelectInitProcess)
             {
-                // ƒwƒbƒ_[‚Æ–À˜H‘I‘ğ‰æ–Ê‚Ì‰ŠúƒvƒƒZƒX‚ªŠ®—¹‚µ‚½ê‡
+                // ãƒ˜ãƒƒãƒ€ãƒ¼ã¨è¿·è·¯é¸æŠç”»é¢ã®åˆæœŸãƒ—ãƒ­ã‚»ã‚¹ãŒå®Œäº†ã—ãŸå ´åˆ
 
-                // overView‚ÌƒAƒjƒ[ƒVƒ‡ƒ“ŠJn
+                // overViewã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³é–‹å§‹
                 overView.SetActive(true);
                 isOverViewAnimation = true;
 
-                // ƒ[ƒh‰æ–Ê‚Ì”ñ•\¦
+                // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®éè¡¨ç¤º
                 loadingView.SetActive(false);
             }
         }
 
         /// <summary>
-        /// –À˜H’nŒ`‚ÌSprite—p‚Ìƒtƒ@ƒCƒ‹–¼æ“¾
+        /// è¿·è·¯åœ°å½¢ã®Spriteç”¨ã®ãƒ•ã‚¡ã‚¤ãƒ«åå–å¾—
         /// </summary>
         /// <param name="dataIndex"></param>
         /// <returns></returns>
@@ -222,31 +222,31 @@ namespace MazeSelect
         }
 
         /// <summary>
-        /// ƒf[ƒ^ƒCƒ“ƒfƒbƒNƒX‚©‚çƒŒƒxƒ‹‚ÌÅ‘å”‚ğæ“¾
+        /// ãƒ‡ãƒ¼ã‚¿ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‹ã‚‰ãƒ¬ãƒ™ãƒ«ã®æœ€å¤§æ•°ã‚’å–å¾—
         /// </summary>
         /// <param name="dataIndex"></param>
         /// <returns></returns>
         public int GetLevelCountFromIndex(int dataIndex)
         {
-            // ƒf[ƒ^ƒCƒ“ƒfƒbƒNƒX‚©‚ç–À˜H‚Ì’nŒ`‚ğæ“¾‚·‚é
+            // ãƒ‡ãƒ¼ã‚¿ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‹ã‚‰è¿·è·¯ã®åœ°å½¢ã‚’å–å¾—ã™ã‚‹
             var terrain = manager.GetMazeTerrainFromIndex(dataIndex);
-            // –À˜H‚Ì’nŒ`‚©‚çƒŒƒxƒ‹‚ÌÅ‘å’l‚ğæ“¾‚·‚é
+            // è¿·è·¯ã®åœ°å½¢ã‹ã‚‰ãƒ¬ãƒ™ãƒ«ã®æœ€å¤§å€¤ã‚’å–å¾—ã™ã‚‹
             return manager.GetLevelCount(terrain);
         }
 
         /// <summary>
-        /// OverViewƒAƒjƒ[ƒVƒ‡ƒ“‚ÌI—¹ƒCƒxƒ“ƒg
+        /// OverViewã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®çµ‚äº†ã‚¤ãƒ™ãƒ³ãƒˆ
         /// </summary>
         public void OnAnimationComplete()
         {
             isOverViewAnimation = false;
 
-            // Lƒoƒi[‚Ì•\¦
+            // åºƒå‘ŠãƒãƒŠãƒ¼ã®è¡¨ç¤º
             banner.ShowBanner(AdPosition.BottomRight);
         }
 
         /// <summary>
-        /// –À˜H‚ªƒI[ƒvƒ“‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©‚ğæ“¾
+        /// è¿·è·¯ãŒã‚ªãƒ¼ãƒ—ãƒ³ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹ã‚’å–å¾—
         /// </summary>
         /// <param name="dataIndex"></param>
         /// <returns></returns>
@@ -256,125 +256,125 @@ namespace MazeSelect
         }
 
         /// <summary>
-        /// –À˜H‚ğ‘I‘ğ‚µ‚½ê‡
+        /// è¿·è·¯ã‚’é¸æŠã—ãŸå ´åˆ
         /// </summary>
         /// <param name="dataIndex"></param>
         public void SelectMaze(int dataIndex, bool isOpen)
         {
             if (!isOpen)
             {
-                // ‰ğ•ú‚µ‚Ä‚¢‚È‚¢ê‡
-                // ‰ğ•úğŒ‚ğæ“¾‚·‚é
+                // è§£æ”¾ã—ã¦ã„ãªã„å ´åˆ
+                // è§£æ”¾æ¡ä»¶ã‚’å–å¾—ã™ã‚‹
                 var openCondition = manager.GetMazeOpenCondition(selectedThumbnailIndex, dataIndex);
 
                 mazeSelectNotOpenDialog.Init(this, openCondition);
 
-                // –À˜HŠJ•úƒ_ƒCƒAƒƒO‚Ì•\¦
+                // è¿·è·¯é–‹æ”¾ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®è¡¨ç¤º
                 mazeSelectInfoDialog.gameObject.SetActive(false);
                 mazeSelectNotOpenDialog.gameObject.SetActive(true);
 
-                // ƒ_ƒCƒAƒƒO‚Ì•\¦
+                // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®è¡¨ç¤º
                 mazeSelectInfoDialogGameObject.SetActive(true);
                 return;
             }
 
-            // ƒf[ƒ^ƒCƒ“ƒfƒbƒNƒX‚©‚ç–À˜H‚Ì’nŒ`‚ğæ“¾‚·‚é
+            // ãƒ‡ãƒ¼ã‚¿ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‹ã‚‰è¿·è·¯ã®åœ°å½¢ã‚’å–å¾—ã™ã‚‹
             var terrain = manager.GetMazeTerrainFromIndex(selectedThumbnailIndex);
 
-            // ’nŒ`‚©‚ç’nŒ`•\¦—pƒeƒLƒXƒg‚ğæ“¾‚·‚é
+            // åœ°å½¢ã‹ã‚‰åœ°å½¢è¡¨ç¤ºç”¨ãƒ†ã‚­ã‚¹ãƒˆã‚’å–å¾—ã™ã‚‹
             var terrainText = MazeSelectManager.GetMazeTextName(terrain, dataIndex + 1);
 
-            // ƒ}ƒbƒvŠg‘åãŒÀ‚ğæ“¾
+            // ãƒãƒƒãƒ—æ‹¡å¤§ä¸Šé™ã‚’å–å¾—
             var maxCount = manager.GetMazeFullScreenMaxCount(selectedThumbnailIndex, dataIndex);
 
-            // ƒ‰ƒ“ƒLƒ“ƒO•ñV‚ğæ“¾
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬ã‚’å–å¾—
             var mazeRankingRewards = manager.GetMazeRankingRewards(selectedThumbnailIndex, dataIndex);
 
-            // ‘I‘ğƒ_ƒCƒAƒƒO‚Ì‰Šú‰»
+            // é¸æŠãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®åˆæœŸåŒ–
             mazeSelectInfoDialog.Init(this, terrain, terrainText, dataIndex, maxCount, inSeasonNumber, mazeRankingRewards);
 
-            // ‘I‘ğƒ_ƒCƒAƒƒO‚Ì•\¦
+            // é¸æŠãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®è¡¨ç¤º
             mazeSelectInfoDialog.gameObject.SetActive(true);
             mazeSelectNotOpenDialog.gameObject.SetActive(false);
-            // ƒ_ƒCƒAƒƒO‚Ì•\¦
+            // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®è¡¨ç¤º
             mazeSelectInfoDialogGameObject.SetActive(true);
         }
 
         /// <summary>
-        /// ‘I‘ğƒ_ƒCƒAƒƒO‚Ìƒ{ƒ^ƒ“ƒNƒŠƒbƒNƒnƒ“ƒhƒŠƒ“ƒO
+        /// é¸æŠãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®ãƒœã‚¿ãƒ³ã‚¯ãƒªãƒƒã‚¯ãƒãƒ³ãƒ‰ãƒªãƒ³ã‚°
         /// </summary>
         /// <param name="isOk"></param>
         public void OnClickDialogButton(bool isOk, int dataIndex)
         {
             if (!isOk)
             {
-                // ƒLƒƒƒ“ƒZƒ‹‚Ìê‡Aƒ_ƒCƒAƒƒO‚ğ”ñ•\¦‚É‚·‚é
+                // ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã®å ´åˆã€ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’éè¡¨ç¤ºã«ã™ã‚‹
                 mazeSelectInfoDialogGameObject.SetActive(false);
                 return;
             }
-            // OK‚Ìê‡
-            // Lƒoƒi[‚Ì”jŠü
+            // OKã®å ´åˆ
+            // åºƒå‘ŠãƒãƒŠãƒ¼ã®ç ´æ£„
             banner.DestroyBanner();
-            // ƒ[ƒh‰æ–Ê‚Ì•\¦
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®è¡¨ç¤º
             loadingView.SetActive(true);
 
             if (manager.GetMazeSceneName(selectedThumbnailIndex, dataIndex).Contains("Season"))
             {
-                // ƒV[ƒYƒ“‚Ìê‡‚Ìˆ—‚ğŠJn
+                // ã‚·ãƒ¼ã‚ºãƒ³ã®å ´åˆã®å‡¦ç†ã‚’é–‹å§‹
                 SeasonStartProcess(dataIndex + 1);
             }
             else
             {
-                // ƒV[ƒYƒ“ˆÈŠO‚Ìê‡AƒV[ƒ“ˆÚ“®
+                // ã‚·ãƒ¼ã‚ºãƒ³ä»¥å¤–ã®å ´åˆã€ã‚·ãƒ¼ãƒ³ç§»å‹•
                 LoadInGameScene(dataIndex);
             }
         }
 
         /// <summary>
-        /// ƒV[ƒYƒ“‚ÌŠJnˆ—
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã®é–‹å§‹å‡¦ç†
         /// </summary>
         /// <param name="selectSeason"></param>
         private void SeasonStartProcess(int selectSeason)
         {
-            // Å‰‚ÉŒ»İŠJÃ’†‚ÌƒV[ƒYƒ“‚ğæ“¾‚·‚é
+            // æœ€åˆã«ç¾åœ¨é–‹å‚¬ä¸­ã®ã‚·ãƒ¼ã‚ºãƒ³ã‚’å–å¾—ã™ã‚‹
             model.GetSeason((isSuccess, season) =>
             {
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     ShowErrorDialog();
                     return;
                 }
-                // ¬Œ÷
+                // æˆåŠŸæ™‚
                 if (season == selectSeason)
                 {
-                    // ‘I‘ğ‚µ‚½ƒV[ƒYƒ“‚ÆŒ»İŠJÃ’†‚ÌƒV[ƒYƒ“‚ª“¯‚¶ê‡
+                    // é¸æŠã—ãŸã‚·ãƒ¼ã‚ºãƒ³ã¨ç¾åœ¨é–‹å‚¬ä¸­ã®ã‚·ãƒ¼ã‚ºãƒ³ãŒåŒã˜å ´åˆ
                     
                     if (InternalData.GetNowSeasonStamina() > 0)
                     {
-                        // “à•”ƒf[ƒ^‚ÌƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ª‚ ‚éê‡
-                        // ƒT[ƒo[‚©‚çƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğæ“¾‚·‚é
+                        // å†…éƒ¨ãƒ‡ãƒ¼ã‚¿ã®ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠãŒã‚ã‚‹å ´åˆ
+                        // ã‚µãƒ¼ãƒãƒ¼ã‹ã‚‰ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’å–å¾—ã™ã‚‹
                         SeasonApi.GetSeasonStamina((isSuccess, seasonStamina) =>
                         {
                             if (!isSuccess)
                             {
-                                // ƒGƒ‰[
+                                // ã‚¨ãƒ©ãƒ¼æ™‚
                                 ShowErrorDialog();
                                 return;
                             }
-                            // ¬Œ÷
+                            // æˆåŠŸæ™‚
                             if (seasonStamina > 0)
                             {
-                                // ƒT[ƒo[‚ÌƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ª‚ ‚éê‡
-                                // Á”ïŒã‚ÌƒXƒ^ƒ~ƒi‚ğæ“¾‚·‚é
+                                // ã‚µãƒ¼ãƒãƒ¼ã®ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠãŒã‚ã‚‹å ´åˆ
+                                // æ¶ˆè²»å¾Œã®ã‚¹ã‚¿ãƒŸãƒŠã‚’å–å¾—ã™ã‚‹
                                 var staminaAfterConsumption = seasonStamina - 1;
-                                // ƒXƒ^ƒ~ƒi‚ğÁ”ï‚µ‚ÄŠJn‚·‚é
+                                // ã‚¹ã‚¿ãƒŸãƒŠã‚’æ¶ˆè²»ã—ã¦é–‹å§‹ã™ã‚‹
                                 StartByConsumingStamina(selectSeason, staminaAfterConsumption);
                             }
                             else
                             {
-                                // ƒT[ƒo[‚ÌƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ª‚È‚¢ê‡
-                                // ‚±‚±‚Í’Ê‚ç‚È‚¢‚Í‚¸B’Ê‚éê‡‚Í‰ü‚´‚ñ‚µ‚Ä‚¢‚é‰Â”\«‚ ‚è
+                                // ã‚µãƒ¼ãƒãƒ¼ã®ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠãŒãªã„å ´åˆ
+                                // ã“ã“ã¯é€šã‚‰ãªã„ã¯ãšã€‚é€šã‚‹å ´åˆã¯æ”¹ã–ã‚“ã—ã¦ã„ã‚‹å¯èƒ½æ€§ã‚ã‚Š
                                 ShowErrorDialog();
                                 return;
                             }
@@ -382,33 +382,33 @@ namespace MazeSelect
                     }
                     else
                     {
-                        // ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ª‚È‚¢ê‡
-                        // —‚“ú‚É‚È‚Á‚Ä‚¢‚ÄƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ªXV‚³‚ê‚éê‡‚ª‚ ‚é‚Ì‚ÅŠm”F‚·‚é
+                        // ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠãŒãªã„å ´åˆ
+                        // ç¿Œæ—¥ã«ãªã£ã¦ã„ã¦ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠãŒæ›´æ–°ã•ã‚Œã‚‹å ´åˆãŒã‚ã‚‹ã®ã§ç¢ºèªã™ã‚‹
                         headerPresenter.UpdateSeasonStamina((isSuccess, isUpdatingMaxSeasonStamina) =>
                         {
                             if (!isSuccess)
                             {
-                                // ƒGƒ‰[
+                                // ã‚¨ãƒ©ãƒ¼æ™‚
                                 ShowErrorDialog();
                                 return;
                             }
 
                             if (isUpdatingMaxSeasonStamina)
                             {
-                                // ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğÅ‘å‚Ü‚ÅXV‚³‚ê‚½ê‡
-                                // Á”ïŒã‚ÌƒXƒ^ƒ~ƒi‚ğæ“¾‚·‚é
+                                // ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’æœ€å¤§ã¾ã§æ›´æ–°ã•ã‚ŒãŸå ´åˆ
+                                // æ¶ˆè²»å¾Œã®ã‚¹ã‚¿ãƒŸãƒŠã‚’å–å¾—ã™ã‚‹
                                 var staminaAfterConsumption = SeasonStaminaController.SEASON_STAMINA_MAX_COUNT - 1;
                                 StartByConsumingStamina(selectSeason, staminaAfterConsumption);
                             }
                             else
                             {
-                                // ƒXƒ^ƒ~ƒi‚ªXV‚³‚ê‚È‚©‚Á‚½ê‡
-                                // ƒ[ƒh‰æ–Ê‚Ì”ñ•\¦
+                                // ã‚¹ã‚¿ãƒŸãƒŠãŒæ›´æ–°ã•ã‚Œãªã‹ã£ãŸå ´åˆ
+                                // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®éè¡¨ç¤º
                                 loadingView.SetActive(false);
-                                // Lƒoƒi[‚Ì•\¦
+                                // åºƒå‘ŠãƒãƒŠãƒ¼ã®è¡¨ç¤º
                                 banner.ShowBanner(AdPosition.BottomRight);
 
-                                // “®‰æL‚ğ•\¦‚µ‚Ä‚©‚çƒQ[ƒ€‚ğŠJn‚·‚é‚©‚Ç‚¤‚©‚Ìƒ_ƒCƒAƒƒO‚ğ•\¦‚µ‚ÄOK‚Ìê‡ŠJn‚·‚é
+                                // å‹•ç”»åºƒå‘Šã‚’è¡¨ç¤ºã—ã¦ã‹ã‚‰ã‚²ãƒ¼ãƒ ã‚’é–‹å§‹ã™ã‚‹ã‹ã©ã†ã‹ã®ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’è¡¨ç¤ºã—ã¦OKã®å ´åˆé–‹å§‹ã™ã‚‹
                                 adMobRewardDialog.Init(this, selectSeason);
 
                                 adMobRewardDialogBackground.SetActive(true);
@@ -418,163 +418,163 @@ namespace MazeSelect
                 }
                 else
                 {
-                    // Œ»İŠJÃ’†‚Å‚Í‚È‚¢ƒV[ƒYƒ“‚Ìê‡AƒV[ƒ“ˆÚ“®
+                    // ç¾åœ¨é–‹å‚¬ä¸­ã§ã¯ãªã„ã‚·ãƒ¼ã‚ºãƒ³ã®å ´åˆã€ã‚·ãƒ¼ãƒ³ç§»å‹•
                     LoadInGameScene(selectSeason - 1);
                 }
             });
         }
 
         /// <summary>
-        /// ƒXƒ^ƒ~ƒi‚ğÁ”ï‚µ‚ÄŠJn‚·‚é
+        /// ã‚¹ã‚¿ãƒŸãƒŠã‚’æ¶ˆè²»ã—ã¦é–‹å§‹ã™ã‚‹
         /// </summary>
         private void StartByConsumingStamina(int selectSeason, int staminaAfterConsumption)
         {
-            // ƒXƒ^ƒ~ƒi‚ğÁ”ï‚·‚é
+            // ã‚¹ã‚¿ãƒŸãƒŠã‚’æ¶ˆè²»ã™ã‚‹
             SeasonApi.SaveSeasonStamina(staminaAfterConsumption, isSuccess =>
             {
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     ShowErrorDialog();
                     return;
                 }
-                // ¬Œ÷A“à•”ƒf[ƒ^‚ÌƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğXV‚·‚é
+                // æˆåŠŸæ™‚ã€å†…éƒ¨ãƒ‡ãƒ¼ã‚¿ã®ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’æ›´æ–°ã™ã‚‹
                 InternalData.SaveNowSeasonStamina(staminaAfterConsumption);
 
                 Debug.Log("Season Maze Start!");
-                // ƒV[ƒ“‚ğƒ[ƒh‚µ‚ÄƒQ[ƒ€‚ğŠJn
+                // ã‚·ãƒ¼ãƒ³ã‚’ãƒ­ãƒ¼ãƒ‰ã—ã¦ã‚²ãƒ¼ãƒ ã‚’é–‹å§‹
                 LoadInGameScene(selectSeason - 1);
             });
         }
 
         /// <summary>
-        /// —V‚×‚È‚¢–À˜H‚ğ‘I‘ğ‚µ‚½Œã‚Ìƒ_ƒCƒAƒƒO‚ğ•Â‚¶‚éê‡
+        /// éŠã¹ãªã„è¿·è·¯ã‚’é¸æŠã—ãŸå¾Œã®ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’é–‰ã˜ã‚‹å ´åˆ
         /// </summary>
         /// <exception cref="System.NotImplementedException"></exception>
         public void OnClickCloseButton()
         {
-            // ‘I‘ğƒ_ƒCƒAƒƒO‚Ì•\¦
+            // é¸æŠãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®è¡¨ç¤º
             mazeSelectInfoDialogGameObject.SetActive(false);
         }
 
         public void OnClickRankingButton(MazeTerrain terrain, int level, List<MazeRankingReward> mazeRankingRewards)
         {
-            // Lƒoƒi[‚Ì”jŠü
+            // åºƒå‘ŠãƒãƒŠãƒ¼ã®ç ´æ£„
             banner.DestroyBanner();
 
-            // ƒ‰ƒ“ƒLƒ“ƒO•\¦î•ñ‚ğˆø‚«Œp‚®‚½‚ß‚Éƒf[ƒ^‚ğŠi”[
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°è¡¨ç¤ºæƒ…å ±ã‚’å¼•ãç¶™ããŸã‚ã«ãƒ‡ãƒ¼ã‚¿ã‚’æ ¼ç´
             RankingDataTransfer.mazeTerrain = terrain;
             RankingDataTransfer.mazeLevel = level;
             RankingDataTransfer.mazeRankingReward = mazeRankingRewards;
 
-            // ƒ‰ƒ“ƒLƒ“ƒO‰æ–Ê‚É‘JˆÚ
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°ç”»é¢ã«é·ç§»
             LoadScene(OutGameScenes.RankingScene.ToString(), LoadSceneMode.Additive);
         }
 
         public void LoadScene(string sceneName, LoadSceneMode mode = LoadSceneMode.Single)
         {
-            // ƒV[ƒ“ˆÚ“®
+            // ã‚·ãƒ¼ãƒ³ç§»å‹•
             SceneLoader.Instance.LoadSceneAsync(sceneName, mode);
         }
 
         /// <summary>
-        /// ƒCƒ“ƒQ[ƒ€ƒV[ƒ“‚ÉˆÚ“®‚·‚é
+        /// ã‚¤ãƒ³ã‚²ãƒ¼ãƒ ã‚·ãƒ¼ãƒ³ã«ç§»å‹•ã™ã‚‹
         /// </summary>
-        /// <param name="dataIndex">ƒŒƒxƒ‹ -1</param>
+        /// <param name="dataIndex">ãƒ¬ãƒ™ãƒ« -1</param>
         public void LoadInGameScene(int dataIndex)
         {
-            // GBM‚ğ~‚ß‚é
+            // GBMã‚’æ­¢ã‚ã‚‹
             BgmManager.Instance.StopPlayingBgm();
 
-            // Lƒoƒi[‚Ì”jŠü
+            // åºƒå‘ŠãƒãƒŠãƒ¼ã®ç ´æ£„
             banner.DestroyBanner();
 
-            // ƒQ[ƒ€î•ñ‚ğˆø‚«Œp‚®‚½‚ß‚Éƒf[ƒ^‚ğŠi”[
-            // ’nŒ`ƒf[ƒ^‚ğŠi”[
+            // ã‚²ãƒ¼ãƒ æƒ…å ±ã‚’å¼•ãç¶™ããŸã‚ã«ãƒ‡ãƒ¼ã‚¿ã‚’æ ¼ç´
+            // åœ°å½¢ãƒ‡ãƒ¼ã‚¿ã‚’æ ¼ç´
             InGameDataTransfer.mazeTerrain = manager.GetMazeTerrainFromIndex(selectedThumbnailIndex);
-            // ƒŒƒxƒ‹‚ğŠi”[
+            // ãƒ¬ãƒ™ãƒ«ã‚’æ ¼ç´
             InGameDataTransfer.mazeLevel = dataIndex  + 1;
-            // g—pƒLƒƒƒ‰ƒNƒ^[‚ğŠi”[
+            // ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’æ ¼ç´
             InGameDataTransfer.useCharacter = model.GetUseCharacter();
-            // Šl“¾ŒoŒ±’l‚ğŠi”[
+            // ç²å¾—çµŒé¨“å€¤ã‚’æ ¼ç´
             InGameDataTransfer.mazeExp = manager.GetMazeExp(selectedThumbnailIndex, dataIndex);
-            // –À˜H‚Ìƒ}ƒbƒvŠg‘åãŒÀ‚ğŠi”[
+            // è¿·è·¯ã®ãƒãƒƒãƒ—æ‹¡å¤§ä¸Šé™ã‚’æ ¼ç´
             InGameDataTransfer.fullScreenMaxCount = manager.GetMazeFullScreenMaxCount(selectedThumbnailIndex, dataIndex);
-            // –À˜Hƒ‰ƒ“ƒLƒ“ƒO•ñV
+            // è¿·è·¯ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬
             InGameDataTransfer.mazeRankingRewards = manager.GetMazeRankingRewards(selectedThumbnailIndex, dataIndex);
 
-            // ƒV[ƒ“–¼‚ğæ“¾‚·‚é
+            // ã‚·ãƒ¼ãƒ³åã‚’å–å¾—ã™ã‚‹
             var sceneName = manager.GetMazeSceneName(selectedThumbnailIndex, dataIndex);
 
-            // ƒV[ƒ“ˆÚ“®
+            // ã‚·ãƒ¼ãƒ³ç§»å‹•
             SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
 
         /// <summary>
-        /// HeaderƒvƒƒZƒX‚ªŠ®—¹‚µ‚½‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// Headerãƒ—ãƒ­ã‚»ã‚¹ãŒå®Œäº†ã—ãŸæ™‚ã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="isSuccess"></param>
         public void OnCompleteHeaderProcessInitialize(bool isSuccess)
         {
             if (!isSuccess)
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 ShowErrorDialog();
                 return;
             }
             isCompletedHeaderInitProcess = true;
 
-            // ƒ[ƒh‰æ–Ê‚ğI—¹‚·‚é
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’çµ‚äº†ã™ã‚‹
             FinishLoadingView();
         }
 
         /// <summary>
-        /// AdMob“®‰æ•ñVƒ_ƒCƒAƒƒO‚Ìƒ{ƒ^ƒ“ƒNƒŠƒbƒNƒR[ƒ‹ƒoƒbƒN
+        /// AdMobå‹•ç”»å ±é…¬ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®ãƒœã‚¿ãƒ³ã‚¯ãƒªãƒƒã‚¯ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="isOk"></param>
         public void OnClickAdMobRewardDialogButton(bool isOk, int selectSeason)
         {
             if (!isOk)
             {
-                // “®‰æ‚ğŠÏ‚È‚¢ê‡Aƒ_ƒCƒAƒƒO‚ğ•Â‚¶‚é
+                // å‹•ç”»ã‚’è¦³ãªã„å ´åˆã€ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’é–‰ã˜ã‚‹
                 adMobRewardDialogBackground.SetActive(false);
                 return;
             }
-            // “®‰æ‚ğŠÏ‚éê‡A
-            // GBM‚ğ~‚ß‚é
+            // å‹•ç”»ã‚’è¦³ã‚‹å ´åˆã€
+            // GBMã‚’æ­¢ã‚ã‚‹
             BgmManager.Instance.StopPlayingBgm();
 
-            // Lƒoƒi[‚Ì”jŠü
+            // åºƒå‘ŠãƒãƒŠãƒ¼ã®ç ´æ£„
             banner.DestroyBanner();
 
-            // L“®‰æ‚ğÄ¶‚·‚é
+            // åºƒå‘Šå‹•ç”»ã‚’å†ç”Ÿã™ã‚‹
             admobUnitReward.ShowRewardAd(result =>
             {
                 if (result == null)
                 {
-                    // ƒGƒ‰[
-                    // GBM‚ğÄ¶‚·‚é
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
+                    // GBMã‚’å†ç”Ÿã™ã‚‹
                     BgmManager.Instance.PlayOutGameBgm(false);
 
-                    // Lƒoƒi[‚Ì•\¦
+                    // åºƒå‘ŠãƒãƒŠãƒ¼ã®è¡¨ç¤º
                     banner.ShowBanner(AdPosition.BottomRight);
 
                     ShowErrorDialog();
                     return;
                 }
-                // ¬Œ÷AƒCƒ“ƒQ[ƒ€‚ğŠJn‚·‚é
+                // æˆåŠŸæ™‚ã€ã‚¤ãƒ³ã‚²ãƒ¼ãƒ ã‚’é–‹å§‹ã™ã‚‹
                 LoadInGameScene(selectSeason - 1);
             });
         }
 
         /// <summary>
-        /// ƒGƒ‰[ƒ_ƒCƒAƒƒO•\¦
+        /// ã‚¨ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°è¡¨ç¤º
         /// </summary>
         private void ShowErrorDialog()
         {
             if (errorDialogBackground.activeSelf)
             {
-                // Šù‚É•\¦‚µ‚Ä‚¢‚éê‡‚Í‰½‚à‚µ‚È‚¢
+                // æ—¢ã«è¡¨ç¤ºã—ã¦ã„ã‚‹å ´åˆã¯ä½•ã‚‚ã—ãªã„
                 return;
             }
             errorDialog.Init(this);
@@ -582,11 +582,11 @@ namespace MazeSelect
         }
 
         /// <summary>
-        /// ƒGƒ‰[ƒ_ƒCƒAƒƒO‚Ìƒ{ƒ^ƒ“ƒNƒŠƒbƒNƒnƒ“ƒhƒŠƒ“ƒO
+        /// ã‚¨ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®ãƒœã‚¿ãƒ³ã‚¯ãƒªãƒƒã‚¯ãƒãƒ³ãƒ‰ãƒªãƒ³ã‚°
         /// </summary>
         public void OnClickErrorDialogButton()
         {
-            // Ä‹N“®
+            // å†èµ·å‹•
             LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }

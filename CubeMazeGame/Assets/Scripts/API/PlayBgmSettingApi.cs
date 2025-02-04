@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -11,7 +11,7 @@ namespace Menu
         private const string PLAY_BGM_SETtING_KEY = "IsBgmPlay";
 
         /// <summary>
-        /// BGMÄ¶‚Ìİ’è•Û‘¶
+        /// BGMå†ç”Ÿã®è¨­å®šä¿å­˜
         /// </summary>
         /// <param name="isPlayBgm"></param>
         public static void SavePlayBgmSetting(bool isPlayBgm, Action<bool> callback)
@@ -27,12 +27,12 @@ namespace Menu
 
             PlayFabClientAPI.UpdateUserData(request, result =>
             {
-                // ¬Œ÷
+                // æˆåŠŸæ™‚
                 Debug.Log("Success SavePlayBgmSetting");
                 callback.Invoke(true);
             }, error =>
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 Debug.LogError("Failed SavePlayBgmSetting statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
                 callback.Invoke(false);
             });

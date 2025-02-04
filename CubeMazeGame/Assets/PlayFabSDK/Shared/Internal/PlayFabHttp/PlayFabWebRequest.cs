@@ -1,4 +1,4 @@
-#if !UNITY_WSA && !UNITY_WP8
+﻿#if !UNITY_WSA && !UNITY_WP8
 
 using System;
 using UnityEngine;

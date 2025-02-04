@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using PlayFab.ClientModels;
 using PlayFab;
 using UnityEngine;
@@ -13,9 +13,9 @@ namespace Title
     public class TitleModel : MonoBehaviour
     {
 
-        // ƒAƒJƒEƒ“ƒg‚ğì¬‚·‚é‚©‚Ç‚¤‚©
+        // ã‚¢ã‚«ã‚¦ãƒ³ãƒˆã‚’ä½œæˆã™ã‚‹ã‹ã©ã†ã‹
         private bool isCreateAccount;
-        //ƒƒOƒCƒ“‚Ég‚¤ID
+        //ãƒ­ã‚°ã‚¤ãƒ³æ™‚ã«ä½¿ã†ID
         private string customId;
 
         private UnityAction<bool> callback;
@@ -44,34 +44,34 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒƒOƒCƒ“¬Œ÷
+        /// ãƒ­ã‚°ã‚¤ãƒ³æˆåŠŸæ™‚
         /// </summary>
         /// <param name="result"></param>
         private void OnSuccessLogin(LoginResult result)
         {
             if (isCreateAccount && !result.NewlyCreated)
             {
-                // ƒAƒJƒEƒ“ƒg‚ğì¬‚µ‚æ‚¤‚Æ‚µ‚½‚Ì‚ÉAID‚ªŠù‚Ég‚í‚ê‚Ä‚¢‚ÄAo—ˆ‚È‚©‚Á‚½ê‡
+                // ã‚¢ã‚«ã‚¦ãƒ³ãƒˆã‚’ä½œæˆã—ã‚ˆã†ã¨ã—ãŸã®ã«ã€IDãŒæ—¢ã«ä½¿ã‚ã‚Œã¦ã„ã¦ã€å‡ºæ¥ãªã‹ã£ãŸå ´åˆ
                 Debug.LogWarning("CustomId already used:" + customId);
-                // ƒƒOƒCƒ“‚ÌƒŠƒgƒ‰ƒC
+                // ãƒ­ã‚°ã‚¤ãƒ³ã®ãƒªãƒˆãƒ©ã‚¤
                 LoginApiProcess(callback, registerPlayerName);
                 return;
             }
 
-            // ƒ}ƒXƒ^[ƒf[ƒ^‚ğƒZƒbƒg‚·‚é
+            // ãƒã‚¹ã‚¿ãƒ¼ãƒ‡ãƒ¼ã‚¿ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
             MasterDataManager.instance.SetMasterData(result);
 
-            // AdMobİ’è
+            // AdMobè¨­å®š
             SetAdMobIdSetting(result);
 
             if (result.NewlyCreated)
             {
-                // ƒAƒJƒEƒ“ƒgV‹Kì¬‚Å‚«‚½‚çID‚ğ•Û‘¶
+                // ã‚¢ã‚«ã‚¦ãƒ³ãƒˆæ–°è¦ä½œæˆã§ããŸã‚‰IDã‚’ä¿å­˜
                 Debug.Log("Create Success");
                 SaveCustomID();
                 SavePlayFabId(result.PlayFabId);
 
-                // ƒvƒŒƒCƒ„[–¼‚ğİ’è‚·‚é
+                // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åã‚’è¨­å®šã™ã‚‹
                 SetPlayerName();
             }
             else
@@ -81,7 +81,7 @@ namespace Title
                 var userData = result.InfoResultPayload.UserData;
                 var titleData = result.InfoResultPayload.TitleData;
 
-                // Šeƒf[ƒ^‚ğ•Û‘¶‚µ‚Ä‚¨‚­
+                // å„ãƒ‡ãƒ¼ã‚¿ã‚’ä¿å­˜ã—ã¦ãŠã
                 if (userData.TryGetValue("Name", out UserDataRecord name))
                 {
                     SavePlayerName(name.Value);
@@ -106,9 +106,9 @@ namespace Title
                 {
                     SaveIsBgmPlay(bool.Parse(isBgmPlay.Value));
                 }
-                // –À˜H‚ÌƒNƒŠƒAƒŒƒxƒ‹‚ğ•Û‘¶
+                // è¿·è·¯ã®ã‚¯ãƒªã‚¢ãƒ¬ãƒ™ãƒ«ã‚’ä¿å­˜
                 SaveMazeClearLevel(userData);
-                // –À˜H‚ÌƒNƒŠƒA‰ñ”‚ğ•Û‘¶
+                // è¿·è·¯ã®ã‚¯ãƒªã‚¢å›æ•°ã‚’ä¿å­˜
                 SaveMazeClearCount(titleData, userData);
 
                 callback.Invoke(true);
@@ -116,7 +116,7 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒƒOƒCƒ“¸”s
+        /// ãƒ­ã‚°ã‚¤ãƒ³å¤±æ•—æ™‚
         /// </summary>
         /// <param name="error"></param>
         private void OnErrorLogin(PlayFabError error)
@@ -127,7 +127,7 @@ namespace Title
         }
 
         /// <summary>
-        /// AdMob‚ÌIDİ’è
+        /// AdMobã®IDè¨­å®š
         /// </summary>
         /// <param name="result"></param>
         private void SetAdMobIdSetting(LoginResult result)
@@ -172,17 +172,17 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒvƒŒƒCƒ„[–¼‚ğİ’è‚·‚é
+        /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åã‚’è¨­å®šã™ã‚‹
         /// </summary>
         private void SetPlayerName()
         {
             if (string.IsNullOrEmpty(registerPlayerName))
             {
-                // –¼‘O‚ª‚È‚¢ê‡A‰½‚à‚µ‚È‚¢
+                // åå‰ãŒãªã„å ´åˆã€ä½•ã‚‚ã—ãªã„
                 callback.Invoke(true);
                 return;
             }
-            // –¼‘O‚ğƒŠƒNƒGƒXƒg‚ÉŠi”[
+            // åå‰ã‚’ãƒªã‚¯ã‚¨ã‚¹ãƒˆã«æ ¼ç´
             var request = new UpdateUserDataRequest()
             {
                 Data = new Dictionary<string, string>
@@ -201,13 +201,13 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒvƒŒƒCƒ„[–¼‚Ìİ’è‚ª¬Œ÷‚µ‚½ê‡‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åã®è¨­å®šãŒæˆåŠŸã—ãŸå ´åˆã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="result"></param>
         private void OnSuccessSetPlayerName(UpdateUserDataResult result)
         {
             Debug.Log("Success SetPlayerName");
-            // Šeî•ñ‚Ì‰Šú’l‚ğƒAƒvƒŠ“à‚É•Û‘¶
+            // å„æƒ…å ±ã®åˆæœŸå€¤ã‚’ã‚¢ãƒ—ãƒªå†…ã«ä¿å­˜
             SavePlayerName(registerPlayerName);
             SavePlayerLevel(1);
             SavePlayerExp(0);
@@ -224,7 +224,7 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒvƒŒƒCƒ„[–¼‚Ìİ’è‚ª¸”s‚µ‚½ê‡‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åã®è¨­å®šãŒå¤±æ•—ã—ãŸå ´åˆã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="error"></param>
         private void OnErrorSetPlayerName(PlayFabError error)
@@ -235,12 +235,12 @@ namespace Title
         }
 
         /// <summary>
-        /// –¼‘O“o˜^¬Œ÷
+        /// åå‰ç™»éŒ²æˆåŠŸæ™‚
         /// </summary>
         /// <param name="result"></param>
         private void OnSuccessSetDisplayPlayerName(UpdateUserTitleDisplayNameResult result)
         {
-            // ƒfƒtƒHƒ‹ƒgƒLƒƒƒ‰ƒNƒ^[‚ğ“o˜^
+            // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’ç™»éŒ²
             CharacterApi.RegisterCharacter("Main", "Gray_Character", isSuccess =>
             {
                 callback.Invoke(isSuccess);
@@ -248,7 +248,7 @@ namespace Title
         }
 
         /// <summary>
-        /// –¼‘O“o˜^¸”s
+        /// åå‰ç™»éŒ²å¤±æ•—æ™‚
         /// </summary>
         /// <param name="error"></param>
         private void OnErrorSetDisplayPlayerName(PlayFabError error)
@@ -259,32 +259,32 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒJƒXƒ^ƒ€ID‚ğƒ[ƒhæ“¾‚·‚é
+        /// ã‚«ã‚¹ã‚¿ãƒ IDã‚’ãƒ­ãƒ¼ãƒ‰å–å¾—ã™ã‚‹
         /// </summary>
-        /// <returns>ƒJƒXƒ^ƒ€ID</returns>
+        /// <returns>ã‚«ã‚¹ã‚¿ãƒ ID</returns>
         private string LoadCustomID()
         {
-            // ID‚ğƒZ[ƒuƒf[ƒ^‚©‚çæ“¾
+            // IDã‚’ã‚»ãƒ¼ãƒ–ãƒ‡ãƒ¼ã‚¿ã‹ã‚‰å–å¾—
             string id = InternalData.GetCustomId();
 
-            // id‚Ì’†g‚ªnull‚à‚µ‚­‚Í‹ó‚Ì•¶š—ñ("")‚Ìê‡‚ÍisCreateAccount‚Ítrue‚É‚È‚éB
+            // idã®ä¸­èº«ãŒnullã‚‚ã—ãã¯ç©ºã®æ–‡å­—åˆ—("")ã®å ´åˆã¯isCreateAccountã¯trueã«ãªã‚‹ã€‚
             isCreateAccount = string.IsNullOrEmpty(id);
 
-            // id‚Ì’†g‚ª‚È‚¢ê‡A•¶š—ñ‚ğV‹Kì¬
+            // idã®ä¸­èº«ãŒãªã„å ´åˆã€æ–‡å­—åˆ—ã‚’æ–°è¦ä½œæˆ
             if (isCreateAccount)
             {
-                // •¶š—ñ‚ğV‹Kì¬
+                // æ–‡å­—åˆ—ã‚’æ–°è¦ä½œæˆ
                 return GenerateCustomID();
             }
             else
             {
-                // ƒZ[ƒu‚³‚ê‚½•¶š—ñ‚ğ•Ô‚·
+                // ã‚»ãƒ¼ãƒ–ã•ã‚ŒãŸæ–‡å­—åˆ—ã‚’è¿”ã™
                 return id;
             }
         }
 
         /// <summary>
-        /// ƒJƒXƒ^ƒ€ID‚ğ•Û‘¶
+        /// ã‚«ã‚¹ã‚¿ãƒ IDã‚’ä¿å­˜
         /// </summary>
         private void SaveCustomID()
         {
@@ -292,7 +292,7 @@ namespace Title
         }
 
         /// <summary>
-        /// PlayFabID‚ğ•Û‘¶
+        /// PlayFabIDã‚’ä¿å­˜
         /// </summary>
         /// <param name="playFabId"></param>
         private void SavePlayFabId(string playFabId)
@@ -301,7 +301,7 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒvƒŒƒCƒ„[–¼‚ğ•Û‘¶
+        /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åã‚’ä¿å­˜
         /// </summary>
         private void SavePlayerName(string name)
         {
@@ -309,7 +309,7 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒvƒŒƒCƒ„[ƒŒƒxƒ‹‚ğ•Û‘¶
+        /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒ¬ãƒ™ãƒ«ã‚’ä¿å­˜
         /// </summary>
         private void SavePlayerLevel(int level)
         {
@@ -317,7 +317,7 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒvƒŒƒCƒ„[ŒoŒ±’l‚ğ•Û‘¶
+        /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼çµŒé¨“å€¤ã‚’ä¿å­˜
         /// </summary>
         /// <param name="exp"></param>
         private void SavePlayerExp(int exp)
@@ -326,7 +326,7 @@ namespace Title
         }
 
         /// <summary>
-        /// g—pƒLƒƒƒ‰‚ğ•Û‘¶
+        /// ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚’ä¿å­˜
         /// </summary>
         private void SaveUseCharacter(string characterName)
         {
@@ -334,7 +334,7 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğ•Û‘¶
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’ä¿å­˜
         /// </summary>
         /// <param name="stamina"></param>
         private void SaveNowSeasonStamina(int stamina)
@@ -343,7 +343,7 @@ namespace Title
         }
 
         /// <summary>
-        /// BGMÄ¶î•ñ‚ğ•Û‘¶
+        /// BGMå†ç”Ÿæƒ…å ±ã‚’ä¿å­˜
         /// </summary>
         /// <param name="stamina"></param>
         private void SaveIsBgmPlay(bool isBgmPlay)
@@ -352,7 +352,7 @@ namespace Title
         }
 
         /// <summary>
-        /// Lƒoƒi[ID‚ğ•Û‘¶
+        /// åºƒå‘ŠãƒãƒŠãƒ¼IDã‚’ä¿å­˜
         /// </summary>
         /// <param name="stamina"></param>
         private void SaveAdMobBannerId(string bannerId)
@@ -361,7 +361,7 @@ namespace Title
         }
 
         /// <summary>
-        /// LƒŠƒ[ƒhID‚ğ•Û‘¶
+        /// åºƒå‘Šãƒªãƒ¯ãƒ¼ãƒ‰IDã‚’ä¿å­˜
         /// </summary>
         /// <param name="stamina"></param>
         private void SaveAdMobRewardId(string rewardId)
@@ -370,7 +370,7 @@ namespace Title
         }
 
         /// <summary>
-        /// –À˜H‚ÌƒNƒŠƒAƒŒƒxƒ‹‚ğ•Û‘¶
+        /// è¿·è·¯ã®ã‚¯ãƒªã‚¢ãƒ¬ãƒ™ãƒ«ã‚’ä¿å­˜
         /// </summary>
         /// <param name="userData"></param>
         private void SaveMazeClearLevel(Dictionary<string, UserDataRecord> userData)
@@ -380,10 +380,10 @@ namespace Title
                 var key = string.Format("{0}_ClearLevel", terrain.ToString());
 
                 var clearLevel = 0;
-                // ¬Œ÷
+                // æˆåŠŸæ™‚
                 if (userData != null && userData.TryGetValue(key, out UserDataRecord clearLevelValue))
                 {
-                    // ƒNƒŠƒAƒŒƒxƒ‹‚ª‚ ‚éê‡
+                    // ã‚¯ãƒªã‚¢ãƒ¬ãƒ™ãƒ«ãŒã‚ã‚‹å ´åˆ
                     clearLevel = int.Parse(clearLevelValue.Value);
                 }
 
@@ -392,17 +392,17 @@ namespace Title
         }
 
         /// <summary>
-        /// –À˜H‚ÌƒNƒŠƒA‰ñ”‚ğ•Û‘¶
+        /// è¿·è·¯ã®ã‚¯ãƒªã‚¢å›æ•°ã‚’ä¿å­˜
         /// </summary>
         /// <param name="titleData"></param>
         /// <param name="userData"></param>
         private void SaveMazeClearCount(Dictionary<string, string> titleData, Dictionary<string, UserDataRecord> userData)
         {
             var mazeResultData = titleData["MazeData"];
-            // ƒGƒXƒP[ƒv•¶š‚ğ³í‚ÈJSON‚É•ÏŠ·
+            // ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—æ–‡å­—ã‚’æ­£å¸¸ãªJSONã«å¤‰æ›
             string decodedMazeJsonString = mazeResultData.Replace("\\\"", "\"");
 
-            // JSON”z—ñ‚ğƒ‰ƒbƒv‚µ‚Äƒp[ƒX
+            // JSONé…åˆ—ã‚’ãƒ©ãƒƒãƒ—ã—ã¦ãƒ‘ãƒ¼ã‚¹
             var mazeDataList = JsonUtility.FromJson<MazeDataForJsonList>(decodedMazeJsonString);
 
             foreach (var mazeData in mazeDataList.MazeData)
@@ -428,38 +428,38 @@ namespace Title
                 
                 if (userData != null && userData.TryGetValue(key, out UserDataRecord clearLevelCount))
                 {
-                    // ƒNƒŠƒA‰ñ”‚ª‚ ‚éê‡
+                    // ã‚¯ãƒªã‚¢å›æ•°ãŒã‚ã‚‹å ´åˆ
                     var count = int.Parse(clearLevelCount.Value);
-                    // ƒNƒŠƒA‰ñ”‚ğ•Û‘¶‚·‚é
+                    // ã‚¯ãƒªã‚¢å›æ•°ã‚’ä¿å­˜ã™ã‚‹
                     InternalData.SaveMazeLevelClearCount(terrain, level, count);
                 }
             }
         }
 
         /// <summary>
-        /// ƒJƒXƒ^ƒ€ID‚ğ¶¬‚·‚é
-        /// ƒ†ƒj[ƒN‚È•¶š—ñ‚ğGuid‚ğg—p‚µ¶¬
+        /// ã‚«ã‚¹ã‚¿ãƒ IDã‚’ç”Ÿæˆã™ã‚‹
+        /// ãƒ¦ãƒ‹ãƒ¼ã‚¯ãªæ–‡å­—åˆ—ã‚’Guidã‚’ä½¿ç”¨ã—ç”Ÿæˆ
         /// </summary>
-        /// <returns>ƒJƒXƒ^ƒ€ID</returns>
+        /// <returns>ã‚«ã‚¹ã‚¿ãƒ ID</returns>
         private string GenerateCustomID()
         {
-            //Guid‚Ì\‘¢‘Ì¶¬
+            //Guidã®æ§‹é€ ä½“ç”Ÿæˆ
             Guid guid = Guid.NewGuid();
 
-            //‘®w’èq‚ÍN‚ğw’è@Ú×‚ÍuGuid.ToString ƒƒ\ƒbƒhv‚ÌƒhƒLƒ…ƒƒ“ƒgQÆ
+            //æ›¸å¼æŒ‡å®šå­ã¯Nã‚’æŒ‡å®šã€€è©³ç´°ã¯ã€ŒGuid.ToString ãƒ¡ã‚½ãƒƒãƒ‰ã€ã®ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆå‚ç…§
             return guid.ToString("N");
         }
 
         /// <summary>
-        /// ƒAƒJƒEƒ“ƒg‚ğì¬‚·‚é•K—v‚ª‚ ‚é‚©‚Ç‚¤‚©
+        /// ã‚¢ã‚«ã‚¦ãƒ³ãƒˆã‚’ä½œæˆã™ã‚‹å¿…è¦ãŒã‚ã‚‹ã‹ã©ã†ã‹
         /// </summary>
-        /// <returns>true‚Ìê‡A•K—v</returns>
+        /// <returns>trueã®å ´åˆã€å¿…è¦</returns>
         public bool IsCreateAccount()
         {
-            // ID‚ğƒZ[ƒuƒf[ƒ^‚©‚çæ“¾
+            // IDã‚’ã‚»ãƒ¼ãƒ–ãƒ‡ãƒ¼ã‚¿ã‹ã‚‰å–å¾—
             string id = InternalData.GetCustomId();
 
-            // id‚Ì’†g‚ªnull‚à‚µ‚­‚Í‹ó‚Ì•¶š—ñ("")‚Ìê‡‚ÍisCreateAccount‚Ítrue‚É‚È‚éB
+            // idã®ä¸­èº«ãŒnullã‚‚ã—ãã¯ç©ºã®æ–‡å­—åˆ—("")ã®å ´åˆã¯isCreateAccountã¯trueã«ãªã‚‹ã€‚
             return string.IsNullOrEmpty(id);
         }
     }

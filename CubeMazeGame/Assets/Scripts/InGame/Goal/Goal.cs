@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class Goal : MonoBehaviour
 {
@@ -12,7 +12,7 @@ public class Goal : MonoBehaviour
     {
         if (collision.gameObject.name.Contains("Player"))
         {
-            // ƒNƒŠƒA‚µ‚½ê‡AƒS[ƒ‹ƒeƒLƒXƒg‚ğ•\¦‚³‚¹‚é
+            // ã‚¯ãƒªã‚¢ã—ãŸå ´åˆã€ã‚´ãƒ¼ãƒ«ãƒ†ã‚­ã‚¹ãƒˆã‚’è¡¨ç¤ºã•ã›ã‚‹
             goalGround.SetActive(true);
 
             gameManager.IsGoal = true;

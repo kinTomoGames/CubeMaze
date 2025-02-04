@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -46,12 +46,12 @@ public class InGameManager : MonoBehaviour
 
     private int fullScreenCount = 0;
 
-    // ƒXƒ^[ƒg‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
+    // ã‚¹ã‚¿ãƒ¼ãƒˆã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
     private bool isStart = false;
 
     public bool IsStart { get { return isStart; } }
 
-    // ƒS[ƒ‹‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
+    // ã‚´ãƒ¼ãƒ«ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
     private bool isGoal = false;
 
     public bool IsGoal {
@@ -61,7 +61,7 @@ public class InGameManager : MonoBehaviour
 
             if (value)
             {
-                // ƒS[ƒ‹‚µ‚½ê‡AƒS[ƒ‹—p‚ÌBGM‚ğÄ¶‚·‚é
+                // ã‚´ãƒ¼ãƒ«ã—ãŸå ´åˆã€ã‚´ãƒ¼ãƒ«ç”¨ã®BGMã‚’å†ç”Ÿã™ã‚‹
                 PlayGoalBgm();
             }
         }
@@ -77,7 +77,7 @@ public class InGameManager : MonoBehaviour
 
             if (!value && (fullScreenCount == fullScreenMaxCount))
             {
-                // ƒ}ƒbƒv‚ğ•Â‚¶‚Äƒ}ƒbƒvŠg‘åãŒÀ‚Ìê‡
+                // ãƒãƒƒãƒ—ã‚’é–‰ã˜ã¦ãƒãƒƒãƒ—æ‹¡å¤§ä¸Šé™ã®å ´åˆ
                 mapPlusButtonObject.SetActive(false);
                 mapMinusButtonObject.SetActive(false);
                 fullScreenButtonObject.SetActive(false);
@@ -90,7 +90,7 @@ public class InGameManager : MonoBehaviour
             
             if (value)
             {
-                // ƒ}ƒbƒvŠg‘å
+                // ãƒãƒƒãƒ—æ‹¡å¤§æ™‚
                 fullScreenCount++;
 
                 fullScreenCountText.text = string.Format("{0} / {1}", fullScreenCount, fullScreenMaxCount);
@@ -131,35 +131,35 @@ public class InGameManager : MonoBehaviour
             fullScreenCountTextArea.SetActive(true);
         }
 
-        // PlayerƒvƒŒƒnƒu‚ğGameObjectŒ^‚Åæ“¾
+        // Playerãƒ—ãƒ¬ãƒãƒ–ã‚’GameObjectå‹ã§å–å¾—
         GameObject obj = (GameObject)Resources.Load("Player/InGame/Player_" + (string.IsNullOrEmpty(InGameDataTransfer.useCharacter) ? "Gray" : InGameDataTransfer.useCharacter));
-        // PlayerƒvƒŒƒnƒu‚ğŒ³‚ÉAƒCƒ“ƒXƒ^ƒ“ƒX‚ğ¶¬A
+        // Playerãƒ—ãƒ¬ãƒãƒ–ã‚’å…ƒã«ã€ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’ç”Ÿæˆã€
         GameObject playerInstance = Instantiate(obj, new Vector3(2.0f, 3f, 2.5f), Quaternion.identity);
 
-        // ƒvƒŒƒCƒ„[î•ñ‚ğæ“¾‚·‚é
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ã‚’å–å¾—ã™ã‚‹
         player = playerInstance.GetComponent<Player>();
-        // ƒvƒŒƒCƒ„[‚ÉInGameManagerƒCƒ“ƒXƒ^ƒ“ƒX‚ğ“n‚·
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«InGameManagerã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’æ¸¡ã™
         player.SetGameManager(this);
         
-        // ƒ~ƒjƒ}ƒbƒv‚ÉƒvƒŒƒCƒ„[‚ğ“o˜^‚·‚é
+        // ãƒŸãƒ‹ãƒãƒƒãƒ—ã«ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ç™»éŒ²ã™ã‚‹
         miniMap.Target = player.transform;
 
-        // ƒvƒŒƒCƒ„[î•ñ‚ª•K—v‚ÈƒNƒ‰ƒX‚É‹¤—L
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ãŒå¿…è¦ãªã‚¯ãƒ©ã‚¹ã«å…±æœ‰
         forwardButoon.SetGameObject(player.gameObject);
 
-        // BGM‚ÌÄ¶
+        // BGMã®å†ç”Ÿ
         PlayInGameBgm();
 
-        // ƒJƒƒ‰İ’è
+        // ã‚«ãƒ¡ãƒ©è¨­å®š
         StartCoroutine(CameraInitSetting());
     }
 
     /// <summary>
-    /// ƒCƒ“ƒQ[ƒ€BGM‚ÌÄ¶
+    /// ã‚¤ãƒ³ã‚²ãƒ¼ãƒ BGMã®å†ç”Ÿ
     /// </summary>
     private void PlayInGameBgm()
     {
-        // BGM‚ÌÄ¶
+        // BGMã®å†ç”Ÿ
         BgmManager.Instance.PlayInGameBgm();
     }
 
@@ -169,23 +169,23 @@ public class InGameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒJƒƒ‰‰Šúİ’è‚Ì’x‰„ˆ—
+    /// ã‚«ãƒ¡ãƒ©åˆæœŸè¨­å®šã®é…å»¶å‡¦ç†
     /// </summary>
     /// <returns></returns>
     private IEnumerator CameraInitSetting()
     {
-        // ƒvƒŒƒCƒ„[î•ñ‚ğƒJƒƒ‰ƒNƒ‰ƒX‚É‹¤—L
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ã‚’ã‚«ãƒ¡ãƒ©ã‚¯ãƒ©ã‚¹ã«å…±æœ‰
         cameraFollow.SetPlayer(player);
 
-        // 3•b‘Ò‚Â
+        // 3ç§’å¾…ã¤
         yield return new WaitForSeconds(3f);
 
-        // ƒvƒŒƒCƒ„[ˆÊ’u‚©‚çƒJƒƒ‰‚ÌˆÊ’u‚ğİ’è‚·‚é‚½‚ß‚Ì‹——£‚ğİ’è
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ä½ç½®ã‹ã‚‰ã‚«ãƒ¡ãƒ©ã®ä½ç½®ã‚’è¨­å®šã™ã‚‹ãŸã‚ã®è·é›¢ã‚’è¨­å®š
         cameraFollow.SetCameraTransform();
     }
 
     /// <summary>
-    /// ƒXƒ^[ƒgƒJƒEƒ“ƒgƒ_ƒEƒ“ƒ^ƒCƒ}[‚ªI—¹‚µ‚½‚ÉƒR[ƒ‹ƒoƒbƒN
+    /// ã‚¹ã‚¿ãƒ¼ãƒˆã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³ã‚¿ã‚¤ãƒãƒ¼ãŒçµ‚äº†ã—ãŸæ™‚ã«ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
     /// </summary>
     private void OnEndStartCountDownTimer()
     {
@@ -193,24 +193,24 @@ public class InGameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒQ[ƒ€‚ªI—¹‚µ‚½‚ÉƒR[ƒ‹ƒoƒbƒN
+    /// ã‚²ãƒ¼ãƒ ãŒçµ‚äº†ã—ãŸæ™‚ã«ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
     /// </summary>
     public void OnFinishGame()
     {
-        // ƒ^ƒCƒ€‚ğæ“¾‚·‚é
+        // ã‚¿ã‚¤ãƒ ã‚’å–å¾—ã™ã‚‹
         string[] times = timer.GetTime();
 
-        // ƒ}ƒWƒbƒNƒiƒ“ƒo[‚É‚È‚Á‚Ä‚µ‚Ü‚Á‚Ä‚¢‚é‚ªA00:00.00‚Ì‡‚Å”z—ñ‚É“ü‚ê‚Ä‚¢‚é
+        // ãƒã‚¸ãƒƒã‚¯ãƒŠãƒ³ãƒãƒ¼ã«ãªã£ã¦ã—ã¾ã£ã¦ã„ã‚‹ãŒã€00:00.00ã®é †ã§é…åˆ—ã«å…¥ã‚Œã¦ã„ã‚‹
         string minutes = times[0];
         string seconds = times[1];
         string Milliseconds = times[2];
 
-        // ƒNƒŠƒAƒ^ƒCƒ€‚ğˆø‚«Œp‚®‚½‚ß‚Éƒf[ƒ^‚ğŠi”[
+        // ã‚¯ãƒªã‚¢ã‚¿ã‚¤ãƒ ã‚’å¼•ãç¶™ããŸã‚ã«ãƒ‡ãƒ¼ã‚¿ã‚’æ ¼ç´
         InGameDataTransfer.timerMinutes = int.Parse(minutes);
         InGameDataTransfer.timerSeconds = int.Parse(seconds);
         InGameDataTransfer.timerMilliseconds = int.Parse(Milliseconds);
 
-        // ƒV[ƒ“ˆÚ“®
+        // ã‚·ãƒ¼ãƒ³ç§»å‹•
         SceneLoader.Instance.LoadSceneAsync(OutGameScenes.ResultScene.ToString());
     }
 }

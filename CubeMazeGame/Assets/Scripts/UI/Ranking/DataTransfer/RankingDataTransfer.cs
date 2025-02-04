@@ -1,17 +1,17 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using Data;
 
 /// <summary>
-/// ƒ‰ƒ“ƒLƒ“ƒO•\¦ƒf[ƒ^‚ğˆø‚«“n‚·—p‚ÌƒNƒ‰ƒX
+/// ãƒ©ãƒ³ã‚­ãƒ³ã‚°è¡¨ç¤ºãƒ‡ãƒ¼ã‚¿ã‚’å¼•ãæ¸¡ã™ç”¨ã®ã‚¯ãƒ©ã‚¹
 /// </summary>
 public static class RankingDataTransfer
 {
-    // –À˜H‚Ì’nŒ`
+    // è¿·è·¯ã®åœ°å½¢
     public static MazeTerrain mazeTerrain;
 
-    // –À˜H‚ÌƒŒƒxƒ‹
+    // è¿·è·¯ã®ãƒ¬ãƒ™ãƒ«
     public static int mazeLevel;
 
-    // ƒ‰ƒ“ƒLƒ“ƒO•ñV
+    // ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬
     public static List<MazeRankingReward> mazeRankingReward;
 }

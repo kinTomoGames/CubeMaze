@@ -1,4 +1,4 @@
-#if ENABLE_PLAYFABSERVER_API
+﻿#if ENABLE_PLAYFABSERVER_API
 
 using System;
 using System.Collections.Generic;

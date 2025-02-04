@@ -1,20 +1,20 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 
 namespace Data
 {
     public enum MazeTerrain
     {
-        // ƒŒƒ“ƒKŒn
+        // ãƒ¬ãƒ³ã‚¬ç³»
         RedBrick,
         WhiteBrick,
 
-        // ƒV[ƒYƒ“Œn
+        // ã‚·ãƒ¼ã‚ºãƒ³ç³»
         Season
     }
 
     /// <summary>
-    /// ƒNƒ‰ƒCƒAƒ“ƒg‘¤‚Ì–À˜Hƒf[ƒ^
+    /// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆå´ã®è¿·è·¯ãƒ‡ãƒ¼ã‚¿
     /// </summary>
     [Serializable]
     public class MazeData
@@ -60,7 +60,7 @@ namespace Data
     }
 
     /// <summary>
-    /// ƒT[ƒo[‘¤‚Ì–À˜Hƒf[ƒ^
+    /// ã‚µãƒ¼ãƒãƒ¼å´ã®è¿·è·¯ãƒ‡ãƒ¼ã‚¿
     /// </summary>
     [Serializable]
     public class MazeDataForJson
@@ -76,7 +76,7 @@ namespace Data
     }
 
     /// <summary>
-    /// ƒT[ƒo[‘¤‚Ì–À˜Hƒf[ƒ^ƒŠƒXƒg
+    /// ã‚µãƒ¼ãƒãƒ¼å´ã®è¿·è·¯ãƒ‡ãƒ¼ã‚¿ãƒªã‚¹ãƒˆ
     /// </summary>
     [Serializable]
     public class MazeDataForJsonList

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using AnimationHander;
 using Data;
 using Error;
@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace Menu
 {
-    // MenuView‚©‚çMenuPresenter‚ÉˆË—Š‚·‚éˆ—‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX
+    // MenuViewã‹ã‚‰MenuPresenterã«ä¾é ¼ã™ã‚‹å‡¦ç†ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
     public interface IMenuEventDelegate
     {
         public void LoadScene(string sceneName);
@@ -16,9 +16,9 @@ namespace Menu
 
     public abstract class MenuPresenterView : MonoBehaviour
     {
-        // MenuView‚Ì‰Šú‰»—p’ŠÛƒƒ\ƒbƒh
+        // MenuViewã®åˆæœŸåŒ–ç”¨æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void Init();
-        // MenuView‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğˆøŒp‚¬‚·‚é’ŠÛƒƒ\ƒbƒh
+        // MenuViewã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’å¼•ç¶™ãã™ã‚‹æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void SetEventDelegate(IMenuEventDelegate eventDelegate);
     }
 
@@ -78,7 +78,7 @@ namespace Menu
 
             errorDialogBackground.SetActive(false);
 
-            // ƒ[ƒh‰æ–Ê‚ğ•\¦
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’è¡¨ç¤º
             loadingView.SetActive(true);
             overView.SetActive(false);
 
@@ -89,15 +89,15 @@ namespace Menu
 
             overViewAnimationHander.SetHandler(this);
 
-            // ƒƒjƒ…[ƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Áˆ—
+            // ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ å‡¦ç†
             AddScrollContentViewProcess();
 
-            // ’Ê’mƒf[ƒ^‚ğæ“¾‚·‚é
+            // é€šçŸ¥ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã™ã‚‹
             GetNotificationData();
         }
 
         /// <summary>
-        /// ƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Áˆ—
+        /// ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ å‡¦ç†
         /// </summary>
         private void AddScrollContentViewProcess()
         {
@@ -108,53 +108,53 @@ namespace Menu
         }
 
         /// <summary>
-        /// ’Ê’mƒf[ƒ^‚ğæ“¾
+        /// é€šçŸ¥ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—
         /// </summary>
         private void GetNotificationData()
         {
-            // ’Ê’mƒf[ƒ^‚ğæ“¾‚·‚é
+            // é€šçŸ¥ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã™ã‚‹
             model.GetNotificationData((isSuccess, dataList) =>
             {
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     ShowErrorDialog();
                     return;
                 }
-                // ¬Œ÷
+                // æˆåŠŸæ™‚
                 notificationDataList = dataList;
 
                 isCompletedMenuInitProcess = true;
 
-                // ƒ[ƒh‰æ–Ê‚ÌI—¹ˆ—
+                // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®çµ‚äº†å‡¦ç†
                 FinishLoadingView();
             });
         }
 
         /// <summary>
-        /// ƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Á
+        /// ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ 
         /// </summary>
         private void AddScrollContent(MenuType menuType)
         {
-            // ƒvƒŒƒnƒu‚ğƒCƒ“ƒXƒ^ƒ“ƒX‰»
+            // ãƒ—ãƒ¬ãƒãƒ–ã‚’ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹åŒ–
             GameObject content = Instantiate(menuContentViewObject, menuScrollContentTransform);
 
-            // ƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Á
+            // ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ 
             var menuContentView = content.GetComponentInChildren<MenuContentView>();
             if (menuContentView != null)
             {
-                // ƒRƒ“ƒeƒ“ƒc‚ğ‰Šú‰»
+                // ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’åˆæœŸåŒ–
                 menuContentView.Init(menuType, this);
             }
         }
 
         /// <summary>
-        /// ƒV[ƒ“ˆÚ“®‚·‚é
+        /// ã‚·ãƒ¼ãƒ³ç§»å‹•ã™ã‚‹
         /// </summary>
         /// <param name="sceneName"></param>
         public void LoadScene(string sceneName)
         {
-            // Lƒoƒi[‚Ì”jŠü
+            // åºƒå‘ŠãƒãƒŠãƒ¼ã®ç ´æ£„
             banner.DestroyBanner();
 
             SceneLoader.Instance.LoadSceneAsync(sceneName);
@@ -164,43 +164,43 @@ namespace Menu
         {
             if (!isSuccess)
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 ShowErrorDialog();
                 return;
             }
-            // ¬Œ÷
+            // æˆåŠŸæ™‚
             isCompletedHeaderInitProcess = true;
 
-            // ƒ[ƒh‰æ–Ê‚ÌI—¹ˆ—
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®çµ‚äº†å‡¦ç†
             FinishLoadingView();
         }
 
         /// <summary>
-        /// ƒ[ƒh‰æ–Ê‚ÌI—¹ˆ—
+        /// ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®çµ‚äº†å‡¦ç†
         /// </summary>
         private void FinishLoadingView()
         {
             if (isCompletedHeaderInitProcess && isCompletedMenuInitProcess)
             {
-                // ƒwƒbƒ_[‚Æ–À˜H‘I‘ğ‰æ–Ê‚Ì‰ŠúƒvƒƒZƒX‚ªŠ®—¹‚µ‚½ê‡
+                // ãƒ˜ãƒƒãƒ€ãƒ¼ã¨è¿·è·¯é¸æŠç”»é¢ã®åˆæœŸãƒ—ãƒ­ã‚»ã‚¹ãŒå®Œäº†ã—ãŸå ´åˆ
 
-                // overView‚ÌƒAƒjƒ[ƒVƒ‡ƒ“ŠJn
+                // overViewã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³é–‹å§‹
                 overView.SetActive(true);
 
-                // ƒ[ƒh‰æ–Ê‚Ì”ñ•\¦
+                // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®éè¡¨ç¤º
                 loadingView.SetActive(false);
             }
         }
 
         /// <summary>
-        /// ƒƒjƒ…[ƒNƒŠƒbƒN‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚¯ãƒªãƒƒã‚¯æ™‚ã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="menuType"></param>
         public void OnClickMenu(MenuType menuType)
         {
             if (menuType == MenuType.PrivacyPolicy)
             {
-                // ƒvƒ‰ƒCƒoƒV[ƒ|ƒŠƒV[‚Ìê‡AŠO•”ƒŠƒ“ƒN‚É”ò‚Î‚·
+                // ãƒ—ãƒ©ã‚¤ãƒã‚·ãƒ¼ãƒãƒªã‚·ãƒ¼ã®å ´åˆã€å¤–éƒ¨ãƒªãƒ³ã‚¯ã«é£›ã°ã™
                 Application.OpenURL(PRIVACY_POLICY_URL);
                 return;
             }
@@ -210,32 +210,32 @@ namespace Menu
         }
 
         /// <summary>
-        /// ƒ_ƒCƒAƒƒO‚Ì•Â‚¶‚éƒ{ƒ^ƒ“ƒR[ƒ‹ƒoƒbƒN
+        /// ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®é–‰ã˜ã‚‹ãƒœã‚¿ãƒ³ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         public void OnClickCloseDialogButton(MenuType menuType, MenuPlayBgmData bgmData)
         {
             if (menuType == MenuType.BgmSetting && bgmData.isChange)
             {
-                // BGMİ’è‚ğ•ÏX‚µ‚Ä‚¢‚éê‡
+                // BGMè¨­å®šã‚’å¤‰æ›´ã—ã¦ã„ã‚‹å ´åˆ
 
-                // ƒ[ƒh‰æ–Ê‚Ì•\¦
+                // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®è¡¨ç¤º
                 loadingView.SetActive(true);
 
-                // İ’è‚ğ•Û‘¶‚·‚é
+                // è¨­å®šã‚’ä¿å­˜ã™ã‚‹
                 model.SavePlayBgmSetting(bgmData.isPlaying, isSuccess =>
                 {
                     if (!isSuccess)
                     {
-                        // ƒGƒ‰[
+                        // ã‚¨ãƒ©ãƒ¼æ™‚
                         ShowErrorDialog();
                         return;
                     }
-                    // ¬Œ÷
+                    // æˆåŠŸæ™‚
                     InternalData.SaveIsBgmPlay(bgmData.isPlaying);
 
-                    // ƒ[ƒh‰æ–Ê‚Ì”ñ•\¦
+                    // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®éè¡¨ç¤º
                     loadingView.SetActive(false);
-                    // ƒ_ƒCƒAƒƒO‚Ì”ñ•\¦
+                    // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®éè¡¨ç¤º
                     menuDetailDialogBackground.SetActive(false);
                 });
                 return;
@@ -245,18 +245,18 @@ namespace Menu
 
         public void OnAnimationComplete()
         {
-            // Lƒoƒi[‚Ì•\¦
+            // åºƒå‘ŠãƒãƒŠãƒ¼ã®è¡¨ç¤º
             banner.ShowBanner(AdPosition.BottomLeft);
         }
 
         /// <summary>
-        /// ƒGƒ‰[ƒ_ƒCƒAƒƒO•\¦
+        /// ã‚¨ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°è¡¨ç¤º
         /// </summary>
         private void ShowErrorDialog()
         {
             if (errorDialogBackground.activeSelf)
             {
-                // Šù‚É•\¦‚µ‚Ä‚¢‚éê‡‚Í‰½‚à‚µ‚È‚¢
+                // æ—¢ã«è¡¨ç¤ºã—ã¦ã„ã‚‹å ´åˆã¯ä½•ã‚‚ã—ãªã„
                 return;
             }
             errorDialog.Init(this);
@@ -264,11 +264,11 @@ namespace Menu
         }
 
         /// <summary>
-        /// ƒGƒ‰[ƒ_ƒCƒAƒƒO‚Ìƒ{ƒ^ƒ“ƒNƒŠƒbƒNƒnƒ“ƒhƒŠƒ“ƒO
+        /// ã‚¨ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®ãƒœã‚¿ãƒ³ã‚¯ãƒªãƒƒã‚¯ãƒãƒ³ãƒ‰ãƒªãƒ³ã‚°
         /// </summary>
         public void OnClickErrorDialogButton()
         {
-            // Ä‹N“®
+            // å†èµ·å‹•
             LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using Data;
 using PlayFab;
@@ -19,8 +19,8 @@ namespace Api
     }
 
     /// <summary>
-    /// –À˜H‚ÌƒNƒŠƒAƒŒƒxƒ‹‚ğæ“¾‚·‚éAPIƒNƒ‰ƒCƒAƒ“ƒg
-    /// (Œ»İ‚Íg—p‚µ‚Ä‚¢‚È‚¢)
+    /// è¿·è·¯ã®ã‚¯ãƒªã‚¢ãƒ¬ãƒ™ãƒ«ã‚’å–å¾—ã™ã‚‹APIã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆ
+    /// (ç¾åœ¨ã¯ä½¿ç”¨ã—ã¦ã„ãªã„)
     /// </summary>
     public class MazeClearApiClient
     {
@@ -35,7 +35,7 @@ namespace Api
             var request = new GetUserDataRequest
             {
                 PlayFabId = playFabId,
-                Keys = clearLevelKeyList // •K—v‚ÈƒL[‚ğw’è
+                Keys = clearLevelKeyList // å¿…è¦ãªã‚­ãƒ¼ã‚’æŒ‡å®š
             };
 
             PlayFabClientAPI.GetUserData(request, result =>
@@ -45,15 +45,15 @@ namespace Api
 
                 foreach (var key in clearLevelKeyList)
                 {
-                    // ¬Œ÷
+                    // æˆåŠŸæ™‚
                     if (result.Data != null && result.Data.ContainsKey(key))
                     {
-                        // ƒNƒŠƒAƒŒƒxƒ‹‚ª‚ ‚éê‡
+                        // ã‚¯ãƒªã‚¢ãƒ¬ãƒ™ãƒ«ãŒã‚ã‚‹å ´åˆ
                         clearLevel = int.Parse(result.Data[key].Value);
                     }
                     else
                     {
-                        // ƒNƒŠƒAƒŒƒxƒ‹‚ª‚È‚¢ê‡
+                        // ã‚¯ãƒªã‚¢ãƒ¬ãƒ™ãƒ«ãŒãªã„å ´åˆ
                         clearLevel = 1;
                     }
 
@@ -63,7 +63,7 @@ namespace Api
                 callback.Invoke(true, mazeClearLevelList);
             }, Error =>
             {
-                //ƒGƒ‰[
+                //ã‚¨ãƒ©ãƒ¼æ™‚
                 callback.Invoke(false, new List<MazeClearLevel>());
             });
         }

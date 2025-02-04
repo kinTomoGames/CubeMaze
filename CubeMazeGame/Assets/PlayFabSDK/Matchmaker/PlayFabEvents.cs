@@ -1,4 +1,4 @@
-#if ENABLE_PLAYFABSERVER_API
+﻿#if ENABLE_PLAYFABSERVER_API
 using PlayFab.MatchmakerModels;
 
 namespace PlayFab.Events

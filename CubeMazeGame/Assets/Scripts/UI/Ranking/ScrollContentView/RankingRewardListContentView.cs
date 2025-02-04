@@ -1,4 +1,4 @@
-using Data;
+Ôªøusing Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,14 +15,14 @@ namespace Ranking
 
         public void Init(MazeRankingRewardItemInfo itemInfo)
         {
-            // ÉAÉCÉeÉÄID
+            // „Ç¢„Ç§„ÉÜ„É†ID
             var itemId = itemInfo.item_id;
 
 
             string itemIconPath = null;
             if (itemId.Contains("Character"))
             {
-                // ÉLÉÉÉâÉNÉ^Å[ÇÃèÍçá
+                // „Ç≠„É£„É©„ÇØ„Çø„Éº„ÅÆÂ†¥Âêà
                 itemIconPath = string.Format("Texture/CharacterIcon/{0}", itemId);
             }
 
@@ -34,7 +34,7 @@ namespace Ranking
             }
 
             rewardItemImage.sprite = Resources.Load<Sprite>(itemIconPath);
-            quantilyText.text = string.Format("Å~ {0}", itemInfo.number.ToString());
+            quantilyText.text = string.Format("√ó {0}", itemInfo.number.ToString());
         }
     }
 }

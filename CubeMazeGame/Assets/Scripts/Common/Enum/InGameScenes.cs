@@ -1,4 +1,4 @@
-public enum InGameScenes
+﻿public enum InGameScenes
 {
     Stage_1,
     Stage_2,

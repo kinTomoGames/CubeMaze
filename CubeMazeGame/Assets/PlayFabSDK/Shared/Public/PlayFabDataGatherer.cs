@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Text;
 using PlayFab.SharedModels;
 using UnityEngine.Rendering;

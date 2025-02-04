@@ -1,11 +1,11 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using Error;
 using UnityEngine;
 
 namespace Title
 {
-    // TitleView‚©‚çHomePresenter‚ÉˆË—Š‚·‚éˆ—‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX
+    // TitleViewã‹ã‚‰HomePresenterã«ä¾é ¼ã™ã‚‹å‡¦ç†ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
     public interface ITitleEventDelegate
     {
         public void OnStartButton();
@@ -14,9 +14,9 @@ namespace Title
 
     public abstract class TitlePresenterView : MonoBehaviour
     {
-        // TitleView‚Ì‰Šú‰»—p’ŠÛƒƒ\ƒbƒh
+        // TitleViewã®åˆæœŸåŒ–ç”¨æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void Init();
-        // TitleView‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğˆøŒp‚¬‚·‚é’ŠÛƒƒ\ƒbƒh
+        // TitleViewã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’å¼•ç¶™ãã™ã‚‹æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void SetEventDelegate(ITitleEventDelegate eventDelegate);
         public abstract void SetStartButton();
     }
@@ -55,19 +55,19 @@ namespace Title
             dialog.gameObject.SetActive(false);
             accountCreateDialog.Init(this);
 
-            // ƒAƒEƒgƒQ[ƒ€—p‚ÌBGM‚ğÄ¶
+            // ã‚¢ã‚¦ãƒˆã‚²ãƒ¼ãƒ ç”¨ã®BGMã‚’å†ç”Ÿ
             BgmManager.Instance.PlayOutGameBgm(false);
 
-            // ƒRƒ‹[ƒ`ƒ“‚Ì‹N“®
+            // ã‚³ãƒ«ãƒ¼ãƒãƒ³ã®èµ·å‹•
             StartCoroutine(DelayCoroutine(1, () =>
             {
-                // 1•bŒã‚É‚±‚±‚Ìˆ—‚ªÀs‚³‚ê‚é
+                // 1ç§’å¾Œã«ã“ã“ã®å‡¦ç†ãŒå®Ÿè¡Œã•ã‚Œã‚‹
                 titleView.SetStartButton();
             }));
         }
 
         /// <summary>
-        /// ˆê’èŠÔŒã‚Éˆ—‚ğŒÄ‚Ño‚·ƒRƒ‹[ƒ`ƒ“
+        /// ä¸€å®šæ™‚é–“å¾Œã«å‡¦ç†ã‚’å‘¼ã³å‡ºã™ã‚³ãƒ«ãƒ¼ãƒãƒ³
         /// </summary>
         /// <param name="seconds"></param>
         /// <param name="action"></param>
@@ -82,13 +82,13 @@ namespace Title
         {
             if (titleModel.IsCreateAccount())
             {
-                // ƒAƒJƒEƒ“ƒg‚ğV‹Kì¬‚·‚éê‡
-                // ƒAƒJƒEƒ“ƒgì¬ƒ_ƒCƒAƒƒO‚ğ•\¦‚³‚¹‚é
+                // ã‚¢ã‚«ã‚¦ãƒ³ãƒˆã‚’æ–°è¦ä½œæˆã™ã‚‹å ´åˆ
+                // ã‚¢ã‚«ã‚¦ãƒ³ãƒˆä½œæˆãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’è¡¨ç¤ºã•ã›ã‚‹
                 dialog.gameObject.SetActive(true);
             }
             else
             {
-                // Šù‚ÉƒAƒJƒEƒ“ƒg‚ª‚ ‚éê‡AƒƒOƒCƒ“‚ğs‚¤
+                // æ—¢ã«ã‚¢ã‚«ã‚¦ãƒ³ãƒˆãŒã‚ã‚‹å ´åˆã€ãƒ­ã‚°ã‚¤ãƒ³ã‚’è¡Œã†
                 LoginProcess();
             }
         }
@@ -100,7 +100,7 @@ namespace Title
 
         private void LoginProcess(string name = "")
         {
-            // ƒ[ƒh‰æ–Ê‚ğ•\¦
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’è¡¨ç¤º
             loadingScreen.SetActive(true);
 
             titleModel.LoginApiProcess(OnResultLoginProcess, name);
@@ -110,11 +110,11 @@ namespace Title
         {
             if (isSuccess)
             {
-                // ƒƒOƒCƒ“¬Œ÷‚µ‚½ê‡‚Íƒz[ƒ€‰æ–Ê‚É‘JˆÚ‚·‚é
+                // ãƒ­ã‚°ã‚¤ãƒ³æˆåŠŸã—ãŸå ´åˆã¯ãƒ›ãƒ¼ãƒ ç”»é¢ã«é·ç§»ã™ã‚‹
                 LoadScene(OutGameScenes.HomeScene.ToString());
                 return;
             }
-            // ƒGƒ‰[
+            // ã‚¨ãƒ©ãƒ¼æ™‚
             errorDialog.Init(this);
             errorDialogBackground.SetActive(true);
         }
@@ -125,11 +125,11 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒGƒ‰[ƒ_ƒCƒAƒƒO‚Ìƒ{ƒ^ƒ“ƒNƒŠƒbƒNƒnƒ“ƒhƒŠƒ“ƒO
+        /// ã‚¨ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®ãƒœã‚¿ãƒ³ã‚¯ãƒªãƒƒã‚¯ãƒãƒ³ãƒ‰ãƒªãƒ³ã‚°
         /// </summary>
         public void OnClickErrorDialogButton()
         {
-            // Ä‹N“®
+            // å†èµ·å‹•
             LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 using GoogleMobileAds.Common;
 
@@ -20,7 +20,7 @@ public abstract class AdmobUnitBase : MonoBehaviour
     }
     protected virtual void Initialize()
     {
-        // AdsManager‚Ì‰Šú‰»‚ªI‚í‚Á‚½‚ ‚Æ‚ÉŒÄ‚Î‚ê‚é
+        // AdsManagerã®åˆæœŸåŒ–ãŒçµ‚ã‚ã£ãŸã‚ã¨ã«å‘¼ã°ã‚Œã‚‹
     }
     protected virtual void OnAppStateChanged(AppState state)
     {

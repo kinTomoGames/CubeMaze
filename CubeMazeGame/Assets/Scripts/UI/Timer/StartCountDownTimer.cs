@@ -1,28 +1,28 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System;
 
 public class StartCountDownTimer : MonoBehaviour
 {
-    // UI‚ÌTextƒRƒ“ƒ|[ƒlƒ“ƒgi•\¦‚·‚é”šj
+    // UIã®Textã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆï¼ˆè¡¨ç¤ºã™ã‚‹æ•°å­—ï¼‰
     [SerializeField] private Text countDownText;
 
-    // ƒJƒEƒ“ƒgƒ_ƒEƒ“‚ÌŠJn’l
+    // ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³ã®é–‹å§‹å€¤
     [SerializeField] private int startCount = 3;
 
-    // ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì~‰º‘¬“x
+    // ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®é™ä¸‹é€Ÿåº¦
     [SerializeField] private float fallSpeed = 500f;
 
-    // ƒJƒEƒ“ƒgƒ_ƒEƒ“I—¹Œã‚ÌƒR[ƒ‹ƒoƒbƒNi•K—v‚É‰‚¶‚Äj
+    // ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³çµ‚äº†å¾Œã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ï¼ˆå¿…è¦ã«å¿œã˜ã¦ï¼‰
     private Action onCountDownEnd;
 
     private Action onCallback;
 
     /// <summary>
-    /// ƒXƒ^[ƒgƒJƒEƒ“ƒgƒ_ƒEƒ“ŠJn
+    /// ã‚¹ã‚¿ãƒ¼ãƒˆã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³é–‹å§‹
     /// </summary>
-    /// <param name="endCallback">I—¹—p‚ÌƒR[ƒ‹ƒoƒbƒNŠÖ”</param>
+    /// <param name="endCallback">çµ‚äº†ç”¨ã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯é–¢æ•°</param>
     public void OnStartCoundDown(Action endCallback)
     {
         onCallback = endCallback;
@@ -30,7 +30,7 @@ public class StartCountDownTimer : MonoBehaviour
 
         countDownText.gameObject.SetActive(true);
 
-        // ƒJƒEƒ“ƒgƒ_ƒEƒ“‚ğŠJn
+        // ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³ã‚’é–‹å§‹
         StartCoroutine(CountdownCoroutine());
     }
 
@@ -43,7 +43,7 @@ public class StartCountDownTimer : MonoBehaviour
 
     private IEnumerator CountdownCoroutine()
     {
-        // ƒQ[ƒ€ŠJnA1•b‘Ò‹@
+        // ã‚²ãƒ¼ãƒ é–‹å§‹æ™‚ã€1ç§’å¾…æ©Ÿ
         yield return new WaitForSeconds(1f);
 
         for (int i = startCount; i >= 0; i--)
@@ -54,21 +54,21 @@ public class StartCountDownTimer : MonoBehaviour
             }
             else
             {
-                // ”š‚ğİ’è
+                // æ•°å­—ã‚’è¨­å®š
                 countDownText.text = i.ToString();
             }
 
-            // ”š‚Ì~‰ºƒAƒjƒ[ƒVƒ‡ƒ“
+            // æ•°å­—ã®é™ä¸‹ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
             yield return StartCoroutine(PlayDropAnimation());
 
-            // Ÿ‚Ì”š‚Ü‚Å1•b‘Ò‹@
+            // æ¬¡ã®æ•°å­—ã¾ã§1ç§’å¾…æ©Ÿ
             yield return new WaitForSeconds(1f);
         }
 
-        // ÅŒã‚Ì”š‚ğ”ñ•\¦
+        // æœ€å¾Œã®æ•°å­—ã‚’éè¡¨ç¤º
         countDownText.text = "";
 
-        // ƒJƒEƒ“ƒgƒ_ƒEƒ“I—¹Œã‚Ìˆ—
+        // ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³çµ‚äº†å¾Œã®å‡¦ç†
         onCountDownEnd?.Invoke();
     }
 
@@ -76,17 +76,17 @@ public class StartCountDownTimer : MonoBehaviour
     {
         RectTransform rect = countDownText.rectTransform;
 
-        // ‰ŠúˆÊ’u‚ğ‰æ–Êã•”‚Éİ’è
+        // åˆæœŸä½ç½®ã‚’ç”»é¢ä¸Šéƒ¨ã«è¨­å®š
         rect.anchoredPosition = new Vector2(0, 300);
 
-        // ~‰ºƒAƒjƒ[ƒVƒ‡ƒ“
+        // é™ä¸‹ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
         while (rect.anchoredPosition.y > 200)
         {
             rect.anchoredPosition += new Vector2(0, -fallSpeed * Time.deltaTime);
             yield return null;
         }
 
-        // ÅIˆÊ’u‚ğ0‚É‘µ‚¦‚é
+        // æœ€çµ‚ä½ç½®ã‚’0ã«æƒãˆã‚‹
         rect.anchoredPosition = new Vector2(0, 200);
     }
 }

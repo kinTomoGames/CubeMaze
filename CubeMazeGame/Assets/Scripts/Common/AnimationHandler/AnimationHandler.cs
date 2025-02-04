@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 namespace AnimationHander
 {
@@ -17,7 +17,7 @@ namespace AnimationHander
         }
 
         /// <summary>
-        /// ƒAƒjƒ[ƒVƒ‡ƒ“I—¹‚ÌƒCƒxƒ“ƒgƒR[ƒ‹ƒoƒbƒN
+        /// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³çµ‚äº†æ™‚ã®ã‚¤ãƒ™ãƒ³ãƒˆã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         public void OnAnimationComplete()
         {

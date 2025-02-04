@@ -1,11 +1,11 @@
-using System;
+ï»¿using System;
 using GoogleMobileAds.Api;
 using SeasonStamina;
 using UnityEngine;
 
 namespace Header
 {
-    // HeaderView‚©‚çHomePresenter‚ÉˆË—Š‚·‚éˆ—‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX
+    // HeaderViewã‹ã‚‰HomePresenterã«ä¾é ¼ã™ã‚‹å‡¦ç†ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
     public interface IHeaderEventDelegate
     {
         public void LoadScene(string sceneName);
@@ -18,9 +18,9 @@ namespace Header
 
     public abstract class HeaderPresenterView : MonoBehaviour
     {
-        // HeaderView‚Ì‰Šú‰»—p’ŠÛƒƒ\ƒbƒh
+        // HeaderViewã®åˆæœŸåŒ–ç”¨æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void Init(string playerName, int playerLevel);
-        // HeaderView‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğˆøŒp‚¬‚·‚é’ŠÛƒƒ\ƒbƒh
+        // HeaderViewã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’å¼•ç¶™ãã™ã‚‹æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void SetEventDelegate(IHeaderEventDelegate eventDelegate);
 
         public abstract void SetBackButtonImage();
@@ -46,12 +46,12 @@ namespace Header
 
         void Start()
         {
-            // HeaderView‚Ì‰Šú‰»
+            // HeaderViewã®åˆæœŸåŒ–
             view.Init(model.GetPlayerName(), model.GetPlayerLevel());
-            // HeaderView‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğ“n‚·
+            // HeaderViewã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’æ¸¡ã™
             view.SetEventDelegate(this);
 
-            // ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğXV‚·‚é
+            // ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’æ›´æ–°ã™ã‚‹
             seasonStaminaController.SetDelegate(this);
         }
 
@@ -63,7 +63,7 @@ namespace Header
         
         public void UpdateSeasonStamina(Action<bool, bool> callback)
         {
-            // ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğXV
+            // ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’æ›´æ–°
             seasonStaminaController.UpdateSeasonStamina((isSuccess, isUpdatingMaxSeasonStamina) =>
             {
                 callback.Invoke(isSuccess, isUpdatingMaxSeasonStamina);
@@ -71,7 +71,7 @@ namespace Header
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒOƒV[ƒ“‚©‚Ç‚¤‚©‚ğƒZƒbƒg
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚·ãƒ¼ãƒ³ã‹ã©ã†ã‹ã‚’ã‚»ãƒƒãƒˆ
         /// </summary>
         /// <param name="isRanking"></param>
         public void SetIsRankingScene(bool isRanking)
@@ -80,13 +80,13 @@ namespace Header
 
             if (isRanking)
             {
-                // ƒ‰ƒ“ƒLƒ“ƒO‰æ–Ê‚Ìê‡Aƒwƒbƒ_[‚Ì–ß‚éƒ{ƒ^ƒ“‚ğİ’è
+                // ãƒ©ãƒ³ã‚­ãƒ³ã‚°ç”»é¢ã®å ´åˆã€ãƒ˜ãƒƒãƒ€ãƒ¼ã®æˆ»ã‚‹ãƒœã‚¿ãƒ³ã‚’è¨­å®š
                 view.SetBackButtonImage();
             }
         }
 
         /// <summary>
-        /// ƒV[ƒ“ˆÚ“®‚·‚é
+        /// ã‚·ãƒ¼ãƒ³ç§»å‹•ã™ã‚‹
         /// </summary>
         /// <param name="sceneName"></param>
         public void LoadScene(string sceneName)
@@ -97,18 +97,18 @@ namespace Header
                 {
                     banner = GameObject.Find("AdMobBanner").GetComponent<AdmobUnitBanner>();
                 }
-                // Lƒoƒi[‚Ì”jŠü
+                // åºƒå‘ŠãƒãƒŠãƒ¼ã®ç ´æ£„
                 banner.ShowBanner(AdPosition.BottomRight);
 
-                // ƒ‰ƒ“ƒLƒ“ƒO‰æ–Ê‚Ìê‡
+                // ãƒ©ãƒ³ã‚­ãƒ³ã‚°ç”»é¢ã®å ´åˆ
                 SetIsRankingScene(false);
 
-                // ƒ‰ƒ“ƒLƒ“ƒOƒV[ƒ“‚ğƒAƒ“ƒ[ƒh‚·‚é
+                // ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚·ãƒ¼ãƒ³ã‚’ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰ã™ã‚‹
                 SceneLoader.Instance.UnloadAdditiveScene(OutGameScenes.RankingScene.ToString());
             }
             else
             {
-                // Lƒoƒi[‚Ì”jŠü
+                // åºƒå‘ŠãƒãƒŠãƒ¼ã®ç ´æ£„
                 banner.DestroyBanner();
 
                 SceneLoader.Instance.LoadSceneAsync(sceneName);
@@ -116,36 +116,36 @@ namespace Header
         }
 
         /// <summary>
-        /// ƒV[ƒYƒ“ƒXƒ^ƒ~ƒiXVˆ—‚ªŠ®—¹‚µ‚½‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠæ›´æ–°å‡¦ç†ãŒå®Œäº†ã—ãŸæ™‚ã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="isSuccess"></param>
         public void OnCompleteUpdatingSeasonStamina(bool isSuccess)
         {
             if (!isSuccess)
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 headerProcessDelegate.OnCompleteHeaderProcessInitialize(isSuccess);
                 return;
             }
-            // ¬Œ÷AƒV[ƒYƒ“‚ğæ“¾‚·‚é
+            // æˆåŠŸæ™‚ã€ã‚·ãƒ¼ã‚ºãƒ³ã‚’å–å¾—ã™ã‚‹
             model.GetSeason((isSuccessGetSeason, seasonData) =>
             {
                 if (isSuccessGetSeason)
                 {
-                    // ¬Œ÷
-                    // ƒV[ƒYƒ“ŠJn“ú‚ÆI—¹“ú‚ğæ“¾‚·‚é
+                    // æˆåŠŸæ™‚
+                    // ã‚·ãƒ¼ã‚ºãƒ³é–‹å§‹æ—¥ã¨çµ‚äº†æ—¥ã‚’å–å¾—ã™ã‚‹
                     var startDateString = seasonData.start_date.Split(' ')[0];
                     var endDateString = seasonData.end_date.Split(' ')[0];
 
-                    // ƒV[ƒYƒ“•\¦—p‚ÌƒeƒLƒXƒg‚ğì¬
-                    var seasonDateText = string.Format("{0}`{1}", startDateString, endDateString);
+                    // ã‚·ãƒ¼ã‚ºãƒ³è¡¨ç¤ºç”¨ã®ãƒ†ã‚­ã‚¹ãƒˆã‚’ä½œæˆ
+                    var seasonDateText = string.Format("{0}ï½{1}", startDateString, endDateString);
                     
                     view.SetSeasonView(seasonData.season, seasonDateText);
 
                     InternalData.SaveNowSeason(seasonData.season);
                 }
 
-                // •Ô‹p‚·‚é
+                // è¿”å´ã™ã‚‹
                 headerProcessDelegate.OnCompleteHeaderProcessInitialize(isSuccessGetSeason);
             });
         }

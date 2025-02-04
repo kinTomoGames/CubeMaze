@@ -1,19 +1,19 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
-    // ƒVƒ“ƒOƒ‹ƒgƒ“ƒCƒ“ƒXƒ^ƒ“ƒX
+    // ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
     public static SceneLoader Instance { get; private set; }
 
     private void Awake()
     {
-        // ƒVƒ“ƒOƒ‹ƒgƒ“‚Ìİ’è
+        // ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ã®è¨­å®š
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(this.gameObject); // ƒV[ƒ“‘JˆÚ‚µ‚Ä‚à”jŠü‚³‚ê‚È‚¢
+            DontDestroyOnLoad(this.gameObject); // ã‚·ãƒ¼ãƒ³é·ç§»ã—ã¦ã‚‚ç ´æ£„ã•ã‚Œãªã„
         }
         else
         {
@@ -22,9 +22,9 @@ public class SceneLoader : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒV[ƒ“‚ğ‘JˆÚ‚·‚é
+    /// ã‚·ãƒ¼ãƒ³ã‚’é·ç§»ã™ã‚‹
     /// </summary>
-    /// <param name="sceneName">‘JˆÚæ‚ÌƒV[ƒ“–¼</param>
+    /// <param name="sceneName">é·ç§»å…ˆã®ã‚·ãƒ¼ãƒ³å</param>
     public void LoadScene(string sceneName)
     {
         if (SceneManager.GetSceneByName(sceneName) != null)
@@ -38,9 +38,9 @@ public class SceneLoader : MonoBehaviour
     }
 
     /// <summary>
-    /// ”ñ“¯Šú‚ÅƒV[ƒ“‚ğ‘JˆÚ‚·‚é
+    /// éåŒæœŸã§ã‚·ãƒ¼ãƒ³ã‚’é·ç§»ã™ã‚‹
     /// </summary>
-    /// <param name="sceneName">‘JˆÚæ‚ÌƒV[ƒ“–¼</param>
+    /// <param name="sceneName">é·ç§»å…ˆã®ã‚·ãƒ¼ãƒ³å</param>
     public void LoadSceneAsync(string sceneName, LoadSceneMode mode = LoadSceneMode.Single)
     {
         if (SceneManager.GetSceneByName(sceneName) != null)
@@ -58,11 +58,11 @@ public class SceneLoader : MonoBehaviour
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName, mode);
         while (!asyncLoad.isDone)
         {
-            yield return null; // ƒ[ƒh‚ªŠ®—¹‚·‚é‚Ü‚Å‘Ò‚Â
+            yield return null; // ãƒ­ãƒ¼ãƒ‰ãŒå®Œäº†ã™ã‚‹ã¾ã§å¾…ã¤
         }
     }
 
-    // ƒV[ƒ“‚ğ•Â‚¶‚éiƒAƒ“ƒ[ƒh‚·‚éj
+    // ã‚·ãƒ¼ãƒ³ã‚’é–‰ã˜ã‚‹ï¼ˆã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰ã™ã‚‹ï¼‰
     public void UnloadAdditiveScene(string sceneName)
     {
         if (SceneManager.GetSceneByName(sceneName).isLoaded)

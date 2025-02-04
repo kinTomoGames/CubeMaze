@@ -1,4 +1,4 @@
-using PlayFab.PfEditor.EditorModels;
+﻿using PlayFab.PfEditor.EditorModels;
 using PlayFab.PfEditor.Json;
 using System.Collections.Generic;
 using System.Reflection;

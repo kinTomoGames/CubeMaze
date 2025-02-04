@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using Data;
 using UnityEngine;
 
@@ -23,14 +23,14 @@ namespace Ranking
 
         public void Init(IRankingRewardDialogDelegate eventDelegate, List<MazeRankingReward> mazeRankingRewardList)
         {
-            this.Init("ƒ‰ƒ“ƒLƒ“ƒO•ñV", OnOkButton, OnCancelButton);
+            this.Init("ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬", OnOkButton, OnCancelButton);
 
             rankingRewardDialogDelegate = eventDelegate;
 
             if (contentList == null)
             {
-                // ƒŠƒXƒg‚ª0‚Ìê‡ê‡
-                // •ñVƒŠƒXƒg‚ğ’Ç‰Á‚·‚é
+                // ãƒªã‚¹ãƒˆãŒ0ã®å ´åˆå ´åˆ
+                // å ±é…¬ãƒªã‚¹ãƒˆã‚’è¿½åŠ ã™ã‚‹
                 contentList = new List<GameObject>();
 
                 foreach (var reward in mazeRankingRewardList)
@@ -41,18 +41,18 @@ namespace Ranking
         }
 
         /// <summary>
-        /// ƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Áˆ—
+        /// ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ å‡¦ç†
         /// </summary>
         private void AddScrollContent(MazeRankingReward mazeRankingReward)
         {
-            // ƒvƒŒƒnƒu‚ğƒCƒ“ƒXƒ^ƒ“ƒX‰»
+            // ãƒ—ãƒ¬ãƒãƒ–ã‚’ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹åŒ–
             GameObject content = Instantiate(rankingRewardContentViewObject, rankingRewardScrollContentTransform);
 
-            // •ñVƒŠƒXƒg‚Ìİ’è
+            // å ±é…¬ãƒªã‚¹ãƒˆã®è¨­å®š
             var rankingRewardContentView = content.GetComponentInChildren<RankingRewardContentView>();
             if (rankingRewardContentView != null)
             {
-                // ƒRƒ“ƒeƒ“ƒc‚ğ‰Šú‰»
+                // ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’åˆæœŸåŒ–
                 rankingRewardContentView.Init(mazeRankingReward);
             }
 
@@ -60,14 +60,14 @@ namespace Ranking
         }
 
         /// <summary>
-        /// OKƒ{ƒ^ƒ“‰Ÿ‰º
+        /// OKãƒœã‚¿ãƒ³æŠ¼ä¸‹æ™‚
         /// </summary>
         private void OnOkButton()
         {
         }
 
         /// <summary>
-        /// ƒLƒƒƒ“ƒZƒ‹ƒ{ƒ^ƒ“‰Ÿ‰º
+        /// ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒœã‚¿ãƒ³æŠ¼ä¸‹æ™‚
         /// </summary>
         private void OnCancelButton()
         {

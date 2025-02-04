@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using PlayFab.ClientModels;
 using PlayFab;
 using System;
@@ -8,9 +8,9 @@ namespace Api
     public class ResultApiClient
     {
         /// <summary>
-        /// ƒŠƒUƒ‹ƒg‚©‚çî•ñ‚ğXV‚·‚é
+        /// ãƒªã‚¶ãƒ«ãƒˆã‹ã‚‰æƒ…å ±ã‚’æ›´æ–°ã™ã‚‹
         /// </summary>
-        /// <param name="updateExp">XVŒã‚ÌŒoŒ±’l</param>
+        /// <param name="updateExp">æ›´æ–°å¾Œã®çµŒé¨“å€¤</param>
         public static void UpdateResult(int updateExp, int updateLevel, bool isUpdateLevel, string clearLevelKey, int clearLevel, string clearLevelCountKey, int clearLevelCount, bool isMaxClearLevel, Action<bool> callback)
         {
             var request = new UpdateUserDataRequest();

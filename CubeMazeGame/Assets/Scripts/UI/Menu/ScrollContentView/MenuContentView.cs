@@ -1,4 +1,4 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,7 +8,7 @@ namespace Menu
     {
         Notification,
         BgmSetting,
-        // Trophy, ƒgƒƒtƒB[‹@”\‚ÍŒãX‚Å—Ç‚¢
+        // Trophy, ãƒˆãƒ­ãƒ•ã‚£ãƒ¼æ©Ÿèƒ½ã¯å¾Œã€…ã§è‰¯ã„
         LicenseList,
         PrivacyPolicy
     }
@@ -38,7 +38,7 @@ namespace Menu
 
             this.callback = callback;
 
-            // ƒeƒLƒXƒg‚ğ•\¦
+            // ãƒ†ã‚­ã‚¹ãƒˆã‚’è¡¨ç¤º
             SetText(type);
         }
 
@@ -48,7 +48,7 @@ namespace Menu
         }
 
         /// <summary>
-        /// ƒeƒLƒXƒg‚ğİ’è
+        /// ãƒ†ã‚­ã‚¹ãƒˆã‚’è¨­å®š
         /// </summary>
         /// <param name="type"></param>
         private void SetText(MenuType type)

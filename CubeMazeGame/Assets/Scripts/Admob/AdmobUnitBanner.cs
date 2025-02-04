@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using GoogleMobileAds.Api;
 
 public class AdmobUnitBanner : AdmobUnitBase
@@ -20,7 +20,7 @@ public class AdmobUnitBanner : AdmobUnitBase
     {
         if (!isInitialize)
         {
-            // ‰Šú‰»‚ª‚³‚ê‚Ä‚¢‚È‚¢ê‡A‰½‚à‚µ‚È‚¢
+            // åˆæœŸåŒ–ãŒã•ã‚Œã¦ã„ãªã„å ´åˆã€ä½•ã‚‚ã—ãªã„
             return;
         }
 
@@ -45,7 +45,7 @@ public class AdmobUnitBanner : AdmobUnitBase
             Debug.Log("OnBannerAdLoadFailed errorCode:" + error.GetCode());
         };
 
-        //ƒŠƒNƒGƒXƒg‚ğ¶¬
+        //ãƒªã‚¯ã‚¨ã‚¹ãƒˆã‚’ç”Ÿæˆ
         var adRequest = new AdRequest();
         bannerView.LoadAd(adRequest);
     }

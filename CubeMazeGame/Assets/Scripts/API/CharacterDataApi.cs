@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using Data;
 using PlayFab;
@@ -10,7 +10,7 @@ namespace API
     public class CharacterDataApi
     {
         /// <summary>
-        /// ©•ª‚ÌƒLƒƒƒ‰ƒNƒ^[ƒf[ƒ^‚ğæ“¾‚·‚é
+        /// è‡ªåˆ†ã®ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         /// <param name="callback"></param>
         public static void GetMyCharacterData(Action<bool, List<CharacterData>> callback)
@@ -20,28 +20,28 @@ namespace API
                 Keys = new List<string> { "CharacterData" }
             };
 
-            // ƒLƒƒƒ‰ƒNƒ^[‚Ìƒ}ƒXƒ^[ƒf[ƒ^‚ğæ“¾‚·‚é
+            // ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®ãƒã‚¹ã‚¿ãƒ¼ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã™ã‚‹
             PlayFabClientAPI.GetTitleData(request, result =>
             {
                 Debug.Log("Success GetMyCharacterData");
                 var characterResultData = result.Data["CharacterData"];
 
-                // ƒGƒXƒP[ƒv•¶š‚ğ³í‚ÈJSON‚É•ÏŠ·
+                // ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—æ–‡å­—ã‚’æ­£å¸¸ãªJSONã«å¤‰æ›
                 string decodedJsonString = characterResultData.Replace("\\\"", "\"");
 
-                // JSON”z—ñ‚ğƒ‰ƒbƒv‚µ‚Äƒp[ƒX
+                // JSONé…åˆ—ã‚’ãƒ©ãƒƒãƒ—ã—ã¦ãƒ‘ãƒ¼ã‚¹
                 var characterDataList = JsonUtility.FromJson<CharacterDataJsonList>(decodedJsonString);
 
-                // ŠƒLƒƒƒ‰ƒNƒ^[ƒŠƒXƒg‚ğæ“¾‚·‚é
+                // æ‰€æŒã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ãƒªã‚¹ãƒˆã‚’å–å¾—ã™ã‚‹
                 CharacterApi.GetHavingCharaccterNameList((isSuccess, characterNameList) =>
                 {
                     if (!isSuccess)
                     {
-                        // ƒGƒ‰[
+                        // ã‚¨ãƒ©ãƒ¼æ™‚
                         callback.Invoke(false, new List<CharacterData>());
                         return;
                     }
-                    // ¬Œ÷
+                    // æˆåŠŸæ™‚
 
                     Debug.Log("GetMyCharacterData characterNameList:" + characterNameList.Count);
                     List<CharacterData> myCharacterDataList = new List<CharacterData>();
@@ -50,17 +50,17 @@ namespace API
 
                     foreach (var characterName in characterNameList)
                     {
-                        // Œ»İg—p‚µ‚Ä‚¢‚éƒLƒƒƒ‰ƒNƒ^[‚©‚Ç‚¤‚©
+                        // ç¾åœ¨ä½¿ç”¨ã—ã¦ã„ã‚‹ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‹ã©ã†ã‹
                         bool isUseCharacter = characterName == useCharacter;
 
-                        // –¼‘O‚É_Character‚ğ•t‚¯‚é‚ÆID‚É‚È‚é
+                        // åå‰ã«_Characterã‚’ä»˜ã‘ã‚‹ã¨IDã«ãªã‚‹
                         var characterId = characterName + "_Character";
 
                         foreach (var characterData in characterDataList.CharacterData)
                         {
                             if (characterId == characterData.id)
                             {
-                                // ŠƒLƒƒƒ‰ƒNƒ^[
+                                // æ‰€æŒã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼æ™‚
                                 Debug.Log("GetMyCharacterData having item ID:" + characterData.id);
                                 myCharacterDataList.Add(new CharacterData(characterData.id, characterName, 1, characterData.skill_id, isUseCharacter));
                             }

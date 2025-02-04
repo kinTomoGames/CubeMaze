@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using Header;
 using Data;
 using Error;
@@ -6,7 +6,7 @@ using System.Reflection;
 
 namespace Ranking
 {
-    // RankingView‚©‚çRankingPresenter‚ÉˆË—Š‚·‚éˆ—‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX
+    // RankingViewã‹ã‚‰RankingPresenterã«ä¾é ¼ã™ã‚‹å‡¦ç†ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
     public interface IRankingEventDelegate
     {
         public void LoadScene(string sceneName);
@@ -16,9 +16,9 @@ namespace Ranking
 
     public abstract class RankingPresenterView : MonoBehaviour
     {
-        // RankingView‚Ì‰Šú‰»—p’ŠÛƒƒ\ƒbƒh
+        // RankingViewã®åˆæœŸåŒ–ç”¨æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void Init(string mazeNameText, bool isSeason);
-        // RankingView‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğˆøŒp‚¬‚·‚é’ŠÛƒƒ\ƒbƒh
+        // RankingViewã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’å¼•ç¶™ãã™ã‚‹æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void SetEventDelegate(IRankingEventDelegate eventDelegate);
     }
 
@@ -68,16 +68,16 @@ namespace Ranking
 
             errorDialogBackground.SetActive(false);
 
-            // ƒ‰ƒ“ƒLƒ“ƒO•ñVƒ_ƒCƒAƒƒO‚ğ•Â‚¶‚é
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’é–‰ã˜ã‚‹
             rankingRewardDialogBackground.SetActive(false);
 
-            // ƒ[ƒh‰æ–Ê‚ğ•\¦
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’è¡¨ç¤º
             loadingView.SetActive(true);
 
-            // ƒV[ƒYƒ“‚©‚Ç‚¤‚©
+            // ã‚·ãƒ¼ã‚ºãƒ³ã‹ã©ã†ã‹
             bool isSeason = model.GetMazeTerrain() == MazeTerrain.Season;
 
-            // –À˜H–¼
+            // è¿·è·¯å
             var mazeLevel = model.GetMazeLevel();
             var mazeName = MazeSelectManager.GetMazeTextName(model.GetMazeTerrain(), mazeLevel);
             var mazeNameText = isSeason
@@ -90,21 +90,21 @@ namespace Ranking
             headerPresenter.SetHeaderProcessDelegate(this);
             headerPresenter.SetIsRankingScene(true);
 
-            // ƒ‰ƒ“ƒLƒ“ƒO‚ğæ“¾‚·‚é
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’å–å¾—ã™ã‚‹
             GetRanking();
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒO‚ğæ“¾‚·‚é
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         private void GetRanking()
         {
-            // ƒ‰ƒ“ƒLƒ“ƒO‚ğæ“¾‚·‚é
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’å–å¾—ã™ã‚‹
             model.GetRanking(async (isSuccess, dataList) =>
             {
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     ShowErrorDialog();
                     return;
                 }
@@ -120,15 +120,15 @@ namespace Ranking
 
                     if (name == InternalData.GetPlayerName())
                     {
-                        // ©•ª‚Ìê‡
+                        // è‡ªåˆ†ã®å ´åˆ
                         myRank = rank;
                         myRankingTime = model.GetTime(scoreTime);
                     }
 
-                    // ƒ†[ƒU[‚ÌƒŒƒxƒ‹‚Æg—pƒLƒƒƒ‰‚ğ”ñ“¯Šú‚Åæ“¾‚µAŠ®—¹‚ğ‘Ò‚Â
+                    // ãƒ¦ãƒ¼ã‚¶ãƒ¼ã®ãƒ¬ãƒ™ãƒ«ã¨ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚’éåŒæœŸã§å–å¾—ã—ã€å®Œäº†ã‚’å¾…ã¤
                     var (level, useCharacterName) = await model.GetUserLevelUseCharacterAsync(playFabId);
 
-                    // ƒXƒNƒ[ƒ‹ƒRƒ“ƒeƒ“ƒc‚ğ’Ç‰Á
+                    // ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’è¿½åŠ 
                     AddScrollContent(rank, level, name, scoreTime, useCharacterName);
                 }
 
@@ -136,13 +136,13 @@ namespace Ranking
 
                 isCompletedRankingInitProcess = true;
 
-                // ƒ[ƒh‰æ–Ê‚ÌI—¹
+                // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®çµ‚äº†
                 FinishLoadingView();
             });
         }
 
         /// <summary>
-        /// ƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Áˆ—
+        /// ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ å‡¦ç†
         /// </summary>
         /// <param name="rank"></param>
         /// <param name="level"></param>
@@ -151,55 +151,55 @@ namespace Ranking
         /// <param name="useCharacterName"></param>
         private void AddScrollContent(int rank, int level, string name, int scoreTime, string useCharacterName)
         {
-            // ƒvƒŒƒnƒu‚ğƒCƒ“ƒXƒ^ƒ“ƒX‰»
+            // ãƒ—ãƒ¬ãƒãƒ–ã‚’ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹åŒ–
             GameObject content = Instantiate(rankingContentViewObject, rankingScrollContentTransform);
 
-            // ƒAƒCƒeƒ€‚Ì–¼‘O‚ğİ’è (UI‚Ìê‡‚ÍƒeƒLƒXƒg‚È‚Ç‚Ì•ÏX)
+            // ã‚¢ã‚¤ãƒ†ãƒ ã®åå‰ã‚’è¨­å®š (UIã®å ´åˆã¯ãƒ†ã‚­ã‚¹ãƒˆãªã©ã®å¤‰æ›´)
             var rankingContentView = content.GetComponentInChildren<RankingContentView>();
             if (rankingContentView != null)
             {
-                // ƒRƒ“ƒeƒ“ƒc‚ğ‰Šú‰»
+                // ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’åˆæœŸåŒ–
                 rankingContentView.Init(rank, level, name, scoreTime, useCharacterName);
             }
         }
 
         /// <summary>
-        /// ƒ[ƒh‰æ–Ê‚ÌI—¹ˆ—
+        /// ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®çµ‚äº†å‡¦ç†
         /// </summary>
         private void FinishLoadingView()
         {
             if (isCompletedHeaderInitProcess && isCompletedRankingInitProcess)
             {
-                // ƒwƒbƒ_[‚Æ–À˜H‘I‘ğ‰æ–Ê‚Ì‰ŠúƒvƒƒZƒX‚ªŠ®—¹‚µ‚½ê‡
+                // ãƒ˜ãƒƒãƒ€ãƒ¼ã¨è¿·è·¯é¸æŠç”»é¢ã®åˆæœŸãƒ—ãƒ­ã‚»ã‚¹ãŒå®Œäº†ã—ãŸå ´åˆ
 
-                // overView‚ÌƒAƒjƒ[ƒVƒ‡ƒ“ŠJn
+                // overViewã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³é–‹å§‹
                 overView.SetActive(true);
 
-                // ƒ[ƒh‰æ–Ê‚Ì”ñ•\¦
+                // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®éè¡¨ç¤º
                 loadingView.SetActive(false);
             }
         }
 
         /// <summary>
-        /// HeaderƒvƒƒZƒX‚ªŠ®—¹‚µ‚½‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// Headerãƒ—ãƒ­ã‚»ã‚¹ãŒå®Œäº†ã—ãŸæ™‚ã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="isSuccess"></param>
         public void OnCompleteHeaderProcessInitialize(bool isSuccess)
         {
             if (!isSuccess)
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 ShowErrorDialog();
                 return;
             }
             isCompletedHeaderInitProcess = true;
 
-            // ƒ[ƒh‰æ–Ê‚ğI—¹‚·‚é
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’çµ‚äº†ã™ã‚‹
             FinishLoadingView();
         }
 
         /// <summary>
-        /// ƒV[ƒ“ˆÚ“®‚·‚é
+        /// ã‚·ãƒ¼ãƒ³ç§»å‹•ã™ã‚‹
         /// </summary>
         /// <param name="sceneName"></param>
         public void LoadScene(string sceneName)
@@ -208,33 +208,33 @@ namespace Ranking
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒO•ñVƒ_ƒCƒAƒƒO‚ğ•\¦‚·‚é
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’è¡¨ç¤ºã™ã‚‹
         /// </summary>
         public void ShowRankingRewardDialog()
         {
-            // ƒ‰ƒ“ƒLƒ“ƒO•ñVƒ_ƒCƒAƒƒO‚Ì‰Šú‰»
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®åˆæœŸåŒ–
             rankingRewardDialog.Init(this, model.GetMazeRankingRewards());
-            // ƒ‰ƒ“ƒLƒ“ƒO•ñVƒ_ƒCƒAƒƒO‚Ì•\¦
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®è¡¨ç¤º
             rankingRewardDialogBackground.SetActive(true);
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒO•ñVƒ_ƒCƒAƒƒO‚ğ•Â‚¶‚é
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’é–‰ã˜ã‚‹
         /// </summary>
         public void OnClickDialogCloseButton()
         {
-            // ƒ‰ƒ“ƒLƒ“ƒO•ñVƒ_ƒCƒAƒƒO‚ğ•Â‚¶‚é
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’é–‰ã˜ã‚‹
             rankingRewardDialogBackground.SetActive(false);
         }
 
         /// <summary>
-        /// ƒGƒ‰[ƒ_ƒCƒAƒƒO•\¦
+        /// ã‚¨ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°è¡¨ç¤º
         /// </summary>
         private void ShowErrorDialog()
         {
             if (errorDialogBackground.activeSelf)
             {
-                // Šù‚É•\¦‚µ‚Ä‚¢‚éê‡‚Í‰½‚à‚µ‚È‚¢
+                // æ—¢ã«è¡¨ç¤ºã—ã¦ã„ã‚‹å ´åˆã¯ä½•ã‚‚ã—ãªã„
                 return;
             }
             errorDialog.Init(this);
@@ -242,11 +242,11 @@ namespace Ranking
         }
 
         /// <summary>
-        /// ƒGƒ‰[ƒ_ƒCƒAƒƒO‚Ìƒ{ƒ^ƒ“ƒNƒŠƒbƒNƒnƒ“ƒhƒŠƒ“ƒO
+        /// ã‚¨ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®ãƒœã‚¿ãƒ³ã‚¯ãƒªãƒƒã‚¯ãƒãƒ³ãƒ‰ãƒªãƒ³ã‚°
         /// </summary>
         public void OnClickErrorDialogButton()
         {
-            // Ä‹N“®
+            // å†èµ·å‹•
             LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }

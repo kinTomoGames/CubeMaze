@@ -1,4 +1,4 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 
 namespace Error
@@ -17,8 +17,8 @@ namespace Error
 
         public void Init(IErrorDialog dialogDelegate, string errorMessage = null)
         {
-            // ƒ_ƒCƒAƒƒOŠî”Õ‚Ì‰Šú‰»
-            this.Init("ƒGƒ‰[", OnOkButton, OnCancelButton);
+            // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°åŸºç›¤ã®åˆæœŸåŒ–
+            this.Init("ã‚¨ãƒ©ãƒ¼", OnOkButton, OnCancelButton);
 
             this.dialogDelegate = dialogDelegate;
 

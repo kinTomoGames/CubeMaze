@@ -1,4 +1,4 @@
-Sounds/BGM		RRW_Battle_02.ogg
+﻿Sounds/BGM		RRW_Battle_02.ogg
 Sounds/BGM		RRW_Battle_03.ogg
 Sounds/BGM		RRW_Bossa.ogg
 Sounds/BGM		RRW_Castle_01.ogg

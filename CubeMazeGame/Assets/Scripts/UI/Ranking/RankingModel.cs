@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -13,7 +13,7 @@ namespace Ranking
     public class RankingModel : MonoBehaviour
     {
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒO‚ğæ“¾‚·‚é
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         /// <param name="callback"></param>
         public void GetRanking(Action<bool, List<PlayerLeaderboardEntry>> callback)
@@ -38,11 +38,11 @@ namespace Ranking
 
         public void GetUserLevelUseCharacter(string playFabId, Action<int, string> callback)
         {
-            // ƒvƒŒƒCƒ„[ƒf[ƒ^‚©‚çƒLƒƒƒ‰ƒNƒ^[î•ñ‚ğæ“¾
+            // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒ‡ãƒ¼ã‚¿ã‹ã‚‰ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼æƒ…å ±ã‚’å–å¾—
             PlayFabClientAPI.GetUserData(new GetUserDataRequest
             {
                 PlayFabId = playFabId,
-                Keys = new List<string> { "Level", "UseCharacter" } // •K—v‚ÈƒL[‚ğw’è
+                Keys = new List<string> { "Level", "UseCharacter" } // å¿…è¦ãªã‚­ãƒ¼ã‚’æŒ‡å®š
             },
             userDataResult =>
             {
@@ -67,7 +67,7 @@ namespace Ranking
 
         public string GetTime(int scoreTime)
         {
-            // ƒXƒRƒA‚É-1‚ğŠ|‚¯‚ÄŒ³‚Ìƒ^ƒCƒ€‚Ì’l‚É•ÏX
+            // ã‚¹ã‚³ã‚¢ã«-1ã‚’æ›ã‘ã¦å…ƒã®ã‚¿ã‚¤ãƒ ã®å€¤ã«å¤‰æ›´
             string timeString = (scoreTime * (-1)).ToString();
 
             var timeList = SplitStringFromEnd(timeString, 2);
@@ -82,19 +82,19 @@ namespace Ranking
             List<string> chunks = new List<string>();
             for (int i = input.Length; i > 0; i -= chunkSize)
             {
-                int startIndex = Mathf.Max(0, i - chunkSize); // ”ÍˆÍ‚ğ’´‚¦‚È‚¢‚æ‚¤‚É’²®
+                int startIndex = Mathf.Max(0, i - chunkSize); // ç¯„å›²ã‚’è¶…ãˆãªã„ã‚ˆã†ã«èª¿æ•´
                 chunks.Add(input.Substring(startIndex, i - startIndex));
             }
             return chunks;
         }
         public string FormatTimeString(List<string> chunks)
         {
-            // •K—v‚È’l‚ğ‰Šú‰»
-            string milliseconds = chunks[0]; // ÅŒã‚Ì—v‘f‚ªƒ~ƒŠ•b
-            string seconds = chunks.Count > 1 ? chunks[1] : "00"; // •b
-            string minutes = chunks.Count > 2 ? chunks[2] : "0"; // •ª
+            // å¿…è¦ãªå€¤ã‚’åˆæœŸåŒ–
+            string milliseconds = chunks[0]; // æœ€å¾Œã®è¦ç´ ãŒãƒŸãƒªç§’
+            string seconds = chunks.Count > 1 ? chunks[1] : "00"; // ç§’
+            string minutes = chunks.Count > 2 ? chunks[2] : "0"; // åˆ†
 
-            // ƒtƒH[ƒ}ƒbƒg‚³‚ê‚½•¶š—ñ‚ğ¶¬
+            // ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã•ã‚ŒãŸæ–‡å­—åˆ—ã‚’ç”Ÿæˆ
             return string.Format("{0}:{1:D2}.{2:D2}", int.Parse(minutes), int.Parse(seconds), int.Parse(milliseconds));
         }
 

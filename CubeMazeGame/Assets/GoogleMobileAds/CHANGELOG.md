@@ -1,4 +1,4 @@
-Google Mobile Ads Unity Plugin Change Log
+﻿Google Mobile Ads Unity Plugin Change Log
 
 **************
 Version 9.5.0

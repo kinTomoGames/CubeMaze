@@ -1,21 +1,21 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 namespace Home
 {
     public class HomeModel : MonoBehaviour
     {
         /// <summary>
-        /// g—p‚µ‚Ä‚¢‚éƒLƒƒƒ‰ƒNƒ^[‚ğ¶¬‚·‚é
+        /// ä½¿ç”¨ã—ã¦ã„ã‚‹ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’ç”Ÿæˆã™ã‚‹
         /// </summary>
         /// <returns></returns>
         public GameObject InstantiateUseCharacter()
         {
-            // PlayerƒvƒŒƒnƒu‚ğGameObjectŒ^‚Åæ“¾
+            // Playerãƒ—ãƒ¬ãƒãƒ–ã‚’GameObjectå‹ã§å–å¾—
             GameObject obj = (GameObject)Resources.Load("Player/OutGame/Player_" + InternalData.GetUseCharacterName());
-            // PlayerƒvƒŒƒnƒu‚ğŒ³‚ÉAƒCƒ“ƒXƒ^ƒ“ƒX‚ğ¶¬A
+            // Playerãƒ—ãƒ¬ãƒãƒ–ã‚’å…ƒã«ã€ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’ç”Ÿæˆã€
             var character = Instantiate(obj, new Vector3(-2f, 0.7f, 0f), Quaternion.identity);
 
-            // character‚ÌŠp“x‚ğ‰E‚É120“x‚Éİ’è (Y²‚ğŠî€‚É‰ñ“])
+            // characterã®è§’åº¦ã‚’å³ã«120åº¦ã«è¨­å®š (Yè»¸ã‚’åŸºæº–ã«å›è»¢)
             character.transform.rotation = Quaternion.Euler(0f, 120f, 0f);
 
             return character;

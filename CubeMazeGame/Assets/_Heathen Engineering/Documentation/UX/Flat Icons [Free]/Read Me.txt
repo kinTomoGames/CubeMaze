@@ -1,4 +1,4 @@
-v1.0
+﻿v1.0
 
 Community & Support available on Discord
 https://discord.gg/6X3xrRc

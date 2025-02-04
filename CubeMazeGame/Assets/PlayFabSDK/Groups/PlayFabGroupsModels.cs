@@ -1,4 +1,4 @@
-#if !DISABLE_PLAYFABENTITY_API
+﻿#if !DISABLE_PLAYFABENTITY_API
 using System;
 using System.Collections.Generic;
 using PlayFab.SharedModels;

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using Data;
 using UnityEngine;
 
@@ -43,7 +43,7 @@ namespace Menu
 
         public void Init(IMenuDetailDialogDelegate dialogDelegate, MenuType type, NotificationDataList notificationDataList)
         {
-            // ƒ_ƒCƒAƒƒOŠî”Õ‚Ì‰Šú‰»
+            // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°åŸºç›¤ã®åˆæœŸåŒ–
             this.Init(MenuString.GetMenuName(type), OnOkButton, OnCancelButton);
 
             this.dialogDelegate = dialogDelegate;
@@ -54,7 +54,7 @@ namespace Menu
         }
 
         /// <summary>
-        /// ƒƒjƒ…[Ú×‚Ìİ’è
+        /// ãƒ¡ãƒ‹ãƒ¥ãƒ¼è©³ç´°ã®è¨­å®š
         /// </summary>
         /// <param name="type"></param>
         private void SetMenuDitail(MenuType type)
@@ -126,35 +126,35 @@ namespace Menu
 
                 if (isFind)
                 {
-                    // Œ©‚Â‚©‚Á‚½ê‡
+                    // è¦‹ã¤ã‹ã£ãŸå ´åˆ
                     return;
                 }
             }
 
-            // ƒƒjƒ…[‚ÌPrefab‚ğæ“¾
+            // ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®Prefabã‚’å–å¾—
             var menuPrefab = MenuString.GetMenuDetailPrefab(menuDetailPrefabList, type);
 
             if (menuPrefab == null)
             {
-                // Prefab‚ğæ“¾‚Å‚«‚È‚©‚Á‚½ê‡A‰½‚à‚µ‚È‚¢
+                // Prefabã‚’å–å¾—ã§ããªã‹ã£ãŸå ´åˆã€ä½•ã‚‚ã—ãªã„
                 return;
             }
 
-            // ƒvƒŒƒnƒu‚ğƒCƒ“ƒXƒ^ƒ“ƒX‰»
+            // ãƒ—ãƒ¬ãƒãƒ–ã‚’ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹åŒ–
             GameObject content = Instantiate(menuPrefab, menuDetailTransform);
 
-            // ŠeƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Á
+            // å„ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ 
             switch (type)
             {
                 case MenuType.Notification:
                     var notificationArea = content.GetComponentInChildren<NotificationArea>();
-                    // ‚¨’m‚ç‚¹î•ñ‚Ì‰Šú‰»
+                    // ãŠçŸ¥ã‚‰ã›æƒ…å ±ã®åˆæœŸåŒ–
                     notificationArea.Init(notificationDataList);
                     break;
                 case MenuType.BgmSetting:
                     var ggmSettingArea = content.GetComponentInChildren<BgmSettingArea>();
 
-                    // BGMî•ñ‚Ì‰Šú‰»
+                    // BGMæƒ…å ±ã®åˆæœŸåŒ–
                     ggmSettingArea.Init(this, initIsPlayBgm);
                     break;
                 //case MenuType.Trophy:
@@ -162,7 +162,7 @@ namespace Menu
                 case MenuType.LicenseList:
                     var licenseListArea = content.GetComponentInChildren<LicenseListArea>();
 
-                    // ƒ‰ƒCƒZƒ“ƒX‚Ì‰Šú‰»
+                    // ãƒ©ã‚¤ã‚»ãƒ³ã‚¹ã®åˆæœŸåŒ–
                     licenseListArea.Init();
                     break;
                 case MenuType.PrivacyPolicy:
@@ -191,7 +191,7 @@ namespace Menu
         }
 
         /// <summary>
-        /// BGMÄ¶ƒgƒOƒ‹‚Ìó‘Ô•ÏXƒR[ƒ‹ƒoƒbƒN
+        /// BGMå†ç”Ÿãƒˆã‚°ãƒ«ã®çŠ¶æ…‹å¤‰æ›´ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="isPlayBgm"></param>
         public void OnValueChangedBgmPlayToggle(bool isPlayBgm)

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
@@ -10,7 +10,7 @@ using static UnityEngine.InputSystem.LowLevel.InputStateHistory;
 
 public class InternalData
 {
-    //ƒf[ƒ^‚ğ•Û‘¶‚·‚é‚ÌKEY
+    //ãƒ‡ãƒ¼ã‚¿ã‚’ä¿å­˜ã™ã‚‹æ™‚ã®KEY
     private static readonly string KEY_CUSTOM_ID_SAVE = "KEY_CUSTOM_ID_SAVE";
     private static readonly string KEY_PLAYFAB_ID_SAVE = "KEY_PLAYFAB_ID_SAVE";
     private static readonly string KEY_PLAYER_NAME_SAVE = "KEY_PLAYER_NAME_SAVE";
@@ -27,7 +27,7 @@ public class InternalData
     private static readonly string KEY_CLEAR_LEVEL_COUNT_SAVE = "KEY_{0}_{1}_CLEAR_LEVEL_COUNT_SAVE";
 
     /// <summary>
-    /// ƒJƒXƒ^ƒ€ID‚ğæ“¾
+    /// ã‚«ã‚¹ã‚¿ãƒ IDã‚’å–å¾—
     /// </summary>
     /// <returns></returns>
     public static string GetCustomId()
@@ -36,7 +36,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// ƒJƒXƒ^ƒ€ID‚ğ•Û‘¶
+    /// ã‚«ã‚¹ã‚¿ãƒ IDã‚’ä¿å­˜
     /// </summary>
     public static void SaveCustomID(string customId)
     {
@@ -44,7 +44,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// PlayFabID‚ğæ“¾‚·‚é
+    /// PlayFabIDã‚’å–å¾—ã™ã‚‹
     /// </summary>
     /// <returns></returns>
     public static string GetPlayFabId()
@@ -53,7 +53,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// PlayFabID‚ğ•Û‘¶
+    /// PlayFabIDã‚’ä¿å­˜
     /// </summary>
     /// <param name="playFabId"></param>
     public static void SavePlayFabId(string playFabId)
@@ -62,7 +62,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[–¼‚ğæ“¾
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åã‚’å–å¾—
     /// </summary>
     /// <returns></returns>
     public static string GetPlayerName()
@@ -71,7 +71,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[–¼‚ğ•Û‘¶
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åã‚’ä¿å­˜
     /// </summary>
     public static void SavePlayerName(string name)
     {
@@ -79,7 +79,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[ƒŒƒxƒ‹‚ğæ“¾
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒ¬ãƒ™ãƒ«ã‚’å–å¾—
     /// </summary>
     /// <returns></returns>
     public static int GetPlayerLevel()
@@ -88,7 +88,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[ƒŒƒxƒ‹‚ğ•Û‘¶
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒ¬ãƒ™ãƒ«ã‚’ä¿å­˜
     /// </summary>
     /// <param name="level"></param>
     public static void SavePlayerLevel(int level)
@@ -97,7 +97,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[ŒoŒ±’l‚ğæ“¾
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼çµŒé¨“å€¤ã‚’å–å¾—
     /// </summary>
     /// <returns></returns>
     public static int GetPlayerExp()
@@ -106,7 +106,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[ŒoŒ±’l‚ğ•Û‘¶
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼çµŒé¨“å€¤ã‚’ä¿å­˜
     /// </summary>
     /// <param name="level"></param>
     public static void SavePlayerExp(int level)
@@ -115,7 +115,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// g—pƒLƒƒƒ‰‚ğæ“¾
+    /// ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚’å–å¾—
     /// </summary>
     /// <returns></returns>
     public static string GetUseCharacterName()
@@ -124,7 +124,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// g—pƒLƒƒƒ‰‚ğ•Û‘¶
+    /// ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚’ä¿å­˜
     /// </summary>
     /// <param name="level"></param>
     public static void SaveUseCharacterName(string characterName)
@@ -133,7 +133,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// –À˜H‚ÌƒNƒŠƒAƒŒƒxƒ‹‚ğæ“¾
+    /// è¿·è·¯ã®ã‚¯ãƒªã‚¢ãƒ¬ãƒ™ãƒ«ã‚’å–å¾—
     /// </summary>
     /// <param name="terrain"></param>
     /// <returns></returns>
@@ -144,7 +144,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// –À˜H‚ÌƒNƒŠƒAƒŒƒxƒ‹‚ğ•Û‘¶
+    /// è¿·è·¯ã®ã‚¯ãƒªã‚¢ãƒ¬ãƒ™ãƒ«ã‚’ä¿å­˜
     /// </summary>
     /// <param name="terrain"></param>
     /// <param name="level"></param>
@@ -155,7 +155,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// ÅV‚ÌŠÔ‚ğæ“¾
+    /// æœ€æ–°ã®æ™‚é–“ã‚’å–å¾—
     /// </summary>
     /// <returns></returns>
     public static DateTime? GetNewTime()
@@ -166,7 +166,7 @@ public class InternalData
         {
             return null;
         }
-        // "."‚Å•ªŠ„
+        // "."ã§åˆ†å‰²
         string[] newTimes = newTime.Split('.');
 
         int year = int.Parse(newTimes[0]);
@@ -180,7 +180,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// ÅVŠÔ‚ğ•Û‘¶
+    /// æœ€æ–°æ™‚é–“ã‚’ä¿å­˜
     /// </summary>
     /// <param name="year"></param>
     /// <param name="month"></param>
@@ -195,7 +195,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// Œ»İ‚ÌƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğæ“¾
+    /// ç¾åœ¨ã®ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’å–å¾—
     /// </summary>
     /// <returns></returns>
     public static int GetNowSeasonStamina()
@@ -204,7 +204,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğ•Û‘¶
+    /// ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’ä¿å­˜
     /// </summary>
     /// <param name="stamina"></param>
     public static void SaveNowSeasonStamina(int stamina)
@@ -213,7 +213,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// Œ»İ‚ÌƒV[ƒYƒ“‚ğæ“¾
+    /// ç¾åœ¨ã®ã‚·ãƒ¼ã‚ºãƒ³ã‚’å–å¾—
     /// </summary>
     /// <returns></returns>
     public static int GetNowSeason()
@@ -222,7 +222,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// Œ»İ‚ÌƒV[ƒYƒ“‚ğ•Û‘¶
+    /// ç¾åœ¨ã®ã‚·ãƒ¼ã‚ºãƒ³ã‚’ä¿å­˜
     /// </summary>
     /// <param name="season"></param>
     public static void SaveNowSeason(int season)
@@ -231,7 +231,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// BGMÄ¶î•ñ‚ğæ“¾
+    /// BGMå†ç”Ÿæƒ…å ±ã‚’å–å¾—
     /// </summary>
     /// <returns></returns>
     public static bool GetIsBgmPlay()
@@ -241,7 +241,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// BGMÄ¶î•ñ‚ğ•Û‘¶
+    /// BGMå†ç”Ÿæƒ…å ±ã‚’ä¿å­˜
     /// </summary>
     /// <param name="isBgmPlay"></param>
     public static void SaveIsBgmPlay(bool isBgmPlay)
@@ -251,7 +251,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// AdMobƒoƒi[ID‚ğæ“¾
+    /// AdMobãƒãƒŠãƒ¼IDã‚’å–å¾—
     /// </summary>
     /// <returns></returns>
     public static string GetAdMobBannerId()
@@ -260,7 +260,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// AdMobƒoƒi[ID‚ğ•Û‘¶
+    /// AdMobãƒãƒŠãƒ¼IDã‚’ä¿å­˜
     /// </summary>
     /// <param name="bannerId"></param>
     public static void SaveAdMobBannerId(string bannerId)
@@ -269,7 +269,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// AdMobƒŠƒ[ƒhID‚ğæ“¾
+    /// AdMobãƒªãƒ¯ãƒ¼ãƒ‰IDã‚’å–å¾—
     /// </summary>
     /// <returns></returns>
     public static string GetAdMobRewardId()
@@ -278,7 +278,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// AdMobƒŠƒ[ƒhID‚ğ•Û‘¶
+    /// AdMobãƒªãƒ¯ãƒ¼ãƒ‰IDã‚’ä¿å­˜
     /// </summary>
     /// <param name="bannerId"></param>
     public static void SaveAdMobRewardId(string bannerId)
@@ -287,7 +287,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// –À˜H‚ÌƒNƒŠƒA”‚ğæ“¾
+    /// è¿·è·¯ã®ã‚¯ãƒªã‚¢æ•°ã‚’å–å¾—
     /// </summary>
     /// <param name="terrain"></param>
     /// <returns></returns>
@@ -298,7 +298,7 @@ public class InternalData
     }
 
     /// <summary>
-    /// –À˜H‚ÌƒNƒŠƒA”‚ğ•Û‘¶
+    /// è¿·è·¯ã®ã‚¯ãƒªã‚¢æ•°ã‚’ä¿å­˜
     /// </summary>
     /// <param name="terrain"></param>
     /// <param name="level"></param>

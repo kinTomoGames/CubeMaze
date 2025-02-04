@@ -1,4 +1,4 @@
-using Data;
+ï»¿using Data;
 using TMPro;
 using UnityEngine;
 
@@ -17,10 +17,10 @@ namespace Ranking
 
         public void Init(MazeRankingReward mazeRankingReward)
         {
-            // ‡ˆÊ‚Ìİ’è
-            rankingText.text = string.Format("{0}`{1}ˆÊ", mazeRankingReward.start_place.ToString(), mazeRankingReward.end_place.ToString());
+            // é †ä½ã®è¨­å®š
+            rankingText.text = string.Format("{0}ï½{1}ä½", mazeRankingReward.start_place.ToString(), mazeRankingReward.end_place.ToString());
 
-            // •ñVˆê——ƒRƒ“ƒeƒ“ƒc‚ğ’Ç‰Á
+            // å ±é…¬ä¸€è¦§ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’è¿½åŠ 
             foreach (var itemInfo in mazeRankingReward.item_info)
             {
                 AddScrollContent(itemInfo);
@@ -28,18 +28,18 @@ namespace Ranking
         }
 
         /// <summary>
-        /// ƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Áˆ—
+        /// ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ å‡¦ç†
         /// </summary>
         private void AddScrollContent(MazeRankingRewardItemInfo itemInfo)
         {
-            // ƒvƒŒƒnƒu‚ğƒCƒ“ƒXƒ^ƒ“ƒX‰»
+            // ãƒ—ãƒ¬ãƒãƒ–ã‚’ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹åŒ–
             GameObject content = Instantiate(rankingRewardListContentViewObject, rankingRewardListScrollContentTransform);
 
-            // •ñVƒAƒCƒeƒ€‚Ìİ’è
+            // å ±é…¬ã‚¢ã‚¤ãƒ†ãƒ ã®è¨­å®š
             var rankingRewardListContentView = content.GetComponentInChildren<RankingRewardListContentView>();
             if (rankingRewardListContentView != null)
             {
-                // ƒRƒ“ƒeƒ“ƒc‚ğ‰Šú‰»
+                // ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’åˆæœŸåŒ–
                 rankingRewardListContentView.Init(itemInfo);
             }
         }

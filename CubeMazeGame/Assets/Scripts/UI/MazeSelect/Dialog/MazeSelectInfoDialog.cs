@@ -1,4 +1,4 @@
-
+ï»¿
 
 using System.Collections.Generic;
 using Data;
@@ -48,8 +48,8 @@ namespace MazeSelect
 
         public void Init(IMazeSelectInfoDialogDelegate dialogDelegate, MazeTerrain terrain, string terrainText, int dataIndex, int fullScreenMaxCount, int inSeasonNumber, List<MazeRankingReward> mazeRankingRewards)
         {
-            // ƒ_ƒCƒAƒƒOŠî”Õ‚Ì‰Šú‰»
-            this.Init("–À˜H‘I‘ğ", OnOkButton, OnCancelButton);
+            // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°åŸºç›¤ã®åˆæœŸåŒ–
+            this.Init("è¿·è·¯é¸æŠ", OnOkButton, OnCancelButton);
 
             rankingButton.onClick.AddListener(OnRankingButton);
 
@@ -60,21 +60,21 @@ namespace MazeSelect
 
             this.terrainText.text = terrainText;
 
-            this.mapFullScreenMaxCountText.text = string.Format("ƒ}ƒbƒvŠg‘åãŒÀ‰ñ” {0}", fullScreenMaxCount.ToString());
+            this.mapFullScreenMaxCountText.text = string.Format("ãƒãƒƒãƒ—æ‹¡å¤§ä¸Šé™å›æ•° {0}", fullScreenMaxCount.ToString());
 
             string mazeIamgePath = string.Format("Texture/MazeImage/{0}/{0}_{1}", terrain.ToString(), mazeLevel);
 
             if (isSeason)
             {
-                // ƒV[ƒYƒ“‚Ìê‡
+                // ã‚·ãƒ¼ã‚ºãƒ³ã®å ´åˆ
                 mazeLevelTextArea.SetActive(false);
                 seasonStaminaConsumingTextArea.SetActive(true);
-                // ƒV[ƒYƒ“’†‚Ì–À˜H‚Ìê‡AÁ”ï”‚ğ1‚Æ‚·‚é
+                // ã‚·ãƒ¼ã‚ºãƒ³ä¸­ã®è¿·è·¯ã®å ´åˆã€æ¶ˆè²»æ•°ã‚’1ã¨ã™ã‚‹
                 seasonStaminaConsumingText.text = inSeasonNumber == mazeLevel ? "1" : "0";
             }
             else
             {
-                // ƒV[ƒYƒ“ˆÈŠO‚Ìê‡
+                // ã‚·ãƒ¼ã‚ºãƒ³ä»¥å¤–ã®å ´åˆ
                 mazeLevelTextArea.SetActive(true);
                 seasonStaminaConsumingTextArea.SetActive(false);
                 this.levelText.text = string.Format("Lv. {0}", mazeLevel.ToString());
@@ -98,7 +98,7 @@ namespace MazeSelect
         }
 
         /// <summary>
-        /// OKƒ{ƒ^ƒ“‰Ÿ‰º
+        /// OKãƒœã‚¿ãƒ³æŠ¼ä¸‹æ™‚
         /// </summary>
         private void OnOkButton()
         {
@@ -106,7 +106,7 @@ namespace MazeSelect
         }
 
         /// <summary>
-        /// ƒLƒƒƒ“ƒZƒ‹ƒ{ƒ^ƒ“‰Ÿ‰º
+        /// ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒœã‚¿ãƒ³æŠ¼ä¸‹æ™‚
         /// </summary>
         private void OnCancelButton()
         {

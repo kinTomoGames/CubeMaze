@@ -1,4 +1,4 @@
-using Firebase.Extensions;
+ï»¿using Firebase.Extensions;
 using UnityEngine;
 using Firebase;
 
@@ -8,18 +8,18 @@ public class FirebaseInitializer
     [RuntimeInitializeOnLoadMethod]
     static void Initialize()
     {
-        Debug.Log("“ü‚Á‚½‚æ1");
+        Debug.Log("å…¥ã£ãŸã‚ˆ1");
         FirebaseApp.CheckAndFixDependenciesAsync().ContinueWithOnMainThread(task => {
-            Debug.Log("“ü‚Á‚½‚æ2");
+            Debug.Log("å…¥ã£ãŸã‚ˆ2");
             var dependencyStatus = task.Result;
             if (dependencyStatus == DependencyStatus.Available)
             {
-                Debug.Log("“ü‚Á‚½‚æ3");
+                Debug.Log("å…¥ã£ãŸã‚ˆ3");
                 FirebaseApp app = FirebaseApp.DefaultInstance;
             }
             else
             {
-                Debug.Log("“ü‚Á‚½‚æ3");
+                Debug.Log("å…¥ã£ãŸã‚ˆ3");
                 Debug.LogError(System.String.Format(
                   "Could not resolve all Firebase dependencies: {0}", dependencyStatus));
             }

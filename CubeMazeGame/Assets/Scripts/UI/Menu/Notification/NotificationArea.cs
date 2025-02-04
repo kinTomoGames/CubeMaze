@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using Data;
 using TMPro;
 using UnityEngine;
@@ -30,19 +30,19 @@ namespace Menu
 
         public void Init(NotificationDataList notificationDataList)
         {
-            // ‚¨’m‚ç‚¹ƒŠƒXƒg‚ğ•\¦
+            // ãŠçŸ¥ã‚‰ã›ãƒªã‚¹ãƒˆã‚’è¡¨ç¤º
             UpdateNotificationBody(true);
 
             if (notificationContentViewList != null)
             {
-                // ƒŠƒXƒg‚ªŠù‚É‚ ‚éê‡‚Í‰½‚à‚µ‚È‚¢
+                // ãƒªã‚¹ãƒˆãŒæ—¢ã«ã‚ã‚‹å ´åˆã¯ä½•ã‚‚ã—ãªã„
                 return;
             }
 
             notificationContentViewList = new List<GameObject> ();
             backButton.onClick.AddListener(OnBackButton);
 
-            // ƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Á
+            // ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ 
             foreach (var notificationData in notificationDataList.NotificationData)
             {
                 AddScrollContent(notificationData);
@@ -50,29 +50,29 @@ namespace Menu
         }
 
         /// <summary>
-        /// ‚¨’m‚ç‚¹“à—e‚ÌXV
+        /// ãŠçŸ¥ã‚‰ã›å†…å®¹ã®æ›´æ–°
         /// </summary>
         /// <param name="isActive"></param>
         public void UpdateNotificationBody(bool isActive)
         {
-            // ‚¨’m‚ç‚¹“à—e‚ÌXV
+            // ãŠçŸ¥ã‚‰ã›å†…å®¹ã®æ›´æ–°
             notificationScrollView.SetActive(isActive);
             notificationMessageArea.SetActive(!isActive);
         }
 
         /// <summary>
-        /// ƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Á
+        /// ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ 
         /// </summary>
         private void AddScrollContent(NotificationData notificationData)
         {
-            // ƒvƒŒƒnƒu‚ğƒCƒ“ƒXƒ^ƒ“ƒX‰»
+            // ãƒ—ãƒ¬ãƒãƒ–ã‚’ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹åŒ–
             GameObject content = Instantiate(notificationContentViewObject, notificationScrollContentTransform);
 
-            // ƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Á
+            // ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ 
             var notificationContentView = content.GetComponentInChildren<NotificationContentView>();
             if (notificationContentView != null)
             {
-                // ƒRƒ“ƒeƒ“ƒc‚ğ‰Šú‰»
+                // ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’åˆæœŸåŒ–
                 notificationContentView.Init(notificationData, this);
             }
 
@@ -80,20 +80,20 @@ namespace Menu
         }
 
         /// <summary>
-        /// ‚¨’m‚ç‚¹‚ğƒNƒŠƒbƒN‚µ‚½‚Æ‚«‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// ãŠçŸ¥ã‚‰ã›ã‚’ã‚¯ãƒªãƒƒã‚¯ã—ãŸã¨ãã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="notificationData"></param>
         public void OnClickNotification(NotificationData notificationData)
         {
             messageText.text = notificationData.message;
 
-            // ‚¨’m‚ç‚¹“à—e‚ÌXV
+            // ãŠçŸ¥ã‚‰ã›å†…å®¹ã®æ›´æ–°
             UpdateNotificationBody(false);
         }
 
         public void OnBackButton()
         {
-            // ‚¨’m‚ç‚¹“à—e‚ÌXV
+            // ãŠçŸ¥ã‚‰ã›å†…å®¹ã®æ›´æ–°
             UpdateNotificationBody(true);
         }
     }

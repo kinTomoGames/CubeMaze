@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using Api;
 using Data;
@@ -17,17 +17,17 @@ namespace Result
             {
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     callback.Invoke(false, defaultTime);
                     return;
                 }
                 if (myRanking < 0)
                 {
-                    // ƒ‰ƒ“ƒLƒ“ƒOŒ—ŠO‚Ìê‡
+                    // ãƒ©ãƒ³ã‚­ãƒ³ã‚°åœå¤–ã®å ´åˆ
                     callback.Invoke(true, defaultTime);
                     return;
                 }
-                // ƒXƒRƒA‚É-1‚ğŠ|‚¯‚ÄŒ³‚Ìƒ^ƒCƒ€‚Ì’l‚É•ÏX
+                // ã‚¹ã‚³ã‚¢ã«-1ã‚’æ›ã‘ã¦å…ƒã®ã‚¿ã‚¤ãƒ ã®å€¤ã«å¤‰æ›´
                 string timeString = (score * (-1)).ToString();
 
                 var timeList = SplitStringFromEnd(timeString, 2);
@@ -35,17 +35,17 @@ namespace Result
                 string clearTimeText = FormatTimeString(timeList);
                 Debug.Log(clearTimeText);
 
-                // ©•ª‚Ìƒ‰ƒ“ƒLƒ“ƒO‚ğ•Ô‹p‚·‚é
+                // è‡ªåˆ†ã®ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’è¿”å´ã™ã‚‹
                 callback.Invoke(true, clearTimeText);
             });
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒO‚ğXV‚·‚é
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’æ›´æ–°ã™ã‚‹
         /// </summary>
         public void UpdateRanking(Action<bool> callback)
         {
-            // ƒ‰ƒ“ƒLƒ“ƒOXVAPIƒŠƒNƒGƒXƒg
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°æ›´æ–°APIãƒªã‚¯ã‚¨ã‚¹ãƒˆ
             RankingApiClient.UpdateRanking(GetMazeTerrain(), GetMazeLevel(), GetTimerMinutes(), GetTimerSeconds(), GetTimerMilliseconds(), (isSuccess) =>
             {
                 Debug.Log("Complete UpdateRanking IsSuccess:" + isSuccess);
@@ -54,23 +54,23 @@ namespace Result
         }
 
         /// <summary>
-        /// ƒŠƒUƒ‹ƒg‚©‚çî•ñ‚ğXV‚·‚é
+        /// ãƒªã‚¶ãƒ«ãƒˆã‹ã‚‰æƒ…å ±ã‚’æ›´æ–°ã™ã‚‹
         /// </summary>
         public void UpdateResult(Action<bool, int, int, int> callback)
         {
-            // Œ»İ‚Ìƒ†[ƒU[ƒŒƒxƒ‹
+            // ç¾åœ¨ã®ãƒ¦ãƒ¼ã‚¶ãƒ¼ãƒ¬ãƒ™ãƒ«
             var currentLevel = InternalData.GetPlayerLevel();
 
-            // ƒ†[ƒU[ƒŒƒxƒ‹‚©‚çƒŒƒxƒ‹–ˆ‚ÌÅ‘åŒoŒ±’l”‚ğæ“¾‚·‚é
+            // ãƒ¦ãƒ¼ã‚¶ãƒ¼ãƒ¬ãƒ™ãƒ«ã‹ã‚‰ãƒ¬ãƒ™ãƒ«æ¯ã®æœ€å¤§çµŒé¨“å€¤æ•°ã‚’å–å¾—ã™ã‚‹
             var maxExp = MasterDataManager.instance.GetMaxExpForLevel(currentLevel);
 
-            // Œ»İ‚ÌŒoŒ±’l
+            // ç¾åœ¨ã®çµŒé¨“å€¤
             var currentExp = InternalData.GetPlayerExp();
 
-            // –À˜H‚ÌŠl“¾ŒoŒ±’l
+            // è¿·è·¯ã®ç²å¾—çµŒé¨“å€¤
             var mazeExp = GetMazeExp();
 
-            // ŒoŒ±’l‚Ì‡Œv
+            // çµŒé¨“å€¤ã®åˆè¨ˆ
             var plusExp = currentExp + mazeExp;
 
             int updateExp = 0;
@@ -78,17 +78,17 @@ namespace Result
             bool isUpdateLevel = maxExp <= plusExp;
             if (isUpdateLevel)
             {
-                // Å‘å’l‚ğ’´‚¦‚Ä‚¢‚éê‡ƒŒƒxƒ‹ƒAƒbƒv
+                // æœ€å¤§å€¤ã‚’è¶…ãˆã¦ã„ã‚‹å ´åˆãƒ¬ãƒ™ãƒ«ã‚¢ãƒƒãƒ—
                 updateExp = plusExp - maxExp;
                 updateLevel = currentLevel + 1;
 
-                // ƒ†[ƒU[ƒŒƒxƒ‹‚©‚çƒŒƒxƒ‹–ˆ‚ÌÅ‘åŒoŒ±’l”‚ğæ“¾‚·‚é
+                // ãƒ¦ãƒ¼ã‚¶ãƒ¼ãƒ¬ãƒ™ãƒ«ã‹ã‚‰ãƒ¬ãƒ™ãƒ«æ¯ã®æœ€å¤§çµŒé¨“å€¤æ•°ã‚’å–å¾—ã™ã‚‹
                 var nextMaxExp = MasterDataManager.instance.GetMaxExpForLevel(updateLevel);
 
                 var isUpdateLevelNext = nextMaxExp <= updateExp;
 
                 var sumNextMaxExp = nextMaxExp;
-                // ‚³‚ç‚ÉÅ‘å’l‚ğ’´‚¦‚Ä‚¢‚éê‡ƒŒƒxƒ‹ƒAƒbƒv
+                // ã•ã‚‰ã«æœ€å¤§å€¤ã‚’è¶…ãˆã¦ã„ã‚‹å ´åˆãƒ¬ãƒ™ãƒ«ã‚¢ãƒƒãƒ—
                 while (isUpdateLevelNext)
                 {
                     updateExp = updateExp - (nextMaxExp);
@@ -101,7 +101,7 @@ namespace Result
             }
             else
             {
-                // Å‘å’l‚ğ’´‚¦‚Ä‚¢‚È‚¢ê‡
+                // æœ€å¤§å€¤ã‚’è¶…ãˆã¦ã„ãªã„å ´åˆ
                 updateExp = plusExp;
                 updateLevel = currentLevel;
             }
@@ -114,26 +114,26 @@ namespace Result
             int maxClearLevel = InternalData.GetMazeClearLevel(mazeTerrain);
 
             string clearLevelCountKey = string.Format("{0}_{1}_ClearLevelCount", mazeTerrain.ToString(), clearLevel);
-            // ƒNƒŠƒA‰ñ”‚ğƒCƒ“ƒNƒŠƒƒ“ƒg‚·‚é
+            // ã‚¯ãƒªã‚¢å›æ•°ã‚’ã‚¤ãƒ³ã‚¯ãƒªãƒ¡ãƒ³ãƒˆã™ã‚‹
             int clearLevelCount = InternalData.GetMazeLevelClearCount(mazeTerrain, clearLevel) + 1;
 
             bool isMaxClearLevel = clearLevel > maxClearLevel;
 
-            // ƒŠƒUƒ‹ƒg‚©‚çî•ñ‚ğXV‚·‚é
+            // ãƒªã‚¶ãƒ«ãƒˆã‹ã‚‰æƒ…å ±ã‚’æ›´æ–°ã™ã‚‹
             ResultApiClient.UpdateResult(updateExp, updateLevel, isUpdateLevel, clearLevelKey, clearLevel, clearLevelCountKey, clearLevelCount, isMaxClearLevel, isSuccess =>
             {
                 Debug.Log("Complete UpdateExp isSuccess:" + isSuccess);
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     callback.Invoke(isSuccess, updateLevel, updateExp, mazeExp);
                     return;
                 }
 
-                // XVŒã‚ÌƒŒƒxƒ‹‚ÆŒoŒ±’l‚ÌƒAƒvƒŠ“àƒf[ƒ^‚ğXV‚µ‚Ä‚¨‚­
+                // æ›´æ–°å¾Œã®ãƒ¬ãƒ™ãƒ«ã¨çµŒé¨“å€¤ã®ã‚¢ãƒ—ãƒªå†…ãƒ‡ãƒ¼ã‚¿ã‚’æ›´æ–°ã—ã¦ãŠã
                 InternalData.SavePlayerLevel(updateLevel);
                 InternalData.SavePlayerExp(updateExp);
-                // ƒNƒŠƒA‰ñ”‚ÌXV
+                // ã‚¯ãƒªã‚¢å›æ•°ã®æ›´æ–°
                 InternalData.SaveMazeLevelClearCount(mazeTerrain, clearLevel, clearLevelCount);
                 if (isMaxClearLevel)
                 {
@@ -146,12 +146,12 @@ namespace Result
 
         public GameObject InstantiateUseCharacter()
         {
-            // PlayerƒvƒŒƒnƒu‚ğGameObjectŒ^‚Åæ“¾
+            // Playerãƒ—ãƒ¬ãƒãƒ–ã‚’GameObjectå‹ã§å–å¾—
             GameObject obj = (GameObject)Resources.Load("Player/OutGame/Player_" + InternalData.GetUseCharacterName());
-            // PlayerƒvƒŒƒnƒu‚ğŒ³‚ÉAƒCƒ“ƒXƒ^ƒ“ƒX‚ğ¶¬A
+            // Playerãƒ—ãƒ¬ãƒãƒ–ã‚’å…ƒã«ã€ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’ç”Ÿæˆã€
             var character = Instantiate(obj, new Vector3(2f, 0.7f, 0f), Quaternion.identity);
 
-            // character‚ÌŠp“x‚ğ‰E‚É-120“x‚Éİ’è (Y²‚ğŠî€‚É‰ñ“])
+            // characterã®è§’åº¦ã‚’å³ã«-120åº¦ã«è¨­å®š (Yè»¸ã‚’åŸºæº–ã«å›è»¢)
             character.transform.rotation = Quaternion.Euler(0f, -120f, 0f);
 
             return character;
@@ -162,7 +162,7 @@ namespace Result
             List<string> chunks = new List<string>();
             for (int i = input.Length; i > 0; i -= chunkSize)
             {
-                int startIndex = Mathf.Max(0, i - chunkSize); // ”ÍˆÍ‚ğ’´‚¦‚È‚¢‚æ‚¤‚É’²®
+                int startIndex = Mathf.Max(0, i - chunkSize); // ç¯„å›²ã‚’è¶…ãˆãªã„ã‚ˆã†ã«èª¿æ•´
                 chunks.Add(input.Substring(startIndex, i - startIndex));
             }
             return chunks;
@@ -170,12 +170,12 @@ namespace Result
 
         private string FormatTimeString(List<string> chunks)
         {
-            // •K—v‚È’l‚ğ‰Šú‰»
-            string milliseconds = chunks[0]; // ÅŒã‚Ì—v‘f‚ªƒ~ƒŠ•b
-            string seconds = chunks.Count > 1 ? chunks[1] : "00"; // •b
-            string minutes = chunks.Count > 2 ? chunks[2] : "0"; // •ª
+            // å¿…è¦ãªå€¤ã‚’åˆæœŸåŒ–
+            string milliseconds = chunks[0]; // æœ€å¾Œã®è¦ç´ ãŒãƒŸãƒªç§’
+            string seconds = chunks.Count > 1 ? chunks[1] : "00"; // ç§’
+            string minutes = chunks.Count > 2 ? chunks[2] : "0"; // åˆ†
 
-            // ƒtƒH[ƒ}ƒbƒg‚³‚ê‚½•¶š—ñ‚ğ¶¬
+            // ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã•ã‚ŒãŸæ–‡å­—åˆ—ã‚’ç”Ÿæˆ
             return string.Format("{0}:{1:D2}.{2:D2}", int.Parse(minutes), int.Parse(seconds), int.Parse(milliseconds));
         }
 
@@ -225,7 +225,7 @@ namespace Result
         }
 
         /// <summary>
-        /// ƒ^ƒCƒ}[ƒeƒLƒXƒg‚ğƒtƒH[ƒ}ƒbƒg‚µ‚Ä•Ô‹p
+        /// ã‚¿ã‚¤ãƒãƒ¼ãƒ†ã‚­ã‚¹ãƒˆã‚’ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã—ã¦è¿”å´
         /// </summary>
         /// <returns></returns>
         public string GetTimerText()
@@ -234,7 +234,7 @@ namespace Result
         }
 
         /// <summary>
-        /// –À˜H‚Ì–¼‘O‚ğæ“¾‚·‚é
+        /// è¿·è·¯ã®åå‰ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         /// <returns></returns>
         public string GetMazeName()
@@ -243,16 +243,16 @@ namespace Result
         }
 
         /// <summary>
-        /// ƒ^ƒCƒ€”äŠr‚ğs‚¢ANew Record‚Ìê‡trueB
+        /// ã‚¿ã‚¤ãƒ æ¯”è¼ƒã‚’è¡Œã„ã€New Recordã®å ´åˆtrueã€‚
         /// </summary>
-        /// <param name="time1">”äŠr‘ÎÛ‚Ìƒ^ƒCƒ€•¶š—ñ (•ª:•b.ƒ~ƒŠ•b)</param>
-        /// <param name="time2">”äŠr‘ÎÛ‚Ìƒ^ƒCƒ€•¶š—ñ (•ª:•b.ƒ~ƒŠ•b)</param>
-        /// <returns>clearTime‚ª‘‚¯‚ê‚ÎtrueA’x‚¯‚ê‚Îfalse</returns>
+        /// <param name="time1">æ¯”è¼ƒå¯¾è±¡ã®ã‚¿ã‚¤ãƒ æ–‡å­—åˆ— (åˆ†:ç§’.ãƒŸãƒªç§’)</param>
+        /// <param name="time2">æ¯”è¼ƒå¯¾è±¡ã®ã‚¿ã‚¤ãƒ æ–‡å­—åˆ— (åˆ†:ç§’.ãƒŸãƒªç§’)</param>
+        /// <returns>clearTimeãŒæ—©ã‘ã‚Œã°trueã€é…ã‘ã‚Œã°false</returns>
         public bool IsNewRecord(string clearTime, string bestTime)
         {
             if (bestTime == defaultTime)
             {
-                // ƒxƒXƒgƒ^ƒCƒ€‚ª‚Ü‚¾‚È‚¢ê‡A–â“š–³—p‚Åtrue
+                // ãƒ™ã‚¹ãƒˆã‚¿ã‚¤ãƒ ãŒã¾ã ãªã„å ´åˆã€å•ç­”ç„¡ç”¨ã§true
                 return true;
             }
 
@@ -263,23 +263,23 @@ namespace Result
         }
 
         /// <summary>
-        /// ƒ^ƒCƒ€•¶š—ñ (•ª:•b.ƒ~ƒŠ•b) ‚ğ•b”‚É•ÏŠ·‚·‚éB
+        /// ã‚¿ã‚¤ãƒ æ–‡å­—åˆ— (åˆ†:ç§’.ãƒŸãƒªç§’) ã‚’ç§’æ•°ã«å¤‰æ›ã™ã‚‹ã€‚
         /// </summary>
-        /// <param name="time">ƒ^ƒCƒ€•¶š—ñ (•ª:•b.ƒ~ƒŠ•b)</param>
-        /// <returns>•b”‚É•ÏŠ·‚µ‚½’l</returns>
+        /// <param name="time">ã‚¿ã‚¤ãƒ æ–‡å­—åˆ— (åˆ†:ç§’.ãƒŸãƒªç§’)</param>
+        /// <returns>ç§’æ•°ã«å¤‰æ›ã—ãŸå€¤</returns>
         private float ConvertTimeToSeconds(string time)
         {
-            string[] parts = time.Split(':'); // •ª‚Æ•b‚É•ªŠ„
+            string[] parts = time.Split(':'); // åˆ†ã¨ç§’ã«åˆ†å‰²
             if (parts.Length != 2) throw new FormatException($"Invalid time format: {time}");
 
             int minutes = int.Parse(parts[0]);
-            string[] secondParts = parts[1].Split('.'); // •b‚Æƒ~ƒŠ•b‚É•ªŠ„
+            string[] secondParts = parts[1].Split('.'); // ç§’ã¨ãƒŸãƒªç§’ã«åˆ†å‰²
             if (secondParts.Length != 2) throw new FormatException($"Invalid time format: {time}");
 
             int seconds = int.Parse(secondParts[0]);
             int milliseconds = int.Parse(secondParts[1]);
 
-            // •ª‚ğ•b‚É•ÏŠ·‚µ‚Ä‘«‚µ‡‚í‚¹‚é
+            // åˆ†ã‚’ç§’ã«å¤‰æ›ã—ã¦è¶³ã—åˆã‚ã›ã‚‹
             return minutes * 60 + seconds + milliseconds / 100f;
         }
     }

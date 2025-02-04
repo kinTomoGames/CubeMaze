@@ -1,4 +1,4 @@
-#if UNITY_WSA && UNITY_WP8
+﻿#if UNITY_WSA && UNITY_WP8
 #define NETFX_CORE
 #endif
 

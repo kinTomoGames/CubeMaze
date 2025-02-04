@@ -1,4 +1,4 @@
-using TMPro;
+ï»¿using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -20,8 +20,8 @@ namespace Title
 
         public void Init(IAccountCreateDialog loginDialogDelegate)
         {
-            // ƒ_ƒCƒAƒƒOŠî”Õ‚Ì‰Šú‰»
-            this.Init("ƒAƒJƒEƒ“ƒgì¬", OnLoginButton, OnCancelButton);
+            // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°åŸºç›¤ã®åˆæœŸåŒ–
+            this.Init("ã‚¢ã‚«ã‚¦ãƒ³ãƒˆä½œæˆ", OnLoginButton, OnCancelButton);
 
             this.accountCreateDialogDelegate = loginDialogDelegate;
         }
@@ -31,7 +31,7 @@ namespace Title
             var name = nameInputField.text;
             if (string.IsNullOrEmpty(name))
             {
-                // –¼‘O‚ª“ü—Í‚³‚ê‚Ä‚¢‚È‚¢ê‡AƒGƒ‰[ƒƒbƒZ[ƒW•\¦
+                // åå‰ãŒå…¥åŠ›ã•ã‚Œã¦ã„ãªã„å ´åˆã€ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸è¡¨ç¤º
                 errorMessage.SetActive(true);
                 return;
             }
@@ -40,7 +40,7 @@ namespace Title
         }
 
         /// <summary>
-        /// ƒLƒƒƒ“ƒZƒ‹ƒ{ƒ^ƒ“‚Íg—p‚µ‚È‚¢‚Ì‚Å‰½‚à‚µ‚È‚¢
+        /// ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒœã‚¿ãƒ³ã¯ä½¿ç”¨ã—ãªã„ã®ã§ä½•ã‚‚ã—ãªã„
         /// </summary>
         private void OnCancelButton() { }
     }

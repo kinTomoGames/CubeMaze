@@ -1,4 +1,4 @@
-namespace PlayFab.PfEditor.Json
+﻿namespace PlayFab.PfEditor.Json
 {
     public interface ISerializer
     {

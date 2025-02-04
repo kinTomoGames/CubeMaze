@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.EventSystems;
 
 public interface ILongButton
@@ -7,19 +7,19 @@ public interface ILongButton
 }
 
 /// <summary>
-/// ƒƒ“ƒOƒNƒŠƒbƒN—pƒ{ƒ^ƒ“ƒRƒ“ƒ|[ƒlƒ“ƒg
+/// ãƒ­ãƒ³ã‚°ã‚¯ãƒªãƒƒã‚¯ç”¨ãƒœã‚¿ãƒ³ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 /// </summary>
 public class LongButtonComponent : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    // ƒCƒ“ƒ^[ƒtƒF[ƒX‚ğ•Ô‹p‚·‚éƒQ[ƒ€ƒIƒuƒWƒFƒNƒg
+    // ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’è¿”å´ã™ã‚‹ã‚²ãƒ¼ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
     [SerializeField]
     private GameObject gameObject = default;
 
-    // ƒƒ“ƒOƒ{ƒ^ƒ“—pƒCƒ“ƒ^[ƒtƒF[ƒX
+    // ãƒ­ãƒ³ã‚°ãƒœã‚¿ãƒ³ç”¨ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
     private ILongButton longButtonInterface;
 
     /// <summary>
-    /// GameObject‚ğİ’è‚·‚é(UnityEditor‚©‚ç‚Å‚àİ’è‰Â”\)
+    /// GameObjectã‚’è¨­å®šã™ã‚‹(UnityEditorã‹ã‚‰ã§ã‚‚è¨­å®šå¯èƒ½)
     /// </summary>
     /// <param name="go"></param>
     public void SetGameObject(GameObject go)

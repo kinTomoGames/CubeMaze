@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using AnimationHander;
 using API;
 using Data;
@@ -10,7 +10,7 @@ using UnityEngine.UI;
 
 namespace ChangeCharacter
 {
-    // ChangeCharacterView‚©‚çChangeCharacterPresenter‚ÉˆË—Š‚·‚éˆ—‚ÌƒCƒ“ƒ^[ƒtƒF[ƒX
+    // ChangeCharacterViewã‹ã‚‰ChangeCharacterPresenterã«ä¾é ¼ã™ã‚‹å‡¦ç†ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
     public interface IChangeCharacterEventDelegate
     {
         public void LoadScene(string sceneName);
@@ -23,9 +23,9 @@ namespace ChangeCharacter
 
     public abstract class ChangeCharacterPresenterView : MonoBehaviour
     {
-        // ChangeCharacterView‚Ì‰Šú‰»—p’ŠÛƒƒ\ƒbƒh
+        // ChangeCharacterViewã®åˆæœŸåŒ–ç”¨æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void Init();
-        // ChangeCharacterView‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğˆøŒp‚¬‚·‚é’ŠÛƒƒ\ƒbƒh
+        // ChangeCharacterViewã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’å¼•ç¶™ãã™ã‚‹æŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰
         public abstract void SetEventDelegate(IChangeCharacterEventDelegate eventDelegate);
     }
 
@@ -71,7 +71,7 @@ namespace ChangeCharacter
 
         private List<CharacterContentView> characterContentViewList = default;
 
-        // •Û‘¶‚µ‚Ä‚¢‚éŒ»İg—p’†‚ÌƒLƒƒƒ‰ƒNƒ^[–¼
+        // ä¿å­˜ã—ã¦ã„ã‚‹ç¾åœ¨ä½¿ç”¨ä¸­ã®ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼å
         private string saveUseCharacterName = null;
 
         private CharacterData selectingCharacterData = null;
@@ -79,136 +79,136 @@ namespace ChangeCharacter
         void Start()
         {
             errorDialogBackground.SetActive(false);
-            // ƒ[ƒh‰æ–Ê‚Ì•\¦
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®è¡¨ç¤º
             loadingView.SetActive(true);
 
-            // HomeView‚Ì‰Šú‰»
+            // HomeViewã®åˆæœŸåŒ–
             view.Init();
-            // HomeView‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğ“n‚·
+            // HomeViewã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’æ¸¡ã™
             view.SetEventDelegate(this);
-            // HeaderPresenter‚ÉƒCƒ“ƒ^[ƒtƒF[ƒX‚ğ“n‚·
+            // HeaderPresenterã«ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’æ¸¡ã™
             headerPresenter.SetHeaderProcessDelegate(this);
 
             overViewAnimationHander.SetHandler(this);
 
-            // g—p‚µ‚Ä‚¢‚éƒLƒƒƒ‰ƒNƒ^[‚ğæ“¾‚·‚é
+            // ä½¿ç”¨ã—ã¦ã„ã‚‹ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’å–å¾—ã™ã‚‹
             saveUseCharacterName = InternalData.GetUseCharacterName();
-            // g—p‚µ‚Ä‚¢‚éƒLƒƒƒ‰ƒNƒ^[‚ğ¶¬‚·‚é
+            // ä½¿ç”¨ã—ã¦ã„ã‚‹ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’ç”Ÿæˆã™ã‚‹
             useCharacter = model.InstantiateUseCharacter(saveUseCharacterName);
 
-            // OverView’†‚Íg—pƒLƒƒƒ‰ƒNƒ^[‚ğ‰B‚·
+            // OverViewä¸­ã¯ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’éš ã™
             useCharacter.SetActive(false);
 
-            // ‘I‘ğOKƒ{ƒ^ƒ“‚Ì‰Ÿ‰ºƒR[ƒ‹ƒoƒbƒNİ’è
+            // é¸æŠOKãƒœã‚¿ãƒ³ã®æŠ¼ä¸‹ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯è¨­å®š
             selectOkButton.onClick.AddListener(OnClickSelectOkButton);
-            // Å‰‚Í•ÏX‚È‚¢‚Ì‚Åƒ{ƒ^ƒ“‚ğ”ñŠˆ«‰»
+            // æœ€åˆã¯å¤‰æ›´ãªã„ã®ã§ãƒœã‚¿ãƒ³ã‚’éæ´»æ€§åŒ–
             selectOkButton.interactable = false;
 
-            // ƒLƒƒƒ‰ƒNƒ^[ƒŠƒXƒg‚ğ•\¦‚·‚éˆ—ƒvƒƒZƒX
+            // ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ãƒªã‚¹ãƒˆã‚’è¡¨ç¤ºã™ã‚‹å‡¦ç†ãƒ—ãƒ­ã‚»ã‚¹
             ShowCharacterListProcess();
         }
 
         /// <summary>
-        /// ƒLƒƒƒ‰ƒNƒ^[ƒŠƒXƒg‚ğ•\¦‚·‚éˆ—ƒvƒƒZƒX
+        /// ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ãƒªã‚¹ãƒˆã‚’è¡¨ç¤ºã™ã‚‹å‡¦ç†ãƒ—ãƒ­ã‚»ã‚¹
         /// </summary>
         private void ShowCharacterListProcess()
         {
-            // ƒŠƒXƒg‚ğ‰Šú‰»‚µ‚Ä‚¨‚­
+            // ãƒªã‚¹ãƒˆã‚’åˆæœŸåŒ–ã—ã¦ãŠã
             characterContentViewList = new List<CharacterContentView>();
 
-            // ƒLƒƒƒ‰ƒNƒ^[ƒŠƒXƒg‚ğæ“¾‚·‚é
+            // ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ãƒªã‚¹ãƒˆã‚’å–å¾—ã™ã‚‹
             model.GetCharacterDataList((isSuccess, characterDataList) =>
             {
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     ShowErrorDialog();
                     return;
                 }
-                // ¬Œ÷
+                // æˆåŠŸæ™‚
                 foreach (var characterData in characterDataList)
                 {
-                    // ƒXƒNƒ[ƒ‹‚ÌƒRƒ“ƒeƒ“ƒc‚ğ’Ç‰Á‚·‚é
+                    // ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã®ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’è¿½åŠ ã™ã‚‹
                     AddScrollContentView(characterData);
                 }
 
-                // ƒ[ƒh‰æ–Ê‚ğI—¹‚·‚é
+                // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’çµ‚äº†ã™ã‚‹
                 FinishLoadingView();
             });
         }
 
         /// <summary>
-        /// ƒRƒ“ƒeƒ“ƒc‚Ì’Ç‰Áˆ—
+        /// ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®è¿½åŠ å‡¦ç†
         /// </summary>
         private void AddScrollContentView(CharacterData characterData)
         {
-            // ƒvƒŒƒnƒu‚ğƒCƒ“ƒXƒ^ƒ“ƒX‰»
+            // ãƒ—ãƒ¬ãƒãƒ–ã‚’ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹åŒ–
             GameObject content = Instantiate(characterContentViewObject, characterScrollContentTransform);
 
-            // ƒAƒCƒeƒ€‚Ì–¼‘O‚ğİ’è (UI‚Ìê‡‚ÍƒeƒLƒXƒg‚È‚Ç‚Ì•ÏX)
+            // ã‚¢ã‚¤ãƒ†ãƒ ã®åå‰ã‚’è¨­å®š (UIã®å ´åˆã¯ãƒ†ã‚­ã‚¹ãƒˆãªã©ã®å¤‰æ›´)
             var characterContentView = content.GetComponentInChildren<CharacterContentView>();
             if (characterContentView != null)
             {
-                // ƒRƒ“ƒeƒ“ƒc‚ğ‰Šú‰»
+                // ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’åˆæœŸåŒ–
                 characterContentView.Init(this, characterData);
 
-                // ƒŠƒXƒg‚É’Ç‰Á‚µ‚Ä‚¨‚­
+                // ãƒªã‚¹ãƒˆã«è¿½åŠ ã—ã¦ãŠã
                 characterContentViewList.Add(characterContentView);
             }
         }
 
         /// <summary>
-        /// ƒ[ƒh‰æ–Ê‚ÌI—¹ˆ—
+        /// ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®çµ‚äº†å‡¦ç†
         /// </summary>
         private void FinishLoadingView()
         {
-            // overView‚ÌƒAƒjƒ[ƒVƒ‡ƒ“ŠJn
+            // overViewã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³é–‹å§‹
             overView.SetActive(true);
 
-            // ƒ[ƒh‰æ–Ê‚Ì”ñ•\¦
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®éè¡¨ç¤º
             loadingView.SetActive(false);
         }
 
         public void LoadScene(string sceneName)
         {
-            // Lƒoƒi[‚Ì”jŠü
+            // åºƒå‘ŠãƒãƒŠãƒ¼ã®ç ´æ£„
             banner.DestroyBanner();
 
             SceneLoader.Instance.LoadSceneAsync(sceneName);
         }
 
         /// <summary>
-        /// OverViewƒAƒjƒ[ƒVƒ‡ƒ“‚ÌI—¹ƒCƒxƒ“ƒg
+        /// OverViewã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®çµ‚äº†ã‚¤ãƒ™ãƒ³ãƒˆ
         /// </summary>
         public void OnAnimationComplete()
         {
-            // Lƒoƒi[‚Ì•\¦
+            // åºƒå‘ŠãƒãƒŠãƒ¼ã®è¡¨ç¤º
             banner.ShowBanner(AdPosition.BottomLeft);
 
-            // g—pƒLƒƒƒ‰ƒNƒ^[‚ğ•\¦‚³‚¹‚é
+            // ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’è¡¨ç¤ºã•ã›ã‚‹
             useCharacter.SetActive(true);
         }
 
         /// <summary>
-        /// HeaderƒvƒƒZƒX‚ªŠ®—¹‚µ‚½‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// Headerãƒ—ãƒ­ã‚»ã‚¹ãŒå®Œäº†ã—ãŸæ™‚ã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
         /// <param name="isSuccess"></param>
         public void OnCompleteHeaderProcessInitialize(bool isSuccess)
         {
             if (!isSuccess)
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 ShowErrorDialog();
                 return;
             }
-            // ƒ[ƒh‰æ–Ê‚ğI—¹‚·‚é
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’çµ‚äº†ã™ã‚‹
             FinishLoadingView();
         }
 
         /// <summary>
-        /// ƒLƒƒƒ‰ƒNƒ^[‚ğ‘I‘ğ‚µ‚½ê‡‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’é¸æŠã—ãŸå ´åˆã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
-        /// <param name="characterData">‘I‘ğ‚µ‚½ƒLƒƒƒ‰ƒNƒ^[ƒf[ƒ^</param>
+        /// <param name="characterData">é¸æŠã—ãŸã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ãƒ‡ãƒ¼ã‚¿</param>
         public void OnClickCharacter(CharacterData characterData)
         {
             var characterId = characterData.id;
@@ -218,84 +218,84 @@ namespace ChangeCharacter
             {
                 if (!contentView.IsSelectFrame())
                 {
-                    // ‘I‘ğó‘Ô‚Å‚Í‚È‚¢ê‡A‰½‚à‚µ‚È‚¢
+                    // é¸æŠçŠ¶æ…‹ã§ã¯ãªã„å ´åˆã€ä½•ã‚‚ã—ãªã„
                     return;
                 }
                 if (contentView.GetCharacterData().id != characterId)
                 {
-                    // ‘I‘ğ‚µ‚½ƒLƒƒƒ‰ƒNƒ^[ˆÈŠO‚Ìê‡A‘I‘ğó‘Ô‚ğ‰ğœ‚·‚é
+                    // é¸æŠã—ãŸã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ä»¥å¤–ã®å ´åˆã€é¸æŠçŠ¶æ…‹ã‚’è§£é™¤ã™ã‚‹
                     contentView.UpdateSelectFrame(false);
                 }
             }
 
-            // 3DƒIƒuƒWƒFƒNƒg‚ğXV‚·‚é
+            // 3Dã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’æ›´æ–°ã™ã‚‹
             UpdateUseCharacter3DObject(characterName);
 
-            // ƒf[ƒ^‚ğŠi”[
+            // ãƒ‡ãƒ¼ã‚¿ã‚’æ ¼ç´
             selectingCharacterData = characterData;
 
-            // •Û‘¶‚µ‚Ä‚¢‚ég—pƒLƒƒƒ‰ƒNƒ^[‚Æ“¯‚¶ƒLƒƒƒ‰ƒNƒ^[‚Ìê‡AOKƒ{ƒ^ƒ“‚ğ”ñŠˆ«‚É‚·‚é
+            // ä¿å­˜ã—ã¦ã„ã‚‹ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã¨åŒã˜ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®å ´åˆã€OKãƒœã‚¿ãƒ³ã‚’éæ´»æ€§ã«ã™ã‚‹
             selectOkButton.interactable = saveUseCharacterName != characterName;
         }
 
         /// <summary>
-        /// g—pƒLƒƒƒ‰ƒNƒ^[‚Ì3DƒIƒuƒWƒFƒNƒg‚ğXV‚·‚é
+        /// ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®3Dã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’æ›´æ–°ã™ã‚‹
         /// </summary>
         private void UpdateUseCharacter3DObject(string characterName)
         {
-            // ˆê’UŒ»İ‚Ìg—pƒLƒƒƒ‰ƒNƒ^[ƒIƒuƒWƒFƒNƒg‚ğíœ‚·‚é
+            // ä¸€æ—¦ç¾åœ¨ã®ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å‰Šé™¤ã™ã‚‹
             Destroy(useCharacter);
 
-            // ‘I‘ğ‚µ‚½ƒLƒƒƒ‰ƒNƒ^[‚ğ¶¬‚·‚é
+            // é¸æŠã—ãŸã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’ç”Ÿæˆã™ã‚‹
             useCharacter = model.InstantiateUseCharacter(characterName);
-            // ‘I‘ğ‚µ‚½ƒLƒƒƒ‰ƒNƒ^[‚ğ•\¦‚·‚é
+            // é¸æŠã—ãŸã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹
             useCharacter.gameObject.SetActive(true);
         }
 
         /// <summary>
-        /// ‘I‘ğOKƒ{ƒ^ƒ“‰Ÿ‰º
+        /// é¸æŠOKãƒœã‚¿ãƒ³æŠ¼ä¸‹æ™‚
         /// </summary>
         private void OnClickSelectOkButton()
         {
-            // ˆê’U3DƒLƒƒƒ‰‚ğ”ñ•\¦
+            // ä¸€æ—¦3Dã‚­ãƒ£ãƒ©ã‚’éè¡¨ç¤º
             useCharacter.gameObject.SetActive(false);
 
-            // ƒ[ƒh‰æ–Ê‚Ì•\¦
+            // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®è¡¨ç¤º
             loadingView.SetActive(true);
 
             var updateCharacterName = selectingCharacterData.name;
 
-            // g—pƒLƒƒƒ‰ƒNƒ^[•Û‘¶ˆ—
+            // ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ä¿å­˜å‡¦ç†
             CharacterApi.UpdateUseCharacterName(updateCharacterName, isSuccess =>
             {
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     ShowErrorDialog();
                     return;
                 }
-                // ¬Œ÷
-                // “à•”ƒf[ƒ^‚Å‚à•Û‘¶‚µ‚Ä‚¨‚­
+                // æˆåŠŸæ™‚
+                // å†…éƒ¨ãƒ‡ãƒ¼ã‚¿ã§ã‚‚ä¿å­˜ã—ã¦ãŠã
                 InternalData.SaveUseCharacterName(updateCharacterName);
 
                 saveUseCharacterName = updateCharacterName;
 
-                // ƒ[ƒh‰æ–Ê‚Ì”ñ•\¦
+                // ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®éè¡¨ç¤º
                 loadingView.SetActive(false);
 
-                // 3DƒLƒƒƒ‰‚ğ•\¦
+                // 3Dã‚­ãƒ£ãƒ©ã‚’è¡¨ç¤º
                 useCharacter.gameObject.SetActive(true);
             });
         }
 
         /// <summary>
-        /// ƒGƒ‰[ƒ_ƒCƒAƒƒO•\¦
+        /// ã‚¨ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°è¡¨ç¤º
         /// </summary>
         private void ShowErrorDialog()
         {
             if (errorDialogBackground.activeSelf)
             {
-                // Šù‚É•\¦‚µ‚Ä‚¢‚éê‡‚Í‰½‚à‚µ‚È‚¢
+                // æ—¢ã«è¡¨ç¤ºã—ã¦ã„ã‚‹å ´åˆã¯ä½•ã‚‚ã—ãªã„
                 return;
             }
             errorDialog.Init(this);
@@ -303,11 +303,11 @@ namespace ChangeCharacter
         }
 
         /// <summary>
-        /// ƒGƒ‰[ƒ_ƒCƒAƒƒO‚Ìƒ{ƒ^ƒ“ƒNƒŠƒbƒNƒnƒ“ƒhƒŠƒ“ƒO
+        /// ã‚¨ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®ãƒœã‚¿ãƒ³ã‚¯ãƒªãƒƒã‚¯ãƒãƒ³ãƒ‰ãƒªãƒ³ã‚°
         /// </summary>
         public void OnClickErrorDialogButton()
         {
-            // Ä‹N“®
+            // å†èµ·å‹•
             LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }

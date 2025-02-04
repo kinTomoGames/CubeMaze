@@ -1,4 +1,4 @@
-using PlayFab.Internal;
+﻿using PlayFab.Internal;
 
 namespace PlayFab.SharedModels
 {

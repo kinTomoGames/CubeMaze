@@ -1,4 +1,4 @@
-
+ï»¿
 
 namespace MazeSelect
 {
@@ -15,8 +15,8 @@ namespace MazeSelect
 
         public void Init(IAdMobRewardDialog dialogDelegate, int selectSeason)
         {
-            // ƒ_ƒCƒAƒƒOŠî”Õ‚Ì‰Šú‰»
-            this.Init("L“®‰æ‹’®", OnOkButton, OnCancelButton);
+            // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°åŸºç›¤ã®åˆæœŸåŒ–
+            this.Init("åºƒå‘Šå‹•ç”»è¦–è´", OnOkButton, OnCancelButton);
 
             this.dialogDelegate = dialogDelegate;
             this.selectSeason = selectSeason;
@@ -24,7 +24,7 @@ namespace MazeSelect
 
         private void OnOkButton()
         {
-            // OKƒ{ƒ^ƒ“‚ğ”ñŠˆ«‰»
+            // OKãƒœã‚¿ãƒ³ã‚’éæ´»æ€§åŒ–
             this.inactiveOkButton();
 
             dialogDelegate.OnClickAdMobRewardDialogButton(true, selectSeason);

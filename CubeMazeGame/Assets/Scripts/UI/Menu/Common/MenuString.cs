@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using Menu;
 using UnityEngine;
 
@@ -11,15 +11,15 @@ namespace Menu
             switch (type)
             {
                 case MenuType.Notification:
-                    return "‚¨’m‚ç‚¹";
+                    return "ãŠçŸ¥ã‚‰ã›";
                 case MenuType.BgmSetting:
-                    return "BGMİ’è";
+                    return "BGMè¨­å®š";
                 //case MenuType.Trophy:
-                //    return "ƒgƒƒtƒB[";
+                //    return "ãƒˆãƒ­ãƒ•ã‚£ãƒ¼";
                 case MenuType.LicenseList:
-                    return "ƒ‰ƒCƒZƒ“ƒXˆê——";
+                    return "ãƒ©ã‚¤ã‚»ãƒ³ã‚¹ä¸€è¦§";
                 case MenuType.PrivacyPolicy:
-                    return "ƒvƒ‰ƒCƒoƒV[ƒ|ƒŠƒV[";
+                    return "ãƒ—ãƒ©ã‚¤ãƒã‚·ãƒ¼ãƒãƒªã‚·ãƒ¼";
                 default:
                     return string.Empty;
             }
@@ -31,7 +31,7 @@ namespace Menu
             {
                 if (prefab.name.Contains(type.ToString()))
                 {
-                    // ŠY“–‚·‚éPrefab‚Ìê‡
+                    // è©²å½“ã™ã‚‹Prefabã®å ´åˆ
                     return prefab;
                 }
             }

@@ -1,4 +1,4 @@
-using Data;
+ï»¿using Data;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -40,29 +40,29 @@ namespace ChangeCharacter
 
             characterIcon.sprite = Resources.Load<Sprite>(characterIconPath);
 
-            // ƒtƒŒ[ƒ€‚ğXV‚·‚é
+            // ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’æ›´æ–°ã™ã‚‹
             UpdateSelectFrame(characterData.isUsing);
         }
 
         /// <summary>
-        /// ƒLƒƒƒ‰ƒNƒ^[‚ğ‘I‘ğ‚µ‚½ê‡
+        /// ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’é¸æŠã—ãŸå ´åˆ
         /// </summary>
         private void OnClickCharacter()
         {
             if (IsSelectFrame())
             {
-                // Šù‚É‘I‘ğó‘Ô‚Ìê‡A‰½‚à‚µ‚È‚¢
+                // æ—¢ã«é¸æŠçŠ¶æ…‹ã®å ´åˆã€ä½•ã‚‚ã—ãªã„
                 return;
             }
-            // ‘I‘ğó‘Ô‚Å‚Í‚È‚¢ê‡A‘I‘ğó‘Ô‚É‚·‚é
+            // é¸æŠçŠ¶æ…‹ã§ã¯ãªã„å ´åˆã€é¸æŠçŠ¶æ…‹ã«ã™ã‚‹
             UpdateSelectFrame(true);
 
-            // ‘I‘ğó‘Ô‚¾‚Á‚½ƒLƒƒƒ‰ƒNƒ^[‚Ì‘I‘ğó‘Ô‚ğ‰ğœ‚·‚é‚½‚ßID‚Æ–¼‘O‚ğ•Ô‹p‚·‚é
+            // é¸æŠçŠ¶æ…‹ã ã£ãŸã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®é¸æŠçŠ¶æ…‹ã‚’è§£é™¤ã™ã‚‹ãŸã‚IDã¨åå‰ã‚’è¿”å´ã™ã‚‹
             characterContentVIewDelegate.OnClickCharacter(characterData);
         }
 
         /// <summary>
-        /// ‘I‘ğó‘Ô‚ÌXV
+        /// é¸æŠçŠ¶æ…‹ã®æ›´æ–°
         /// </summary>
         /// <param name="isSelect"></param>
         public void UpdateSelectFrame(bool isSelect)

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -39,7 +39,7 @@ namespace Home
             {
                 return;
             }
-            Debug.Log("–À˜H");
+            Debug.Log("è¿·è·¯");
             homeEventDelegate.LoadScene(OutGameScenes.MazeSelectScene.ToString());
         }
 
@@ -49,7 +49,7 @@ namespace Home
             {
                 return;
             }
-            Debug.Log("ƒLƒƒƒ‰•ÏX");
+            Debug.Log("ã‚­ãƒ£ãƒ©å¤‰æ›´");
             homeEventDelegate.LoadScene(OutGameScenes.ChangeCharacterScene.ToString());
         }
 
@@ -59,7 +59,7 @@ namespace Home
             {
                 return;
             }
-            Debug.Log("ƒLƒƒƒ‰ˆç¬");
+            Debug.Log("ã‚­ãƒ£ãƒ©è‚²æˆ");
         }
 
         private void OnMenuButton()
@@ -68,7 +68,7 @@ namespace Home
             {
                 return;
             }
-            Debug.Log("ƒƒjƒ…[");
+            Debug.Log("ãƒ¡ãƒ‹ãƒ¥ãƒ¼");
             homeEventDelegate.LoadScene(OutGameScenes.MenuScene.ToString());
         }
     }

@@ -1,4 +1,4 @@
-Thanks for purchase UGUI MiniMap.
+﻿Thanks for purchase UGUI MiniMap.
 
 Version 2.6.0
 

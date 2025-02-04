@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Data;
@@ -11,7 +11,7 @@ namespace Menu
     public class NotificationDataApi
     {
         /// <summary>
-        /// ’Ê’mƒf[ƒ^‚ğæ“¾‚·‚é
+        /// é€šçŸ¥ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         /// <param name="callback"></param>
         public static void GetNotificationData(Action<bool, NotificationDataList> callback)
@@ -21,16 +21,16 @@ namespace Menu
                 Keys = new List<string> { "NotificationData" }
             };
 
-            // ’Ê’mƒf[ƒ^‚ğæ“¾‚·‚é
+            // é€šçŸ¥ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã™ã‚‹
             PlayFabClientAPI.GetTitleData(request, result =>
             {
                 Debug.Log("Success GetNotificationData");
                 var notificationResultData = result.Data["NotificationData"];
 
-                // ƒGƒXƒP[ƒv•¶š‚ğ³í‚ÈJSON‚É•ÏŠ·
+                // ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—æ–‡å­—ã‚’æ­£å¸¸ãªJSONã«å¤‰æ›
                 string decodedJsonString = notificationResultData.Replace("\\\"", "\"");
 
-                // JSON”z—ñ‚ğƒ‰ƒbƒv‚µ‚Äƒp[ƒX
+                // JSONé…åˆ—ã‚’ãƒ©ãƒƒãƒ—ã—ã¦ãƒ‘ãƒ¼ã‚¹
                 var notificationDataList = JsonUtility.FromJson<NotificationDataList>(decodedJsonString);
 
                 callback.Invoke(true, notificationDataList);

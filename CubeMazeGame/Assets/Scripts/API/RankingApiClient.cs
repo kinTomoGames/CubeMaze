@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using Data;
 using PlayFab;
@@ -13,24 +13,24 @@ namespace Api
         private static Action<bool, List<PlayerLeaderboardEntry>> getRankingCallback;
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒOXV
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°æ›´æ–°
         /// </summary>
-        /// <param name="terrain">–À˜H’nŒ`</param>
-        /// <param name="mazeLeval">–À˜HƒŒƒxƒ‹</param>
-        /// <param name="clearTimerMinutes">•ª</param>
-        /// <param name="clearTimerSeconds">•b</param>
-        /// <param name="clearTimerMilliseconds">ƒ~ƒŠ•b</param>
+        /// <param name="terrain">è¿·è·¯åœ°å½¢</param>
+        /// <param name="mazeLeval">è¿·è·¯ãƒ¬ãƒ™ãƒ«</param>
+        /// <param name="clearTimerMinutes">åˆ†</param>
+        /// <param name="clearTimerSeconds">ç§’</param>
+        /// <param name="clearTimerMilliseconds">ãƒŸãƒªç§’</param>
         public static void UpdateRanking(MazeTerrain terrain, int mazeLeval, int clearTimerMinutes, int clearTimerSeconds, int clearTimerMilliseconds, Action<bool> callback)
         {
             updateRankingCallback = callback;
 
-            // ƒ‰ƒ“ƒLƒ“ƒO–¼‚ğæ“¾‚·‚é
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°åã‚’å–å¾—ã™ã‚‹
             var rankingName = GetRankingName(terrain, mazeLeval);
 
-            // ¸‡‚É‚·‚é‚½‚ßƒ^ƒCƒ€‚Å‚Í‚È‚­ˆê’UƒXƒRƒA‚É‚µ‚Äƒ‰ƒ“ƒLƒ“ƒO‚ğ‘—M‚·‚é‚½‚ßŒvZ
+            // æ˜‡é †ã«ã™ã‚‹ãŸã‚ã‚¿ã‚¤ãƒ ã§ã¯ãªãä¸€æ—¦ã‚¹ã‚³ã‚¢ã«ã—ã¦ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’é€ä¿¡ã™ã‚‹ãŸã‚è¨ˆç®—
             int score = GetScoreFromTimer(clearTimerMinutes, clearTimerSeconds, clearTimerMilliseconds);
 
-            // ƒŠƒNƒGƒXƒgƒpƒ‰ƒ[ƒ^‚ğì¬
+            // ãƒªã‚¯ã‚¨ã‚¹ãƒˆãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã‚’ä½œæˆ
             var request = new UpdatePlayerStatisticsRequest
             {
                 Statistics = new List<StatisticUpdate>
@@ -43,12 +43,12 @@ namespace Api
                 }
             };
 
-            // ƒ‰ƒ“ƒLƒ“ƒOAPIƒŠƒNƒGƒXƒg
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°APIãƒªã‚¯ã‚¨ã‚¹ãƒˆ
             PlayFabClientAPI.UpdatePlayerStatistics(request, OnSuccessUpdateRanking, OnErrorUpdateRanking);
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒOXVAPI¬Œ÷
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°æ›´æ–°APIæˆåŠŸæ™‚
         /// </summary>
         /// <param name="result"></param>
         private static void OnSuccessUpdateRanking(UpdatePlayerStatisticsResult result)
@@ -57,7 +57,7 @@ namespace Api
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒOXVAPIƒGƒ‰[
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°æ›´æ–°APIã‚¨ãƒ©ãƒ¼æ™‚
         /// </summary>
         /// <param name="error"></param>
         private static void OnErrorUpdateRanking(PlayFabError error)
@@ -73,30 +73,30 @@ namespace Api
             {
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     callback.Invoke(false, -1, "", 0);
                     return;
                 }
-                // ¬Œ÷
+                // æˆåŠŸæ™‚
 
-                // ©•ª‚Ìƒ‰ƒ“ƒLƒ“ƒO‚ğŒŸõ‚·‚é
+                // è‡ªåˆ†ã®ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’æ¤œç´¢ã™ã‚‹
                 foreach(var data in dataList)
                 {
                     if (data.DisplayName == playerName)
                     {
-                        // ©•ª‚Ìƒ‰ƒ“ƒLƒ“ƒO‚Ìê‡A•Ô‹p
+                        // è‡ªåˆ†ã®ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã®å ´åˆã€è¿”å´
                         callback.Invoke(true, data.Position + 1, data.DisplayName, data.StatValue);
                         return;
                     }
                 }
 
-                // ƒ‰ƒ“ƒLƒ“ƒO‚É‚È‚¢ê‡
+                // ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã«ãªã„å ´åˆ
                 callback.Invoke(true, -1, "", 0);
             });
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒO‚ğæ“¾‚·‚é
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         /// <param name="terrain"></param>
         /// <param name="mazeLeval"></param>
@@ -104,26 +104,26 @@ namespace Api
         {
             getRankingCallback = callback;
 
-            // ƒ‰ƒ“ƒLƒ“ƒO–¼‚ğæ“¾
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°åã‚’å–å¾—
             var rankingName = GetRankingName(terrain, mazeLeval);
 
-            // ƒŠƒNƒGƒXƒgƒpƒ‰ƒ[ƒ^‚ğ
+            // ãƒªã‚¯ã‚¨ã‚¹ãƒˆãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã‚’
             var request = new GetLeaderboardRequest
             {
-                // “Œvî•ñ–¼‚Ìw’èiLeaderBoards(Legace)‚Åİ’è‚µ‚½–¼‘Oj
+                // çµ±è¨ˆæƒ…å ±åã®æŒ‡å®šï¼ˆLeaderBoards(Legace)ã§è¨­å®šã—ãŸåå‰ï¼‰
                 StatisticName = rankingName,
-                // ‰½ˆÊˆÈ~‚Ìƒ‰ƒ“ƒLƒ“ƒO‚ğæ“¾‚·‚é‚©w’è‚·‚é
+                // ä½•ä½ä»¥é™ã®ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’å–å¾—ã™ã‚‹ã‹æŒ‡å®šã™ã‚‹
                 StartPosition = startPosition,
-                // ‰½Œ•ª‚Ìƒ‰ƒ“ƒLƒ“ƒOƒf[ƒ^‚ğæ“¾‚·‚é‚©w’è‚·‚é
+                // ä½•ä»¶åˆ†ã®ãƒ©ãƒ³ã‚­ãƒ³ã‚°ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã™ã‚‹ã‹æŒ‡å®šã™ã‚‹
                 MaxResultsCount = maxResultCount
             };
 
-            // ƒ‰ƒ“ƒLƒ“ƒOæ“¾ƒŠƒNƒGƒXƒg
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°å–å¾—ãƒªã‚¯ã‚¨ã‚¹ãƒˆ
             PlayFabClientAPI.GetLeaderboard(request, OnSuccessGetRanking, OnErrorGetRanking);
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒOæ“¾API¬Œ÷
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°å–å¾—APIæˆåŠŸæ™‚
         /// </summary>
         /// <param name="result"></param>
         private static void OnSuccessGetRanking(GetLeaderboardResult result)
@@ -132,7 +132,7 @@ namespace Api
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒOæ“¾APIƒGƒ‰[
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°å–å¾—APIã‚¨ãƒ©ãƒ¼æ™‚
         /// </summary>
         /// <param name="error"></param>
         private static void OnErrorGetRanking(PlayFabError error)
@@ -141,7 +141,7 @@ namespace Api
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒO–¼‚ğæ“¾
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°åã‚’å–å¾—
         /// </summary>
         /// <param name="terrain"></param>
         /// <param name="mazeLeval"></param>
@@ -150,7 +150,7 @@ namespace Api
         {
             if (terrain == MazeTerrain.Season)
             {
-                // ƒV[ƒYƒ“‚Ìê‡
+                // ã‚·ãƒ¼ã‚ºãƒ³ã®å ´åˆ
                 return string.Format("{0}_{1}", terrain.ToString(), mazeLeval);
             }
             return string.Format("{0}_Level{1}", terrain.ToString(), mazeLeval);
@@ -158,7 +158,7 @@ namespace Api
 
 
         /// <summary>
-        /// ƒ^ƒCƒ}[ƒ^ƒCƒ€‚©‚çƒXƒRƒA‚ğŒvZ
+        /// ã‚¿ã‚¤ãƒãƒ¼ã‚¿ã‚¤ãƒ ã‹ã‚‰ã‚¹ã‚³ã‚¢ã‚’è¨ˆç®—
         /// </summary>
         /// <param name="clearTimerMinutes"></param>
         /// <param name="clearTimerSeconds"></param>
@@ -166,10 +166,10 @@ namespace Api
         /// <returns></returns>
         private static int GetScoreFromTimer(int clearTimerMinutes, int clearTimerSeconds, int clearTimerMilliseconds)
         {
-            // ˆê’Ustring‚ÅƒXƒRƒA‚ğƒtƒH[ƒ}ƒbƒg
+            // ä¸€æ—¦stringã§ã‚¹ã‚³ã‚¢ã‚’ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆ
             string scoreString = string.Format("{0}{1:D2}{2:D2}", clearTimerMinutes, clearTimerSeconds, clearTimerMilliseconds);
 
-            // ¸‡‚Ì‚½‚ßAƒXƒRƒA‚É-1‚É‚µ‚Ä•Ô‹p
+            // æ˜‡é †ã®ãŸã‚ã€ã‚¹ã‚³ã‚¢ã«-1ã«ã—ã¦è¿”å´
             return int.Parse(scoreString) * (-1);
         }
     }

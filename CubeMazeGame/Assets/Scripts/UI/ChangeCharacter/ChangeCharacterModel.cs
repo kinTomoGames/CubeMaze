@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using API;
 using Data;
@@ -9,11 +9,11 @@ namespace ChangeCharacter
     public class ChangeCharacterModel : MonoBehaviour
     {
         /// <summary>
-        /// ƒLƒƒƒ‰ƒNƒ^[‚ğæ“¾‚·‚é
+        /// ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         public void GetCharacterDataList(Action<bool, List<CharacterData>> callback)
         {
-            // ƒLƒƒƒ‰ƒNƒ^[æ“¾API‚ğƒŠƒNƒGƒXƒg
+            // ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼å–å¾—APIã‚’ãƒªã‚¯ã‚¨ã‚¹ãƒˆ
             CharacterDataApi.GetMyCharacterData((isSuccess, characterList) =>
             {
                 callback.Invoke(isSuccess, characterList);
@@ -21,17 +21,17 @@ namespace ChangeCharacter
         }
 
         /// <summary>
-        /// g—p‚µ‚Ä‚¢‚éƒLƒƒƒ‰ƒNƒ^[‚ğ¶¬‚·‚é
+        /// ä½¿ç”¨ã—ã¦ã„ã‚‹ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’ç”Ÿæˆã™ã‚‹
         /// </summary>
         /// <returns></returns>
         public GameObject InstantiateUseCharacter(string useCharacterName)
         {
-            // PlayerƒvƒŒƒnƒu‚ğGameObjectŒ^‚Åæ“¾
+            // Playerãƒ—ãƒ¬ãƒãƒ–ã‚’GameObjectå‹ã§å–å¾—
             GameObject obj = (GameObject)Resources.Load("Player/OutGame/Player_" + useCharacterName);
-            // PlayerƒvƒŒƒnƒu‚ğŒ³‚ÉAƒCƒ“ƒXƒ^ƒ“ƒX‚ğ¶¬A
+            // Playerãƒ—ãƒ¬ãƒãƒ–ã‚’å…ƒã«ã€ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’ç”Ÿæˆã€
             var character = Instantiate(obj, new Vector3(-2f, 0.7f, 0f), Quaternion.identity);
 
-            // character‚ÌŠp“x‚ğ‰E‚É120“x‚Éİ’è (Y²‚ğŠî€‚É‰ñ“])
+            // characterã®è§’åº¦ã‚’å³ã«120åº¦ã«è¨­å®š (Yè»¸ã‚’åŸºæº–ã«å›è»¢)
             character.transform.rotation = Quaternion.Euler(0f, 120f, 0f);
 
             return character;

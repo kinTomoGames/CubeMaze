@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using DanielLochner.Assets.SimpleScrollSnap;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,11 +7,11 @@ namespace MazeSelect
 {
     public class MazeSelectView : MazeSelectPresenterView, ILevelSelectChildComponent
     {
-        // ƒTƒ€ƒlƒCƒ‹ƒpƒlƒ‹‚ÌƒvƒŒƒnƒu
+        // ã‚µãƒ ãƒã‚¤ãƒ«ãƒ‘ãƒãƒ«ã®ãƒ—ãƒ¬ãƒãƒ–
         [SerializeField]
         private GameObject thumbnailPanelPrefab;
 
-        // ƒXƒNƒ[ƒ‹ƒXƒiƒbƒv
+        // ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã‚¹ãƒŠãƒƒãƒ—
         [SerializeField]
         private SimpleScrollSnap scrollSnap;
 
@@ -27,16 +27,16 @@ namespace MazeSelect
 
         public override void Init(int thumbnailMaxCount, int levelMaxCount)
         {
-            // ƒŠƒXƒg‚ğ‰Šú‰»‚·‚é
+            // ãƒªã‚¹ãƒˆã‚’åˆæœŸåŒ–ã™ã‚‹
             levelSelectChildren = new List<GameObject>();
 
-            // ‘I‘ğ‚³‚ê‚½–À˜HƒTƒ€ƒlƒCƒ‹‚ğæ“¾‚·‚é
+            // é¸æŠã•ã‚ŒãŸè¿·è·¯ã‚µãƒ ãƒã‚¤ãƒ«ã‚’å–å¾—ã™ã‚‹
             scrollSnap.OnPanelSelected.AddListener(OnSelectedMazeThumbnail);
 
-            // –À˜HƒTƒ€ƒlƒCƒ‹‚ğ¶¬‚·‚é
+            // è¿·è·¯ã‚µãƒ ãƒã‚¤ãƒ«ã‚’ç”Ÿæˆã™ã‚‹
             CreateMazeThumbnail(thumbnailMaxCount);
 
-            // ƒŒƒxƒ‹‘I‘ğ‚Ìqƒrƒ…[‚ğ¶¬‚·‚é
+            // ãƒ¬ãƒ™ãƒ«é¸æŠã®å­ãƒ“ãƒ¥ãƒ¼ã‚’ç”Ÿæˆã™ã‚‹
             CreateLevelSelevtChildView(levelMaxCount);
         }
 
@@ -46,25 +46,25 @@ namespace MazeSelect
         }
 
         /// <summary>
-        /// –À˜HƒTƒ€ƒlƒCƒ‹‚Ì•ÏXŒŸ’m‚µ‚½ê‡AƒR[ƒ‹ƒoƒbƒN‚³‚ê‚é
+        /// è¿·è·¯ã‚µãƒ ãƒã‚¤ãƒ«ã®å¤‰æ›´æ¤œçŸ¥ã—ãŸå ´åˆã€ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã•ã‚Œã‚‹
         /// </summary>
         /// <param name="selectIndex"></param>
         public void OnSelectedMazeThumbnail(int selectIndex)
         {
             if (!mazeSelectEventDelegate.IsChangeThmbnail(selectIndex))
             {
-                // ƒTƒ€ƒlƒCƒ‹‚ª“¯‚¶ê‡A‰½‚à‚µ‚È‚¢
+                // ã‚µãƒ ãƒã‚¤ãƒ«ãŒåŒã˜å ´åˆã€ä½•ã‚‚ã—ãªã„
                 return;
             }
-            // Presenter‚É‘I‘ğ‚µ‚½ƒTƒ€ƒlƒCƒ‹‚ÌIndex‚ğ“n‚·
+            // Presenterã«é¸æŠã—ãŸã‚µãƒ ãƒã‚¤ãƒ«ã®Indexã‚’æ¸¡ã™
             mazeSelectEventDelegate.SetSelectedThumbnailIndex(selectIndex);
 
-            // ‘I‘ğƒrƒ…[‚ğƒNƒŠƒA‚·‚é
+            // é¸æŠãƒ“ãƒ¥ãƒ¼ã‚’ã‚¯ãƒªã‚¢ã™ã‚‹
             ClearLevelSelevtChildView();
             
-            // ƒŒƒxƒ‹‚ÌÅ‘å”‚ğæ“¾‚·‚é
+            // ãƒ¬ãƒ™ãƒ«ã®æœ€å¤§æ•°ã‚’å–å¾—ã™ã‚‹
             var levelCount = mazeSelectEventDelegate.GetLevelCountFromIndex(selectIndex);
-            // ‘I‘ğƒrƒ…[‚ğ¶¬‚·‚é
+            // é¸æŠãƒ“ãƒ¥ãƒ¼ã‚’ç”Ÿæˆã™ã‚‹
             CreateLevelSelevtChildView(levelCount);
         }
 
@@ -72,9 +72,9 @@ namespace MazeSelect
         {
             for (int index = 0; index < thumbnailMaxCount; index++)
             {
-                // ResourcesƒtƒHƒ‹ƒ_[‚©‚çƒXƒvƒ‰ƒCƒg‚ğƒ[ƒh
+                // Resourcesãƒ•ã‚©ãƒ«ãƒ€ãƒ¼ã‹ã‚‰ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã‚’ãƒ­ãƒ¼ãƒ‰
                 Sprite loadedSprite = Resources.Load<Sprite>("Texture/MazeThumbnail/" + mazeSelectEventDelegate.GetMazeTerrainSpriteName(index));
-                // ƒpƒlƒ‹‚ğ¶¬‚·‚é
+                // ãƒ‘ãƒãƒ«ã‚’ç”Ÿæˆã™ã‚‹
                 thumbnailPanelPrefab.GetComponent<Image>().sprite = loadedSprite;
                 scrollSnap.Add(thumbnailPanelPrefab, index);
             }
@@ -97,17 +97,17 @@ namespace MazeSelect
 
                 levelSelectChildren.Add(view);
 
-                // –À˜H‚ªƒI[ƒvƒ“‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
+                // è¿·è·¯ãŒã‚ªãƒ¼ãƒ—ãƒ³ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
                 bool isOpen = mazeSelectEventDelegate.GetIsOpenMaze(index);
 
-                // ‘I‘ğƒ{ƒ^ƒ“‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ‰Šú‰»
+                // é¸æŠãƒœã‚¿ãƒ³ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’åˆæœŸåŒ–
                 var childComponent = view.GetComponent<LevelSelectChildComponent>();
                 childComponent.Init(this, index + 1, isOpen);
             }
         }
 
         /// <summary>
-        /// ƒŒƒxƒ‹‚ğ‘I‘ğ‚µ‚½ê‡AƒR[ƒ‹ƒoƒbƒN‚³‚ê‚é
+        /// ãƒ¬ãƒ™ãƒ«ã‚’é¸æŠã—ãŸå ´åˆã€ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã•ã‚Œã‚‹
         /// </summary>
         /// <param name="level"></param>
         public void OnSelectLevel(int level, bool isOpen)

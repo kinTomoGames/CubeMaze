@@ -1,4 +1,4 @@
-using Data;
+ï»¿using Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -63,26 +63,26 @@ namespace Result
         }
 
         /// <summary>
-        /// ƒŒƒxƒ‹‚ÆŒoŒ±’l‚ğƒZƒbƒg‚·‚é
+        /// ãƒ¬ãƒ™ãƒ«ã¨çµŒé¨“å€¤ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
         /// </summary>
         public void SetView(int level, int exp, int maxExp, int mazeExp, string bestTime, bool isNewRecord)
         {
-            // New Record‚Ìƒtƒ‰ƒOİ’è
+            // New Recordã®ãƒ•ãƒ©ã‚°è¨­å®š
             newRecordImage.SetActive(isNewRecord);
 
-            // ƒeƒLƒXƒg‚ğƒZƒbƒg
+            // ãƒ†ã‚­ã‚¹ãƒˆã‚’ã‚»ãƒƒãƒˆ
             levelText.text = string.Format("Lv. {0}", level.ToString());
             expText.text = string.Format("{0}/{1}", exp.ToString(), maxExp);
             expPlusText.text = string.Format("+{0}", mazeExp);
             bestTimeText.text = bestTime;
 
-            // ŒoŒ±’lƒXƒ‰ƒCƒ_[‚ğƒZƒbƒg
+            // çµŒé¨“å€¤ã‚¹ãƒ©ã‚¤ãƒ€ãƒ¼ã‚’ã‚»ãƒƒãƒˆ
             var sliderValue = (float)exp / (float)maxExp;
             expSlider.value = sliderValue;
 
             if (sliderValue == 0)
             {
-                // ŒoŒ±’l‚ª0‚Ìê‡Aƒ[ƒ^[‚ğ”ñ•\¦
+                // çµŒé¨“å€¤ãŒ0ã®å ´åˆã€ãƒ¡ãƒ¼ã‚¿ãƒ¼ã‚’éè¡¨ç¤º
                 sliderFill.gameObject.SetActive(false);
             }
         }

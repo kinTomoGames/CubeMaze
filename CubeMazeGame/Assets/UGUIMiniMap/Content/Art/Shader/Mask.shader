@@ -1,4 +1,4 @@
-Shader "Lovatto/MiniMap/Mask" {
+﻿Shader "Lovatto/MiniMap/Mask" {
     Properties {
         [PerRendererData]_MainTex ("MainTex", 2D) = "white" {}
         _Color ("Color", Color) = (1,1,1,1)

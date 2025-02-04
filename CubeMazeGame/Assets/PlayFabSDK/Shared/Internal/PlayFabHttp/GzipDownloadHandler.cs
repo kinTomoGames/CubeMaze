@@ -1,4 +1,4 @@
-using PlayFab;
+﻿using PlayFab;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;

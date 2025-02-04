@@ -1,4 +1,4 @@
-using PlayFab.SharedModels;
+﻿using PlayFab.SharedModels;
 using PlayFab.Internal;
 
 namespace PlayFab.Events

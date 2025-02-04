@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -8,7 +8,7 @@ namespace API
 {
     public class CharacterApi
     {
-        // JSONƒf[ƒ^‚ğˆµ‚¤ƒNƒ‰ƒX
+        // JSONãƒ‡ãƒ¼ã‚¿ã‚’æ‰±ã†ã‚¯ãƒ©ã‚¹
         [Serializable]
         public class GrantedItemsResponse
         {
@@ -18,30 +18,30 @@ namespace API
         private const string USE_CHARACTER_KEY = "UseCharacter";
 
         /// <summary>
-        /// ƒLƒƒƒ‰ƒNƒ^[“o˜^
+        /// ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ç™»éŒ²
         /// </summary>
         public static void RegisterCharacter(string catalogVersion, string itemId, Action<bool> callback)
         {
-            // ƒLƒƒƒ‰ƒNƒ^[“o˜^—p‚ÌƒT[ƒo[ƒXƒNƒŠƒvƒgƒŠƒNƒGƒXƒg
+            // ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ç™»éŒ²ç”¨ã®ã‚µãƒ¼ãƒãƒ¼ã‚¹ã‚¯ãƒªãƒ—ãƒˆãƒªã‚¯ã‚¨ã‚¹ãƒˆ
             var request = new ExecuteCloudScriptRequest
             {
-                FunctionName = "grantItem", // ƒNƒ‰ƒEƒhƒXƒNƒŠƒvƒg‚ÌŠÖ”–¼
+                FunctionName = "grantItem", // ã‚¯ãƒ©ã‚¦ãƒ‰ã‚¹ã‚¯ãƒªãƒ—ãƒˆã®é–¢æ•°å
                 FunctionParameter = new
                 {
                     catalogVersion = catalogVersion,
                     itemId = itemId
                 },
-                GeneratePlayStreamEvent = true // ƒCƒxƒ“ƒgƒƒO‚ğ—LŒø‰»
+                GeneratePlayStreamEvent = true // ã‚¤ãƒ™ãƒ³ãƒˆãƒ­ã‚°ã‚’æœ‰åŠ¹åŒ–
             };
 
-            // ƒLƒƒƒ‰ƒNƒ^[“o˜^‚ğƒT[ƒo[ƒXƒNƒŠƒvƒg‚ÉˆË—Š
+            // ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ç™»éŒ²ã‚’ã‚µãƒ¼ãƒãƒ¼ã‚¹ã‚¯ãƒªãƒ—ãƒˆã«ä¾é ¼
             PlayFabClientAPI.ExecuteCloudScript(request, result =>
             {
                 Debug.Log("Success RegisterCharacter");
                 bool isSuccess = false;
                 if (result.FunctionResult != null)
                 {
-                    // JSON•¶š—ñ‚ğƒp[ƒX
+                    // JSONæ–‡å­—åˆ—ã‚’ãƒ‘ãƒ¼ã‚¹
                     GrantedItemsResponse response = JsonUtility.FromJson<GrantedItemsResponse>(result.FunctionResult.ToString());
                     
                     isSuccess = response.grantedItems;
@@ -56,7 +56,7 @@ namespace API
         }
 
         /// <summary>
-        /// ŠƒLƒƒƒ‰ƒNƒ^[–¼ƒŠƒXƒg‚ğæ“¾‚·‚é
+        /// æ‰€æŒã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼åãƒªã‚¹ãƒˆã‚’å–å¾—ã™ã‚‹
         /// </summary>
         public static void GetHavingCharaccterNameList(Action<bool, List<string>> callback)
         {
@@ -65,14 +65,14 @@ namespace API
                 Debug.Log("Success GetCharaccterList");
 
                 List<string> characterList = new List<string>();
-                // ŠƒAƒCƒeƒ€‚Ìî•ñ‚ğæ“¾
+                // æ‰€æŒã‚¢ã‚¤ãƒ†ãƒ ã®æƒ…å ±ã‚’å–å¾—
                 foreach (var item in result.Inventory)
                 {
                     Debug.Log($"GetCharaccterList ItemID: {item.ItemId}, ItemName: {item.DisplayName}, ItemRemaining: {item.RemainingUses}");
                     if (item.ItemId.Contains("_Character"))
                     {
-                        // ƒLƒƒƒ‰ƒNƒ^[‚Ìê‡
-                        // _Character•”•ª‚ğ”rœ‚µ‚½ŒÂŠ‚ğƒLƒƒƒ‰ƒNƒ^[–¼‚Æ‚·‚é
+                        // ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®å ´åˆ
+                        // _Characteréƒ¨åˆ†ã‚’æ’é™¤ã—ãŸå€‹æ‰€ã‚’ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼åã¨ã™ã‚‹
                         var characterName = item.ItemId.Split("_");
                         characterList.Add(characterName[0]);
                     }
@@ -87,7 +87,7 @@ namespace API
         }
 
         /// <summary>
-        /// g—pƒLƒƒƒ‰ƒNƒ^[‚ÌXV
+        /// ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®æ›´æ–°
         /// </summary>
         /// <param name="useCharacterName"></param>
         /// <param name="callback"></param>
@@ -104,12 +104,12 @@ namespace API
 
             PlayFabClientAPI.UpdateUserData(request, result =>
             {
-                // ¬Œ÷
+                // æˆåŠŸæ™‚
                 Debug.Log("Success SaveUseCharacterName");
                 callback.Invoke(true);
             }, error =>
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 Debug.LogError("Failed SaveUseCharacterName statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
                 callback.Invoke(false);
             });

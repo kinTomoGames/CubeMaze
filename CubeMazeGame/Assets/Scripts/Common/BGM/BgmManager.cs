@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class BgmManager : MonoBehaviour
@@ -15,16 +15,16 @@ public class BgmManager : MonoBehaviour
     [SerializeField]
     private List<AudioClip> inGameBgm = default;
 
-    // ƒVƒ“ƒOƒ‹ƒgƒ“ƒCƒ“ƒXƒ^ƒ“ƒX
+    // ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
     public static BgmManager Instance { get; private set; }
 
     private void Awake()
     {
-        // ƒVƒ“ƒOƒ‹ƒgƒ“‚Ìİ’è
+        // ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ã®è¨­å®š
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(this.gameObject); // ƒV[ƒ“‘JˆÚ‚µ‚Ä‚à”jŠü‚³‚ê‚È‚¢
+            DontDestroyOnLoad(this.gameObject); // ã‚·ãƒ¼ãƒ³é·ç§»ã—ã¦ã‚‚ç ´æ£„ã•ã‚Œãªã„
         }
         else
         {
@@ -33,7 +33,7 @@ public class BgmManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒAƒEƒgƒQ[ƒ€Œn‚ÌBGM‚ğÄ¶
+    /// ã‚¢ã‚¦ãƒˆã‚²ãƒ¼ãƒ ç³»ã®BGMã‚’å†ç”Ÿ
     /// </summary>
     public void PlayOutGameBgm(bool isSetting)
     {
@@ -41,7 +41,7 @@ public class BgmManager : MonoBehaviour
         {
             if (!InternalData.GetIsBgmPlay())
             {
-                // Ä¶‚µ‚È‚¢İ’è‚Ìê‡
+                // å†ç”Ÿã—ãªã„è¨­å®šã®å ´åˆ
                 return;
             }
         }
@@ -49,21 +49,21 @@ public class BgmManager : MonoBehaviour
 
         audioSource.pitch = 1.0f;
 
-        // BGM‰¹Œ¹İ’è
+        // BGMéŸ³æºè¨­å®š
         audioSource.clip = outGameBgm;
 
-        // BGMÄ¶
+        // BGMå†ç”Ÿ
         audioSource.Play();
     }
 
     /// <summary>
-    /// ƒCƒ“ƒQ[ƒ€Œn‚ÌBGM‚ğÄ¶
+    /// ã‚¤ãƒ³ã‚²ãƒ¼ãƒ ç³»ã®BGMã‚’å†ç”Ÿ
     /// </summary>
     public void PlayInGameBgm()
     {
         if (!InternalData.GetIsBgmPlay())
         {
-            // Ä¶‚µ‚È‚¢İ’è‚Ìê‡
+            // å†ç”Ÿã—ãªã„è¨­å®šã®å ´åˆ
             return;
         }
 
@@ -74,34 +74,34 @@ public class BgmManager : MonoBehaviour
         int randomValue = Random.Range(0, inGameBgm.Count);
         audioSource.clip = inGameBgm[randomValue];
 
-        // BGMÄ¶
+        // BGMå†ç”Ÿ
         audioSource.Play();
     }
 
     /// <summary>
-    /// ƒS[ƒ‹‚ÌBGMÄ¶
+    /// ã‚´ãƒ¼ãƒ«æ™‚ã®BGMå†ç”Ÿ
     /// </summary>
     public void PlayGoalBgm()
     {
         if (!InternalData.GetIsBgmPlay())
         {
-            // Ä¶‚µ‚È‚¢İ’è‚Ìê‡
+            // å†ç”Ÿã—ãªã„è¨­å®šã®å ´åˆ
             return;
         }
 
         StopPlayingBgm();
 
-        // ƒS[ƒ‹‚ÌBGM‚Í1.5”{‘¬‚É‚·‚é
+        // ã‚´ãƒ¼ãƒ«æ™‚ã®BGMã¯1.5å€é€Ÿã«ã™ã‚‹
         audioSource.pitch = 1.5f;
 
-        // BGM‰¹Œ¹İ’è
+        // BGMéŸ³æºè¨­å®š
         audioSource.clip = goalBgm;
 
-        // BGMÄ¶
+        // BGMå†ç”Ÿ
         audioSource.Play();
     }
 
-    // Ä¶‚Ìƒ`ƒFƒbƒN
+    // å†ç”Ÿã®ãƒã‚§ãƒƒã‚¯
     public void StopPlayingBgm()
     {
         if (audioSource.isPlaying)

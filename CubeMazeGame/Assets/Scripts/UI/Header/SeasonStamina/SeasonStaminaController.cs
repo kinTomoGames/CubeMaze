@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using API;
 using PlayFab;
@@ -33,10 +33,10 @@ namespace SeasonStamina
         {
             var stamina = InternalData.GetNowSeasonStamina();
 
-            // ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‰æ‘œ‚ğXV
+            // ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠç”»åƒã‚’æ›´æ–°
             UpdateSeasonStaminaImage(stamina);
 
-            // ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğXV‚·‚é
+            // ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’æ›´æ–°ã™ã‚‹
             UpdateSeasonStamina();
         }
 
@@ -46,7 +46,7 @@ namespace SeasonStamina
         }
 
         /// <summary>
-        /// ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‰æ‘œ‚ÌXV
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠç”»åƒã®æ›´æ–°
         /// </summary>
         /// <param name="stamina"></param>
         private void UpdateSeasonStaminaImage(int stamina)
@@ -77,7 +77,7 @@ namespace SeasonStamina
         }
 
         /// <summary>
-        /// ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğXV‚·‚é
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’æ›´æ–°ã™ã‚‹
         /// </summary>
         public void UpdateSeasonStamina(Action<bool, bool> callback = null)
         {
@@ -85,83 +85,83 @@ namespace SeasonStamina
             {
                 this.callback = callback;
             }
-            // Œ»İ‚ÌƒT[ƒo[ŠÔ‚ğæ“¾‚·‚é
+            // ç¾åœ¨ã®ã‚µãƒ¼ãƒãƒ¼æ™‚é–“ã‚’å–å¾—ã™ã‚‹
             ServerTimeApi.GetServerNowTime((isSuccess, nowTime, beforeTime) =>
             {
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     returnData(false, false);
                     return;
                 }
 
                 if (beforeTime == null)
                 {
-                    // ŠÔ‚ª•Û‘¶‚³‚ê‚Ä‚¢‚È‚¢ê‡
+                    // æ™‚é–“ãŒä¿å­˜ã•ã‚Œã¦ã„ãªã„å ´åˆ
                     returnData(true, false);
                     return;
                 }
 
                 if (nowTime.Date > beforeTime.Value.Date)
                 {
-                    // “ú‚ª•ÏX‚³‚ê‚Ä‚¢‚éê‡AƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğãŒÀ‚Ü‚Å‰ñ•œ‚³‚¹‚é
+                    // æ—¥æ™‚ãŒå¤‰æ›´ã•ã‚Œã¦ã„ã‚‹å ´åˆã€ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’ä¸Šé™ã¾ã§å›å¾©ã•ã›ã‚‹
                     UpdateMaxSeasonStamina();
                     return;
                 }
 
-                // “ú‚ª•ÏX‚³‚ê‚Ä‚¢‚È‚¢ê‡
+                // æ—¥æ™‚ãŒå¤‰æ›´ã•ã‚Œã¦ã„ãªã„å ´åˆ
                 returnData(true, false);
             });
         }
 
         /// <summary>
-        /// ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğÅ‘å‚Ü‚ÅXV‚·‚é
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’æœ€å¤§ã¾ã§æ›´æ–°ã™ã‚‹
         /// </summary>
         private void UpdateMaxSeasonStamina()
         {
-            // Œ»İ‚ÌƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğæ“¾‚·‚é
+            // ç¾åœ¨ã®ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’å–å¾—ã™ã‚‹
             SeasonApi.GetSeasonStamina((isSuccess, season) =>
             {
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     returnData(false, false);
                     return;
                 }
-                // ¬Œ÷
+                // æˆåŠŸæ™‚
 
                 if (season < SEASON_STAMINA_MAX_COUNT)
                 {
-                    // ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ªÅ‘å’l‚æ‚è­‚È‚¢ê‡AÅ‘å’l‚Ü‚Å‰ñ•œ‚·‚é
+                    // ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠãŒæœ€å¤§å€¤ã‚ˆã‚Šå°‘ãªã„å ´åˆã€æœ€å¤§å€¤ã¾ã§å›å¾©ã™ã‚‹
                     SaveMaxSeasonStamina();
                 }
                 else
                 {
-                    // Šù‚ÉƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ªÅ‘å’l‚Ìê‡
+                    // æ—¢ã«ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠãŒæœ€å¤§å€¤ã®å ´åˆ
                     returnData(true, false);
                 }
             });
         }
 
         /// <summary>
-        /// ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğÅ‘å‚Ü‚Å‰ñ•œ‚³‚¹‚é
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’æœ€å¤§ã¾ã§å›å¾©ã•ã›ã‚‹
         /// </summary>
         private void SaveMaxSeasonStamina()
         {
-            // ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğÅ‘å‚Ü‚Å‰ñ•œ‚³‚¹‚é
+            // ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’æœ€å¤§ã¾ã§å›å¾©ã•ã›ã‚‹
             SeasonApi.SaveSeasonStamina(SEASON_STAMINA_MAX_COUNT, isSuccess =>
             {
                 if (!isSuccess)
                 {
-                    // ƒGƒ‰[
+                    // ã‚¨ãƒ©ãƒ¼æ™‚
                     returnData(false, false);
                     return;
                 }
-                // ¬Œ÷
-                // ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‰æ‘œ‚ÌXV
+                // æˆåŠŸæ™‚
+                // ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠç”»åƒã®æ›´æ–°
                 UpdateSeasonStaminaImage(SEASON_STAMINA_MAX_COUNT);
 
-                // ƒXƒ^ƒ~ƒi‚ğ•Û‘¶‚µ‚Ä‚¨‚­
+                // ã‚¹ã‚¿ãƒŸãƒŠã‚’ä¿å­˜ã—ã¦ãŠã
                 InternalData.SaveNowSeasonStamina(SEASON_STAMINA_MAX_COUNT);
 
                 Debug.Log("Success SaveMaxSeasonStamina");
@@ -171,10 +171,10 @@ namespace SeasonStamina
         }
 
         /// <summary>
-        /// ƒf[ƒ^•Ô‹p—pƒƒ\ƒbƒh
+        /// ãƒ‡ãƒ¼ã‚¿è¿”å´ç”¨ãƒ¡ã‚½ãƒƒãƒ‰
         /// </summary>
-        /// <param name="isSuccess">¬Œ÷‚µ‚½‚©‚Ç‚¤‚©</param>
-        /// <param name="isUpdatingMaxSeasonStamina">Max‚Ü‚ÅƒXƒ^ƒ~ƒi‚ğ‰ñ•œ‚µ‚½‚©‚Ç‚¤‚©</param>
+        /// <param name="isSuccess">æˆåŠŸã—ãŸã‹ã©ã†ã‹</param>
+        /// <param name="isUpdatingMaxSeasonStamina">Maxã¾ã§ã‚¹ã‚¿ãƒŸãƒŠã‚’å›å¾©ã—ãŸã‹ã©ã†ã‹</param>
         private void returnData(bool isSuccess, bool isUpdatingMaxSeasonStamina)
         {
             if (callback == null)

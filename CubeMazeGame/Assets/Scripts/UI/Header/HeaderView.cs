@@ -1,4 +1,4 @@
-using Home;
+ï»¿using Home;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -33,9 +33,9 @@ namespace Header
 
         public override void Init(string playerName, int playerLevel)
         {
-            // ƒz[ƒ€‰æ–Ê‚©‚Ç‚¤‚©
+            // ãƒ›ãƒ¼ãƒ ç”»é¢ã‹ã©ã†ã‹
             bool isHomeScene = SceneManager.GetActiveScene().name == OutGameScenes.HomeScene.ToString();
-            // ƒz[ƒ€‰æ–Ê‚Ìê‡Aƒz[ƒ€ƒ{ƒ^ƒ“‚ğ”ñ•\¦‚É‚·‚é
+            // ãƒ›ãƒ¼ãƒ ç”»é¢ã®å ´åˆã€ãƒ›ãƒ¼ãƒ ãƒœã‚¿ãƒ³ã‚’éè¡¨ç¤ºã«ã™ã‚‹
             backButton.gameObject.SetActive(!isHomeScene);
 
             nameText.text = playerName;
@@ -55,7 +55,7 @@ namespace Header
         }
 
         /// <summary>
-        /// ƒV[ƒYƒ“‚Ì•\¦İ’è
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã®è¡¨ç¤ºè¨­å®š
         /// </summary>
         /// <param name="season"></param>
         /// <param name="seasonDate"></param>

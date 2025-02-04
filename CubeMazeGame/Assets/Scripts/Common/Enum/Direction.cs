@@ -1,5 +1,5 @@
-/// <summary>
-/// •ûŒü‚Ìí—Ş
+ï»¿/// <summary>
+/// æ–¹å‘ã®ç¨®é¡
 /// </summary>
 public enum Direction
 {

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 
 public interface ICrossKeyPad
@@ -7,7 +7,7 @@ public interface ICrossKeyPad
 }
 
 /// <summary>
-/// \šƒL[‚Ìİ’è
+/// åå­—ã‚­ãƒ¼ã®è¨­å®š
 /// </summary>
 public class CrossKeyPad : MonoBehaviour
 {
@@ -23,12 +23,12 @@ public class CrossKeyPad : MonoBehaviour
     [SerializeField]
     private Button backButton = default;
 
-    // \šƒL[ƒCƒ“ƒ^[ƒtƒF[ƒX
+    // åå­—ã‚­ãƒ¼ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
     private ICrossKeyPad crossKeyPadInterface;
 
     void Start()
     {
-        // ƒ{ƒ^ƒ“‚Ì“o˜^
+        // ãƒœã‚¿ãƒ³ã®ç™»éŒ²
         rightButton.onClick.AddListener(OnClickRightButton);
         leftButton.onClick.AddListener(OnClickLeftButton);
         backButton.onClick.AddListener(OnClickBackButton);
@@ -52,9 +52,9 @@ public class CrossKeyPad : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒNƒŠƒbƒNƒCƒxƒ“ƒgƒCƒ“ƒ^[ƒtƒF[ƒX‘—M
+    /// ã‚¯ãƒªãƒƒã‚¯ã‚¤ãƒ™ãƒ³ãƒˆã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹é€ä¿¡
     /// </summary>
-    /// <param name="direction">•ûŒü</param>
+    /// <param name="direction">æ–¹å‘</param>
     private void SendClickInterface(Direction direction)
     {
         crossKeyPadInterface.OnClick(direction);

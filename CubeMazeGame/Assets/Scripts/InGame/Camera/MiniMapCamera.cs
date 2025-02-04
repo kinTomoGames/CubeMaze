@@ -1,9 +1,9 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// “Æ©‚Åì¬‚µ‚½ƒ~ƒjƒ}ƒbƒv(Œ»İ‚Íg—p‚µ‚Ä‚È‚¢)
+/// ç‹¬è‡ªã§ä½œæˆã—ãŸãƒŸãƒ‹ãƒãƒƒãƒ—(ç¾åœ¨ã¯ä½¿ç”¨ã—ã¦ãªã„)
 /// </summary>
 public class MiniMapCamera : MonoBehaviour
 {

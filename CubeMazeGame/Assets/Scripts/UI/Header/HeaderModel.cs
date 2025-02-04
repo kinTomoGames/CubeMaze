@@ -1,4 +1,4 @@
-using PlayFab.ClientModels;
+ï»¿using PlayFab.ClientModels;
 using PlayFab;
 using UnityEngine;
 using System;
@@ -9,7 +9,7 @@ namespace Header
 {
     public class HeaderModel : MonoBehaviour
     {
-        // ƒV[ƒYƒ“‚ğæ“¾‚·‚é
+        // ã‚·ãƒ¼ã‚ºãƒ³ã‚’å–å¾—ã™ã‚‹
         public void GetSeason(Action<bool, SeasonData> callback)
         {
             SeasonApi.GetSeason((isSuccess, seasonDataList, seasonData) =>

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Data;
@@ -15,7 +15,7 @@ namespace API
         private const string SEASON_FORMAT = "yyyy/MM/dd";
 
         /// <summary>
-        /// ƒV[ƒYƒ“‚Ìæ“¾
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã®å–å¾—
         /// </summary>
         /// <param name="callback"></param>
         public static void GetSeason(Action<bool, SeasonDataList, SeasonData> callback)
@@ -32,21 +32,21 @@ namespace API
 
                 Debug.Log("season:" + seasonResultData);
 
-                // ƒGƒXƒP[ƒv•¶š‚ğ³í‚ÈJSON‚É•ÏŠ·
+                // ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—æ–‡å­—ã‚’æ­£å¸¸ãªJSONã«å¤‰æ›
                 string decodedJsonString = seasonResultData.Replace("\\\"", "\"");
 
-                // JSON”z—ñ‚ğƒ‰ƒbƒv‚µ‚Äƒp[ƒX
+                // JSONé…åˆ—ã‚’ãƒ©ãƒƒãƒ—ã—ã¦ãƒ‘ãƒ¼ã‚¹
                 var seasonDataList = JsonUtility.FromJson<SeasonDataList>(decodedJsonString);
 
-                // ƒT[ƒo[ŠÔ‚ğæ“¾‚·‚é
+                // ã‚µãƒ¼ãƒãƒ¼æ™‚é–“ã‚’å–å¾—ã™ã‚‹
                 ServerTimeApi.GetServerNowTime((isSuccess, nowTime, beforeTime) =>
                 {
                     if (!isSuccess)
                     {
-                        // ƒGƒ‰[
+                        // ã‚¨ãƒ©ãƒ¼æ™‚
                         return;
                     }
-                    // ¬Œ÷
+                    // æˆåŠŸæ™‚
                     foreach (var seasonData in seasonDataList.SeasonData)
                     {
                         var seasonStartDateString = seasonData.start_date.Split(" ")[0];
@@ -57,7 +57,7 @@ namespace API
 
                         if (seasonStartDate <= nowTime && nowTime <= seasonEndDate)
                         {
-                            // ƒV[ƒYƒ“’†‚Ìê‡
+                            // ã‚·ãƒ¼ã‚ºãƒ³ä¸­ã®å ´åˆ
                             callback.Invoke(true, seasonDataList, seasonData);
                             return;
                         }
@@ -73,14 +73,14 @@ namespace API
         }
 
         /// <summary>
-        /// ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğæ“¾‚·‚é
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’å–å¾—ã™ã‚‹
         /// </summary>
         public static void GetSeasonStamina(Action<bool, int> callback)
         {
             var request = new GetUserDataRequest
             {
                 PlayFabId = InternalData.GetPlayFabId(),
-                Keys = new List<string> { SEASON_STAMINA_KEY } // ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğw’è
+                Keys = new List<string> { SEASON_STAMINA_KEY } // ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’æŒ‡å®š
             };
 
             PlayFabClientAPI.GetUserData(request, result =>
@@ -89,7 +89,7 @@ namespace API
                 int seasonStamina = 0;
                 if (result.Data != null && result.Data.ContainsKey(SEASON_STAMINA_KEY))
                 {
-                    // ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğæ“¾‚·‚é
+                    // ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’å–å¾—ã™ã‚‹
                     seasonStamina = int.Parse(result.Data[SEASON_STAMINA_KEY].Value);
                 }
 
@@ -102,7 +102,7 @@ namespace API
         }
 
         /// <summary>
-        /// ƒV[ƒYƒ“ƒXƒ^ƒ~ƒi‚ğ•Û‘¶‚·‚é
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã‚¹ã‚¿ãƒŸãƒŠã‚’ä¿å­˜ã™ã‚‹
         /// </summary>
         public static void SaveSeasonStamina(int stamina, Action<bool> callback)
         {
@@ -121,7 +121,7 @@ namespace API
                 callback.Invoke(true);
             }, error =>
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 Debug.LogError("Failed SaveSeasonStamina statusCode:" + error.HttpCode + " errorMessage:" + error.GenerateErrorReport());
                 callback.Invoke(false);
             });

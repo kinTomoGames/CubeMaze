@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Data
@@ -17,7 +17,7 @@ namespace Data
             }
         }
 
-        // ƒŠƒXƒg‚ÅŠÇ—
+        // ãƒªã‚¹ãƒˆã§ç®¡ç†
         private List<MazeSelectData> dataList;
 
         public void Init()
@@ -29,28 +29,28 @@ namespace Data
         {
             if (dataList.Count > 0)
             {
-                // ƒŠƒXƒg‚É•¡”‚ ‚éê‡Ad•¡ƒ`ƒFƒbƒN‚·‚é
+                // ãƒªã‚¹ãƒˆã«è¤‡æ•°ã‚ã‚‹å ´åˆã€é‡è¤‡ãƒã‚§ãƒƒã‚¯ã™ã‚‹
                 for (int index = 0; index < dataList.Count; index++)
                 {
                     if (dataList[index].mazeTerrain == data.terrain)
                     {
-                        // “¯‚¶’nŒ`‚ªŠù‚ÉƒŠƒXƒg‚É‚ ‚éê‡
+                        // åŒã˜åœ°å½¢ãŒæ—¢ã«ãƒªã‚¹ãƒˆã«ã‚ã‚‹å ´åˆ
                         dataList[index].mazeDataList.Add(data);
                         return;
                     }
                 }
             }
-            // ‰‰ñ‚Ìê‡‚Ü‚½‚Í’nŒ`ƒf[ƒ^‚ª‚Ü‚¾‚È‚¢ê‡
-            // ’nŒ`ƒf[ƒ^‚ğƒZƒbƒg‚µ‚Ä–À˜H‘I‘ğƒf[ƒ^‚ğV‹Kì¬
+            // åˆå›ã®å ´åˆã¾ãŸã¯åœ°å½¢ãƒ‡ãƒ¼ã‚¿ãŒã¾ã ãªã„å ´åˆ
+            // åœ°å½¢ãƒ‡ãƒ¼ã‚¿ã‚’ã‚»ãƒƒãƒˆã—ã¦è¿·è·¯é¸æŠãƒ‡ãƒ¼ã‚¿ã‚’æ–°è¦ä½œæˆ
             MazeSelectData mazeSelectData = new MazeSelectData(data.terrain);
-            // –À˜Hƒf[ƒ^‚ğ’Ç‰Á
+            // è¿·è·¯ãƒ‡ãƒ¼ã‚¿ã‚’è¿½åŠ 
             mazeSelectData.mazeDataList.Add(data);
 
             dataList.Add(mazeSelectData);
         }
 
         /// <summary>
-        /// –À˜H‚Ì’nŒ`‚Ì”‚ğæ“¾
+        /// è¿·è·¯ã®åœ°å½¢ã®æ•°ã‚’å–å¾—
         /// </summary>
         /// <returns></returns>
         public int GetMazeTerrainCount()
@@ -59,7 +59,7 @@ namespace Data
         }
 
         /// <summary>
-        /// ’nŒ`‚©‚çÅ‘å‚ÌƒŒƒxƒ‹”‚ğæ“¾‚·‚é
+        /// åœ°å½¢ã‹ã‚‰æœ€å¤§ã®ãƒ¬ãƒ™ãƒ«æ•°ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         /// <returns></returns>
         public int GetLevelCount(MazeTerrain terrain)
@@ -68,7 +68,7 @@ namespace Data
             {
                 if (data.mazeTerrain == terrain)
                 {
-                    // “¯‚¶’nŒ`‚Ìê‡‚Ì–À˜Hƒf[ƒ^‚Ì”(Å‘åƒŒƒxƒ‹”)‚ğ•Ô‚·
+                    // åŒã˜åœ°å½¢ã®å ´åˆã®è¿·è·¯ãƒ‡ãƒ¼ã‚¿ã®æ•°(æœ€å¤§ãƒ¬ãƒ™ãƒ«æ•°)ã‚’è¿”ã™
                     return data.mazeDataList.Count;
                 }
             }
@@ -76,7 +76,7 @@ namespace Data
         }
 
         /// <summary>
-        /// ƒf[ƒ^ƒCƒ“ƒfƒbƒNƒX‚©‚ç–À˜H‚Ì’nŒ`î•ñ‚ğæ“¾‚·‚é
+        /// ãƒ‡ãƒ¼ã‚¿ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‹ã‚‰è¿·è·¯ã®åœ°å½¢æƒ…å ±ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         /// <param name="index"></param>
         /// <returns></returns>
@@ -86,10 +86,10 @@ namespace Data
         }
 
         /// <summary>
-        /// –À˜H‚ÌƒV[ƒ“–¼‚ğæ“¾‚·‚é
+        /// è¿·è·¯ã®ã‚·ãƒ¼ãƒ³åã‚’å–å¾—ã™ã‚‹
         /// </summary>
-        /// <param name="selectedThumbnailIndex">ƒTƒ€ƒlƒCƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
-        /// <param name="levelIndex">ƒŒƒxƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
+        /// <param name="selectedThumbnailIndex">ã‚µãƒ ãƒã‚¤ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+        /// <param name="levelIndex">ãƒ¬ãƒ™ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
         /// <returns></returns>
         public string GetMazeSceneName(int selectedThumbnailIndex, int levelIndex)
         {
@@ -97,10 +97,10 @@ namespace Data
         }
 
         /// <summary>
-        /// –À˜H‚ÌŠl“¾ŒoŒ±’l‚ğæ“¾‚·‚é
+        /// è¿·è·¯ã®ç²å¾—çµŒé¨“å€¤ã‚’å–å¾—ã™ã‚‹
         /// </summary>
-        /// <param name="selectedThumbnailIndex">ƒTƒ€ƒlƒCƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
-        /// <param name="levelIndex">ƒŒƒxƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
+        /// <param name="selectedThumbnailIndex">ã‚µãƒ ãƒã‚¤ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+        /// <param name="levelIndex">ãƒ¬ãƒ™ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
         /// <returns></returns>
         public int GetMazeExp(int selectedThumbnailIndex, int levelIndex)
         {
@@ -108,10 +108,10 @@ namespace Data
         }
 
         /// <summary>
-        /// –À˜H‚Ìƒ}ƒbƒvŠg‘åãŒÀ‚ğæ“¾‚·‚é
+        /// è¿·è·¯ã®ãƒãƒƒãƒ—æ‹¡å¤§ä¸Šé™ã‚’å–å¾—ã™ã‚‹
         /// </summary>
-        /// <param name="selectedThumbnailIndex">ƒTƒ€ƒlƒCƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
-        /// <param name="levelIndex">ƒŒƒxƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
+        /// <param name="selectedThumbnailIndex">ã‚µãƒ ãƒã‚¤ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+        /// <param name="levelIndex">ãƒ¬ãƒ™ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
         /// <returns></returns>
         public int GetMazeFullScreenMaxCount(int selectedThumbnailIndex, int levelIndex)
         {
@@ -119,10 +119,10 @@ namespace Data
         }
 
         /// <summary>
-        /// –À˜H‚ª‰ğ•ú‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
+        /// è¿·è·¯ãŒè§£æ”¾ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
         /// </summary>
-        /// <param name="selectedThumbnailIndex">ƒTƒ€ƒlƒCƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
-        /// <param name="levelIndex">ƒŒƒxƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
+        /// <param name="selectedThumbnailIndex">ã‚µãƒ ãƒã‚¤ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+        /// <param name="levelIndex">ãƒ¬ãƒ™ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
         /// <returns></returns>
         public bool GetIsOpenMaze(int selectedThumbnailIndex, int levelIndex)
         {
@@ -130,10 +130,10 @@ namespace Data
         }
 
         /// <summary>
-        /// –À˜H‚ª‰ğ•úğŒ
+        /// è¿·è·¯ãŒè§£æ”¾æ¡ä»¶
         /// </summary>
-        /// <param name="selectedThumbnailIndex">ƒTƒ€ƒlƒCƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
-        /// <param name="levelIndex">ƒŒƒxƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
+        /// <param name="selectedThumbnailIndex">ã‚µãƒ ãƒã‚¤ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+        /// <param name="levelIndex">ãƒ¬ãƒ™ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
         /// <returns></returns>
         public string GetMazeOpenCondition(int selectedThumbnailIndex, int levelIndex)
         {
@@ -141,10 +141,10 @@ namespace Data
         }
 
         /// <summary>
-        /// –À˜Hƒ‰ƒ“ƒLƒ“ƒO•ñV‚ğæ“¾‚·‚é
+        /// è¿·è·¯ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬ã‚’å–å¾—ã™ã‚‹
         /// </summary>
-        /// <param name="selectedThumbnailIndex">ƒTƒ€ƒlƒCƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
-        /// <param name="levelIndex">ƒŒƒxƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX</param>
+        /// <param name="selectedThumbnailIndex">ã‚µãƒ ãƒã‚¤ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+        /// <param name="levelIndex">ãƒ¬ãƒ™ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
         /// <returns></returns>
         public List<MazeRankingReward> GetMazeRankingRewards(int selectedThumbnailIndex, int levelIndex)
         {
@@ -152,7 +152,7 @@ namespace Data
         }
 
         /// <summary>
-        /// –À˜H‚Ì’nŒ`•\¦—pƒeƒLƒXƒg‚ğæ“¾‚·‚é
+        /// è¿·è·¯ã®åœ°å½¢è¡¨ç¤ºç”¨ãƒ†ã‚­ã‚¹ãƒˆã‚’å–å¾—ã™ã‚‹
         /// </summary>
         /// <param name="terrain"></param>
         /// <returns></returns>
@@ -161,11 +161,11 @@ namespace Data
             switch (terrain)
             {
                 case MazeTerrain.RedBrick:
-                    return "ÔƒŒƒ“ƒK";
+                    return "èµ¤ãƒ¬ãƒ³ã‚¬";
                 case MazeTerrain.WhiteBrick:
-                    return "”’ƒŒƒ“ƒK";
+                    return "ç™½ãƒ¬ãƒ³ã‚¬";
                 case MazeTerrain.Season:
-                    return string.Format("ƒV[ƒYƒ“ {0}", levelIndex);
+                    return string.Format("ã‚·ãƒ¼ã‚ºãƒ³ {0}", levelIndex);
                 default:
                     return "";
             }

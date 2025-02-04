@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using API;
@@ -17,9 +17,9 @@ namespace MazeSelect
         private IMazeSelectModelEventDelegate eventDelegate;
 
         /// <summary>
-        /// –À˜Hƒf[ƒ^‚ğæ“¾‚·‚é
+        /// è¿·è·¯ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã™ã‚‹
         /// </summary>
-        /// <param name="eventDelegate">ƒR[ƒ‹ƒoƒbƒN</param>
+        /// <param name="eventDelegate">ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯</param>
         public void GetMazeData(IMazeSelectModelEventDelegate eventDelegate)
         {
             this.eventDelegate = eventDelegate;
@@ -28,16 +28,16 @@ namespace MazeSelect
         }
 
         /// <summary>
-        /// –À˜Hƒf[ƒ^‚ğæ“¾‚µ‚½Œã‚ÌƒR[ƒ‹ƒoƒbƒN
+        /// è¿·è·¯ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã—ãŸå¾Œã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
         /// </summary>
-        /// <param name="data">–À˜Hƒf[ƒ^ƒŠƒXƒg</param>
+        /// <param name="data">è¿·è·¯ãƒ‡ãƒ¼ã‚¿ãƒªã‚¹ãƒˆ</param>
         private void OnLoadData(bool isSuccess, List<MazeData> data, int season)
         {
             eventDelegate.OnMazeData(isSuccess, data, season);
         }
 
         /// <summary>
-        /// ƒV[ƒYƒ“‚Ìæ“¾
+        /// ã‚·ãƒ¼ã‚ºãƒ³ã®å–å¾—
         /// </summary>
         /// <param name="callback"></param>
         public void GetSeason(Action<bool, int> callback)
@@ -50,7 +50,7 @@ namespace MazeSelect
         }
 
         /// <summary>
-        /// g—pƒLƒƒƒ‰ƒNƒ^[‚ğæ“¾‚·‚é
+        /// ä½¿ç”¨ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚’å–å¾—ã™ã‚‹
         /// </summary>
         /// <returns></returns>
         public string GetUseCharacter()

@@ -1,9 +1,9 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 
 /// <summary>
-/// ƒvƒŒƒCƒ„[İ’è
+/// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼è¨­å®š
 /// </summary>
 public class Player : MonoBehaviour, ICamera, ILongButton
 {
@@ -18,10 +18,10 @@ public class Player : MonoBehaviour, ICamera, ILongButton
 
     private InGameManager gameManager = null;
 
-    // Œ»İ•ûŒü‚Ì‰Šú‰»
+    // ç¾åœ¨æ–¹å‘ã®åˆæœŸåŒ–
     private Direction nowDirection = Direction.Forward;
 
-    // •ûŒü‚ğ’è‹`‚·‚é
+    // æ–¹å‘ã‚’å®šç¾©ã™ã‚‹
     public Dictionary<Direction, Quaternion> playerDirection = new Dictionary<Direction, Quaternion>
         {
             { Direction.Forward, new Quaternion(0.0f, 0.0f, 0.0f, 1.0f) },
@@ -30,7 +30,7 @@ public class Player : MonoBehaviour, ICamera, ILongButton
             { Direction.Left, new Quaternion(0.0f, -0.7071068f, 0.0f, 0.7071068f) }
         };
 
-    // ƒvƒŒƒCƒ„[‚ªˆÚ“®’†‚©‚Ç‚¤‚©
+    // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒç§»å‹•ä¸­ã‹ã©ã†ã‹
     private bool isForwardPlayer = false;
 
     public bool IsForwardPlayer { get { return isForwardPlayer; } }
@@ -42,7 +42,7 @@ public class Player : MonoBehaviour, ICamera, ILongButton
 
     void Start()
     {
-        // ƒS[ƒ‹Œã‚ÌƒXƒs[ƒhİ’è
+        // ã‚´ãƒ¼ãƒ«å¾Œã®ã‚¹ãƒ”ãƒ¼ãƒ‰è¨­å®š
         goalSpeed = speed / 2;
     }
 
@@ -54,64 +54,64 @@ public class Player : MonoBehaviour, ICamera, ILongButton
         }
         if (!gameManager.IsStart)
         {
-            // ƒXƒ^[ƒg‚µ‚Ä‚¢‚È‚¢ê‡
+            // ã‚¹ã‚¿ãƒ¼ãƒˆã—ã¦ã„ãªã„å ´åˆ
             return;
         }
         if (gameManager.IsOpenFullScreenMap)
         {
-            // ƒ}ƒbƒv•\¦’†‚Í‰½‚à‚µ‚È‚¢
+            // ãƒãƒƒãƒ—è¡¨ç¤ºä¸­ã¯ä½•ã‚‚ã—ãªã„
             return;
         }
         if (gameManager.IsGoal)
         {
-            // ƒS[ƒ‹‚µ‚½ê‡‚Í1•b‘Oi‚·‚é
+            // ã‚´ãƒ¼ãƒ«ã—ãŸå ´åˆã¯1ç§’å‰é€²ã™ã‚‹
             GoalForward();
             return;
         }
         if (isForwardPlayer || Input.GetKey(KeyCode.L))
         {
-            // ‘Oi‚·‚é
+            // å‰é€²ã™ã‚‹
             Forword();
         }
     }
 
     /// <summary>
-    /// ƒS[ƒ‹Œã‚Ì‘Oi
+    /// ã‚´ãƒ¼ãƒ«å¾Œã®å‰é€²
     /// </summary>
     private void GoalForward()
     {
         if (!isFinish)
         {
-            // Œo‰ßŠÔ‚ğ‰ÁZ
+            // çµŒéæ™‚é–“ã‚’åŠ ç®—
             timer += Time.deltaTime;
 
             if (timer >= 1.0f)
             {
-                // 6•bŒo‰ß‚µ‚½ê‡
+                // 6ç§’çµŒéã—ãŸå ´åˆ
                 if (timer >= 6.0f)
                 {
-                    // 5•bŒo‰ß‚µ‚½ê‡
-                    // ƒ^ƒCƒ}[‚ğƒŠƒZƒbƒg
+                    // 5ç§’çµŒéã—ãŸå ´åˆ
+                    // ã‚¿ã‚¤ãƒãƒ¼ã‚’ãƒªã‚»ãƒƒãƒˆ
                     timer = 0.0f;
 
                     isFinish = true;
 
-                    // ƒQ[ƒ€ƒ}ƒl[ƒWƒƒ[‚ÉI—¹‚ğ’Ê’B
+                    // ã‚²ãƒ¼ãƒ ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã«çµ‚äº†ã‚’é€šé”
                     gameManager.OnFinishGame();
                 }
             }
             else
             {
-                // ƒXƒs[ƒh‚ğƒS[ƒ‹Œã—p‚Éİ’è
+                // ã‚¹ãƒ”ãƒ¼ãƒ‰ã‚’ã‚´ãƒ¼ãƒ«å¾Œç”¨ã«è¨­å®š
                 speed = goalSpeed;
-                // ‘Oi‚·‚é
+                // å‰é€²ã™ã‚‹
                 Forword();
             }
         }
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[‚ğˆÚ“®‚³‚¹‚é
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ç§»å‹•ã•ã›ã‚‹
     /// </summary>
     private void Forword()
     {
@@ -120,19 +120,19 @@ public class Player : MonoBehaviour, ICamera, ILongButton
         switch (nowDirection)
         {
             case Direction.Forward:
-                // ‘O
+                // å‰
                 pos.z += speed * Time.deltaTime;
                 break;
             case Direction.Back:
-                // Œã‚ë
+                // å¾Œã‚
                 pos.z -= speed * Time.deltaTime;
                 break;
             case Direction.Left:
-                // ¶
+                // å·¦
                 pos.x -= speed * Time.deltaTime;
                 break;
             case Direction.Right:
-                // ‰E
+                // å³
                 pos.x += speed * Time.deltaTime;
                 break;
         }
@@ -141,31 +141,31 @@ public class Player : MonoBehaviour, ICamera, ILongButton
     }
 
     /// <summary>
-    /// ƒJƒƒ‰•ûŒü‚ª•ÏX‚³‚ê‚½‚ÉƒR[ƒ‹ƒoƒbƒN
+    /// ã‚«ãƒ¡ãƒ©æ–¹å‘ãŒå¤‰æ›´ã•ã‚ŒãŸæ™‚ã«ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
     /// </summary>
-    /// <param name="direction">ƒJƒƒ‰•ûŒü</param>
+    /// <param name="direction">ã‚«ãƒ¡ãƒ©æ–¹å‘</param>
     public void OnCameraDirection(Direction direction)
     {
-        // ƒvƒŒƒCƒ„[‚ğ‰ñ“]‚³‚¹‚é
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å›è»¢ã•ã›ã‚‹
         SetPlayerRotation(direction);
     }
 
     /// <summary>
-    /// ‘Oiƒ{ƒ^ƒ“‚Ìƒƒ“ƒOƒNƒŠƒbƒNƒnƒ“ƒhƒŠƒ“ƒOƒR[ƒ‹ƒoƒbƒN
+    /// å‰é€²ãƒœã‚¿ãƒ³ã®ãƒ­ãƒ³ã‚°ã‚¯ãƒªãƒƒã‚¯ãƒãƒ³ãƒ‰ãƒªãƒ³ã‚°ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯
     /// </summary>
-    /// <param name="isClicking">ƒƒ“ƒOƒNƒŠƒbƒNAtrue</param>
+    /// <param name="isClicking">ãƒ­ãƒ³ã‚°ã‚¯ãƒªãƒƒã‚¯æ™‚ã€true</param>
     public void OnLongClick(bool isClicking)
     {
         isForwardPlayer = isClicking;
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[‚ğ‰ñ“]‚³‚¹‚é
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å›è»¢ã•ã›ã‚‹
     /// </summary>
-    /// <param name="tmpNowDirection">Œ»İ‚Ì•ûŒü</param>
+    /// <param name="tmpNowDirection">ç¾åœ¨ã®æ–¹å‘</param>
     private void SetPlayerRotation(Direction tmpNowDirection)
     {
-        // ƒvƒŒƒCƒ„[‚ğ‰ñ“]
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å›è»¢
         transform.rotation = playerDirection[tmpNowDirection];
 
         nowDirection = tmpNowDirection;

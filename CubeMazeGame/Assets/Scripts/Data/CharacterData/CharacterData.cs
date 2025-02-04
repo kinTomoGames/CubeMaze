@@ -1,10 +1,10 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 
 namespace Data
 {
     /// <summary>
-    /// ƒNƒ‰ƒCƒAƒ“ƒg‘¤‚ÌƒLƒƒƒ‰ƒNƒ^[ƒf[ƒ^
+    /// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆå´ã®ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ãƒ‡ãƒ¼ã‚¿
     /// </summary>
     [Serializable]
     public class CharacterData
@@ -26,7 +26,7 @@ namespace Data
     }
 
     /// <summary>
-    /// ƒT[ƒo[‘¤‚ÌƒLƒƒƒ‰ƒNƒ^[ƒf[ƒ^
+    /// ã‚µãƒ¼ãƒãƒ¼å´ã®ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ãƒ‡ãƒ¼ã‚¿
     /// </summary>
     [Serializable]
     public class CharacterDataJson
@@ -37,7 +37,7 @@ namespace Data
     }
 
     /// <summary>
-    /// ƒT[ƒo[‘¤‚ÌƒLƒƒƒ‰ƒNƒ^[ƒf[ƒ^ƒŠƒXƒg
+    /// ã‚µãƒ¼ãƒãƒ¼å´ã®ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ãƒ‡ãƒ¼ã‚¿ãƒªã‚¹ãƒˆ
     /// </summary>
     [Serializable]
     public class CharacterDataJsonList

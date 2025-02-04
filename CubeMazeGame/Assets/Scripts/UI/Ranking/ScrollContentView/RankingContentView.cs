@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using Data;
 using TMPro;
@@ -29,9 +29,9 @@ public class RankingContentView : MonoBehaviour
         userLevelText.text = string.Format("Lv. {0}", level.ToString());
         userNameText.text = name;
 
-        // ƒLƒƒƒ‰ƒNƒ^[ƒAƒCƒRƒ“ƒpƒX‚ğæ“¾‚·‚é
+        // ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã‚¢ã‚¤ã‚³ãƒ³ãƒ‘ã‚¹ã‚’å–å¾—ã™ã‚‹
         string characterIconPath = string.Format("Texture/CharacterIcon/{0}_Character", useCharacterName);
-        // ƒAƒCƒRƒ“‚ğİ’è
+        // ã‚¢ã‚¤ã‚³ãƒ³ã‚’è¨­å®š
         useCharacterIcon.sprite = Resources.Load<Sprite>(characterIconPath);
 
         timeText.text = GetTime(scoreTime);
@@ -39,7 +39,7 @@ public class RankingContentView : MonoBehaviour
 
     private string GetTime(int scoreTime)
     {
-        // ƒXƒRƒA‚É-1‚ğŠ|‚¯‚ÄŒ³‚Ìƒ^ƒCƒ€‚Ì’l‚É•ÏX
+        // ã‚¹ã‚³ã‚¢ã«-1ã‚’æ›ã‘ã¦å…ƒã®ã‚¿ã‚¤ãƒ ã®å€¤ã«å¤‰æ›´
         string timeString = (scoreTime * (-1)).ToString();
 
         var timeList = SplitStringFromEnd(timeString, 2);
@@ -54,19 +54,19 @@ public class RankingContentView : MonoBehaviour
         List<string> chunks = new List<string>();
         for (int i = input.Length; i > 0; i -= chunkSize)
         {
-            int startIndex = Mathf.Max(0, i - chunkSize); // ”ÍˆÍ‚ğ’´‚¦‚È‚¢‚æ‚¤‚É’²®
+            int startIndex = Mathf.Max(0, i - chunkSize); // ç¯„å›²ã‚’è¶…ãˆãªã„ã‚ˆã†ã«èª¿æ•´
             chunks.Add(input.Substring(startIndex, i - startIndex));
         }
         return chunks;
     }
     private string FormatTimeString(List<string> chunks)
     {
-        // •K—v‚È’l‚ğ‰Šú‰»
-        string milliseconds = chunks[0]; // ÅŒã‚Ì—v‘f‚ªƒ~ƒŠ•b
-        string seconds = chunks.Count > 1 ? chunks[1] : "00"; // •b
-        string minutes = chunks.Count > 2 ? chunks[2] : "0"; // •ª
+        // å¿…è¦ãªå€¤ã‚’åˆæœŸåŒ–
+        string milliseconds = chunks[0]; // æœ€å¾Œã®è¦ç´ ãŒãƒŸãƒªç§’
+        string seconds = chunks.Count > 1 ? chunks[1] : "00"; // ç§’
+        string minutes = chunks.Count > 2 ? chunks[2] : "0"; // åˆ†
 
-        // ƒtƒH[ƒ}ƒbƒg‚³‚ê‚½•¶š—ñ‚ğ¶¬
+        // ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã•ã‚ŒãŸæ–‡å­—åˆ—ã‚’ç”Ÿæˆ
         return string.Format("{0}:{1:D2}.{2:D2}", int.Parse(minutes), int.Parse(seconds), int.Parse(milliseconds));
     }
 

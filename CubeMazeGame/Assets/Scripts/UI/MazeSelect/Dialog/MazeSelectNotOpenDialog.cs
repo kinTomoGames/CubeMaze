@@ -1,4 +1,4 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 
 namespace MazeSelect
@@ -17,8 +17,8 @@ namespace MazeSelect
 
         public void Init(IMazeSelectNotOpenDialogDelegate dialogDelegate, string openCondition)
         {
-            // ƒ_ƒCƒAƒƒOŠî”Õ‚Ì‰Šú‰»
-            this.Init("–À˜H‘I‘ğ", OnOkButton, OnCancelButton);
+            // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°åŸºç›¤ã®åˆæœŸåŒ–
+            this.Init("è¿·è·¯é¸æŠ", OnOkButton, OnCancelButton);
 
             this.messageText.text = openCondition;
 

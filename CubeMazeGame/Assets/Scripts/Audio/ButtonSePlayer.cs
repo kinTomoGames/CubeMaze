@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 
 namespace AudioPlayer
@@ -20,11 +20,11 @@ namespace AudioPlayer
         }
 
         /// <summary>
-        /// ƒ{ƒ^ƒ“SE‚ğÄ¶
+        /// ãƒœã‚¿ãƒ³SEã‚’å†ç”Ÿ
         /// </summary>
         public void OnPlayButtonSe()
         {
-            // ƒ{ƒ^ƒ“SE‚ğÄ¶
+            // ãƒœã‚¿ãƒ³SEã‚’å†ç”Ÿ
             seAudioScource.PlayOneShot(seAudioClip);
         }
     }

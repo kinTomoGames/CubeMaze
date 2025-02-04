@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using Cinemachine;
 using UnityEngine;
 
@@ -8,7 +8,7 @@ public interface ICamera
 }
 
 /// <summary>
-/// ƒJƒƒ‰İ’è
+/// ã‚«ãƒ¡ãƒ©è¨­å®š
 /// </summary>
 public class CameraFollow : MonoBehaviour, ICrossKeyPad
 {
@@ -18,36 +18,36 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
     [SerializeField]
     private InGameManager gameManager = default;
 
-    // ƒJƒƒ‰‚Ì’Ç]ƒXƒs[ƒh
+    // ã‚«ãƒ¡ãƒ©ã®è¿½å¾“ã‚¹ãƒ”ãƒ¼ãƒ‰
     [SerializeField]
     private float followSpeed = 1f;
 
-    // ƒvƒŒƒCƒ„[ƒIƒuƒWƒFƒNƒg
+    // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
     private Player player = null;
 
-    // ƒJƒƒ‰‚Ì‰ñ“]ƒXƒs[ƒh
+    // ã‚«ãƒ¡ãƒ©ã®å›è»¢ã‚¹ãƒ”ãƒ¼ãƒ‰
     [SerializeField]
     private float rotationSpeed = 1f;
 
-    // ‘Oi‚·‚é‚ÌƒJƒƒ‰‚ÆƒvƒŒƒCƒ„[‚Ì‹——£
+    // å‰é€²ã™ã‚‹æ™‚ã®ã‚«ãƒ¡ãƒ©ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è·é›¢
     private Vector3 forwordDiff;
 
-    // Œã‘Ş‚·‚é‚ÌƒJƒƒ‰‚ÆƒvƒŒƒCƒ„[‚Ì‹——£
+    // å¾Œé€€ã™ã‚‹æ™‚ã®ã‚«ãƒ¡ãƒ©ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è·é›¢
     private Vector3 backDiff;
 
-    // ‰EÜ‚·‚é‚ÌƒJƒƒ‰‚ÆƒvƒŒƒCƒ„[‚Ì‹——£
+    // å³æŠ˜ã™ã‚‹æ™‚ã®ã‚«ãƒ¡ãƒ©ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è·é›¢
     private Vector3 rightDiff;
 
-    // ¶Ü‚·‚é‚ÌƒJƒƒ‰‚ÆƒvƒŒƒCƒ„[‚Ì‹——£
+    // å·¦æŠ˜ã™ã‚‹æ™‚ã®ã‚«ãƒ¡ãƒ©ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è·é›¢
     private Vector3 leftDiff;
 
-    // ƒJƒƒ‰ƒCƒ“ƒ^[ƒtƒF[ƒX
+    // ã‚«ãƒ¡ãƒ©ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
     private ICamera cameraInterface;
 
-    // Œ»İ•ûŒü‚Ì‰Šú‰»
+    // ç¾åœ¨æ–¹å‘ã®åˆæœŸåŒ–
     private Direction nowDirection = Direction.Forward;
 
-    // •ûŒü‚ğ’è‹`‚·‚é
+    // æ–¹å‘ã‚’å®šç¾©ã™ã‚‹
     public Dictionary<Direction, Quaternion> cameraDirection = new Dictionary<Direction, Quaternion>
         {
             { Direction.Forward, new Quaternion(0.18911f, 0.00000f, 0.00000f, 0.98196f) },
@@ -62,21 +62,21 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
 
         cameraInterface = player.GetComponent<ICamera>();
 
-        // VirtualCamera‚ğƒvƒŒƒCƒ„[‚ÉŒü‚¯‚é‘Î‰
+        // VirtualCameraã‚’ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«å‘ã‘ã‚‹å¯¾å¿œ
         virtualCamera.LookAt = player.transform;
     }
 
     public void SetCameraTransform()
     {
-        // ‘Oi‚·‚é‚ÌƒJƒƒ‰‚ÆƒvƒŒƒCƒ„[‚Ì‰Šú‚Ì‹——£‚ğw’è
+        // å‰é€²ã™ã‚‹æ™‚ã®ã‚«ãƒ¡ãƒ©ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åˆæœŸã®è·é›¢ã‚’æŒ‡å®š
         forwordDiff = player.transform.position - this.transform.position;
-        // Œã‘Ş‚·‚é‚ÌƒJƒƒ‰‚ÆƒvƒŒƒCƒ„[‚Ì‰Šú‚Ì‹——£‚ğw’è
+        // å¾Œé€€ã™ã‚‹æ™‚ã®ã‚«ãƒ¡ãƒ©ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åˆæœŸã®è·é›¢ã‚’æŒ‡å®š
         backDiff = player.transform.position - this.transform.position - new Vector3(0.0f, 0.0f, 5.0f);
 
-        // ‰EÜ‚·‚é‚ÌƒJƒƒ‰‚ÆƒvƒŒƒCƒ„[‚Ì‰Šú‚Ì‹——£‚ğw’è
+        // å³æŠ˜ã™ã‚‹æ™‚ã®ã‚«ãƒ¡ãƒ©ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åˆæœŸã®è·é›¢ã‚’æŒ‡å®š
         rightDiff = player.transform.position - this.transform.position - new Vector3(-2.5f, 0.0f, 2.5f);
 
-        // ¶Ü‚·‚é‚ÌƒJƒƒ‰‚ÆƒvƒŒƒCƒ„[‚Ì‰Šú‚Ì‹——£‚ğw’è
+        // å·¦æŠ˜ã™ã‚‹æ™‚ã®ã‚«ãƒ¡ãƒ©ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åˆæœŸã®è·é›¢ã‚’æŒ‡å®š
         leftDiff = player.transform.position - this.transform.position - new Vector3(2.5f, 0.0f, 2.5f);
     }
 
@@ -88,30 +88,30 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
         }
         if (!gameManager.IsStart || gameManager.IsGoal)
         {
-            // ƒXƒ^[ƒg‘O‚Ü‚½‚ÍƒS[ƒ‹Œã‚Í‰½‚à‚µ‚È‚¢
+            // ã‚¹ã‚¿ãƒ¼ãƒˆå‰ã¾ãŸã¯ã‚´ãƒ¼ãƒ«å¾Œã¯ä½•ã‚‚ã—ãªã„
             return;
         }
 
         if (Input.GetKeyDown(KeyCode.W))
         {
-            // ‘Oi‚ÌƒL[‚Í”p~‚È‚Ì‚Å‰½‚à‚µ‚È‚­‚Ä‚æ‚¢
+            // å‰é€²ã®ã‚­ãƒ¼ã¯å»ƒæ­¢ãªã®ã§ä½•ã‚‚ã—ãªãã¦ã‚ˆã„
         }
         else if (Input.GetKeyDown(KeyCode.S))
         {
-            // Œã•û
-            // ƒJƒƒ‰‚Ì‰ñ“]ˆ—ŠJn
+            // å¾Œæ–¹
+            // ã‚«ãƒ¡ãƒ©ã®å›è»¢å‡¦ç†é–‹å§‹
             RotateCameraProcess(Direction.Back);
         }
         else if (Input.GetKeyDown(KeyCode.D))
         {
-            // ‰E‘¤
-            // ƒJƒƒ‰‚Ì‰ñ“]ˆ—ŠJn
+            // å³å´
+            // ã‚«ãƒ¡ãƒ©ã®å›è»¢å‡¦ç†é–‹å§‹
             RotateCameraProcess(Direction.Right);
         }
         else if (Input.GetKeyDown(KeyCode.A))
         {
-            //¶‘¤
-            // ƒJƒƒ‰‚Ì‰ñ“]ˆ—ŠJn
+            //å·¦å´
+            // ã‚«ãƒ¡ãƒ©ã®å›è»¢å‡¦ç†é–‹å§‹
             RotateCameraProcess(Direction.Left);
         }
     }
@@ -124,16 +124,16 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
         }
         if (!gameManager.IsStart || gameManager.IsGoal)
         {
-            // ƒXƒ^[ƒg‘O‚Ü‚½‚ÍƒS[ƒ‹Œã‚Í‰½‚à‚µ‚È‚¢
+            // ã‚¹ã‚¿ãƒ¼ãƒˆå‰ã¾ãŸã¯ã‚´ãƒ¼ãƒ«å¾Œã¯ä½•ã‚‚ã—ãªã„
             return;
         }
         if (gameManager.IsOpenFullScreenMap)
         {
-            // ƒ}ƒbƒv•\¦’†‚Í‰½‚à‚µ‚È‚¢
+            // ãƒãƒƒãƒ—è¡¨ç¤ºä¸­ã¯ä½•ã‚‚ã—ãªã„
             return;
         }
 
-        // ‘Oi‚©Œã‘Ş‚©‚Å‹——£ŠÔŠu‚ğİ’è
+        // å‰é€²ã‹å¾Œé€€ã‹ã§è·é›¢é–“éš”ã‚’è¨­å®š
         Vector3 distance = default;
 
         switch (nowDirection)
@@ -152,24 +152,24 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
                 break;
         }
 
-        // ƒAƒjƒ[ƒVƒ‡ƒ“‚ÌƒXƒs[ƒh‚ğİ’è
+        // ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®ã‚¹ãƒ”ãƒ¼ãƒ‰ã‚’è¨­å®š
         float animationSpeed = player.IsForwardPlayer ? Time.deltaTime * followSpeed : Time.deltaTime * rotationSpeed;
 
-        // üŒ`•âŠÔŠÖ”‚É‚æ‚éƒJƒƒ‰‚ÌˆÚ“®
+        // ç·šå½¢è£œé–“é–¢æ•°ã«ã‚ˆã‚‹ã‚«ãƒ¡ãƒ©ã®ç§»å‹•
         transform.position = Vector3.Lerp(this.transform.position, distance, animationSpeed);
     }
 
     private void RotateCameraProcess(Direction direction)
     {
-        // Œ»İ‚Ì•ûŒü‚ğæ“¾‚·‚é
+        // ç¾åœ¨ã®æ–¹å‘ã‚’å–å¾—ã™ã‚‹
         nowDirection = GetNowDirection();
 
         switch (direction)
         {
             case Direction.Right:
-                // ‰E‘¤
+                // å³å´
 
-                // Œ»İ‚Ì•ûŒü‚©‚ç‰ñ“]‚µ‚½Œã‚Ì•ûŒü‚ğæ“¾‚·‚é
+                // ç¾åœ¨ã®æ–¹å‘ã‹ã‚‰å›è»¢ã—ãŸå¾Œã®æ–¹å‘ã‚’å–å¾—ã™ã‚‹
                 switch (nowDirection)
                 {
                     case Direction.Forward:
@@ -187,9 +187,9 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
                 }
                 break;
             case Direction.Left:
-                //¶‘¤
+                //å·¦å´
 
-                // Œ»İ‚Ì•ûŒü‚©‚ç‰ñ“]‚µ‚½Œã‚Ì•ûŒü‚ğæ“¾‚·‚é
+                // ç¾åœ¨ã®æ–¹å‘ã‹ã‚‰å›è»¢ã—ãŸå¾Œã®æ–¹å‘ã‚’å–å¾—ã™ã‚‹
                 switch (nowDirection)
                 {
                     case Direction.Forward:
@@ -207,9 +207,9 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
                 }
                 break;
             case Direction.Back:
-                // Œã•û
+                // å¾Œæ–¹
 
-                // Œ»İ‚Ì•ûŒü‚©‚ç‰ñ“]‚µ‚½Œã‚Ì•ûŒü‚ğæ“¾‚·‚é
+                // ç¾åœ¨ã®æ–¹å‘ã‹ã‚‰å›è»¢ã—ãŸå¾Œã®æ–¹å‘ã‚’å–å¾—ã™ã‚‹
                 switch (nowDirection)
                 {
                     case Direction.Forward:
@@ -227,42 +227,42 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
                 }
                 break;
             case Direction.Forward:
-            // ‘Oi‚ÌƒL[‚Í‰½‚à‚µ‚È‚­‚Ä‚æ‚¢
+            // å‰é€²ã®ã‚­ãƒ¼ã¯ä½•ã‚‚ã—ãªãã¦ã‚ˆã„
             default:
                 return;
         }
 
-        // ƒvƒŒƒCƒ„[‚ğ’†S‚ÉƒJƒƒ‰‚ğ‰ñ“]
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ä¸­å¿ƒã«ã‚«ãƒ¡ãƒ©ã‚’å›è»¢
         RotateCamera(nowDirection);
     }
 
     /// <summary>
-    /// Œ»İ‚Ì•ûŒü‚ğæ“¾‚·‚é
-    /// Note::ƒfƒtƒHƒ‹ƒg’l‚É“ü‚é‚ÆƒoƒO‚é
+    /// ç¾åœ¨ã®æ–¹å‘ã‚’å–å¾—ã™ã‚‹
+    /// Note::ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå€¤ã«å…¥ã‚‹ã¨ãƒã‚°ã‚‹
     /// </summary>
-    /// <returns>Œ»İ‚Ì•ûŒü</returns>
+    /// <returns>ç¾åœ¨ã®æ–¹å‘</returns>
     private Direction GetNowDirection()
     {
         Quaternion direction = transform.rotation;
 
         if (AreQuaternionsEqual(direction, cameraDirection[Direction.Forward]))
         {
-            // ‘O•ûŒü
+            // å‰æ–¹å‘
             return Direction.Forward;
         }
         else if (AreQuaternionsEqual(direction, cameraDirection[Direction.Back]))
         {
-            // Œã‚ë•ûŒü
+            // å¾Œã‚æ–¹å‘
             return Direction.Back;
         }
         else if (AreQuaternionsEqual(direction, cameraDirection[Direction.Right]))
         {
-            // ‰E•ûŒü
+            // å³æ–¹å‘
             return Direction.Right;
         }
         else if (AreQuaternionsEqual(direction, cameraDirection[Direction.Left]))
         {
-            // ¶•ûŒü
+            // å·¦æ–¹å‘
             return Direction.Left;
         }
         else
@@ -272,20 +272,20 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
     }
 
     /// <summary>
-    /// ƒJƒƒ‰‚ğ‰ñ“]‚³‚¹‚é
+    /// ã‚«ãƒ¡ãƒ©ã‚’å›è»¢ã•ã›ã‚‹
     /// </summary>
     /// <param name="tmpNowdirection"></param>
     private void RotateCamera(Direction tmpNowdirection)
     {
-        // ƒvƒŒƒCƒ„[‚ğ’†S‚ÉƒJƒƒ‰‚ğ‰ñ“]
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ä¸­å¿ƒã«ã‚«ãƒ¡ãƒ©ã‚’å›è»¢
         transform.rotation = cameraDirection[tmpNowdirection];
 
-        // ƒCƒ“ƒ^[ƒtƒF[ƒX‚ÅƒJƒƒ‰‚Ì•ûŒü‚ª•Ï‚í‚Á‚½‚±‚Æ‚ğ’Ê’m‚·‚é
+        // ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã§ã‚«ãƒ¡ãƒ©ã®æ–¹å‘ãŒå¤‰ã‚ã£ãŸã“ã¨ã‚’é€šçŸ¥ã™ã‚‹
         cameraInterface.OnCameraDirection(nowDirection);
     }
 
     /// <summary>
-    /// ƒNƒH[ƒ^ƒjƒIƒ“”äŠr: ¬‚³‚ÈŒë·‚ğ‹–—e
+    /// ã‚¯ã‚©ãƒ¼ã‚¿ãƒ‹ã‚ªãƒ³æ¯”è¼ƒ: å°ã•ãªèª¤å·®ã‚’è¨±å®¹
     /// </summary>
     /// <param name="q1"></param>
     /// <param name="q2"></param>
@@ -303,10 +303,10 @@ public class CameraFollow : MonoBehaviour, ICrossKeyPad
     {
         if (!gameManager.IsStart || gameManager.IsGoal)
         {
-            // ƒXƒ^[ƒg‘O‚Ü‚½‚ÍƒS[ƒ‹Œã‚Í‰½‚à‚µ‚È‚¢
+            // ã‚¹ã‚¿ãƒ¼ãƒˆå‰ã¾ãŸã¯ã‚´ãƒ¼ãƒ«å¾Œã¯ä½•ã‚‚ã—ãªã„
             return;
         }
-        // ƒJƒƒ‰‚Ì‰ñ“]ˆ—ŠJn
+        // ã‚«ãƒ¡ãƒ©ã®å›è»¢å‡¦ç†é–‹å§‹
         RotateCameraProcess(direction);
     }
 }

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using PlayFab.ClientModels;
 using UnityEngine;
@@ -25,18 +25,18 @@ namespace MasterData
     }
 
     /// <summary>
-    /// ƒ}ƒXƒ^[ƒf[ƒ^ŠÇ—ƒNƒ‰ƒX
+    /// ãƒã‚¹ã‚¿ãƒ¼ãƒ‡ãƒ¼ã‚¿ç®¡ç†ã‚¯ãƒ©ã‚¹
     /// </summary>
     public class MasterDataManager : MonoBehaviour
     {
-        // ƒVƒ“ƒOƒ‹ƒgƒ“ƒCƒ“ƒXƒ^ƒ“ƒX
+        // ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
         public static MasterDataManager instance { get; private set; }
 
         public MasterData masterData { get; private set; }
 
         private void Awake()
         {
-            // ƒVƒ“ƒOƒ‹ƒgƒ“‚Ìİ’è
+            // ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ã®è¨­å®š
             if (instance == null)
             {
                 instance = this;
@@ -46,7 +46,7 @@ namespace MasterData
                     LevelMasterDataDictionary = new Dictionary<int, int>()
                 };
 
-                DontDestroyOnLoad(this.gameObject); // ƒV[ƒ“‘JˆÚ‚µ‚Ä‚à”jŠü‚³‚ê‚È‚¢
+                DontDestroyOnLoad(this.gameObject); // ã‚·ãƒ¼ãƒ³é·ç§»ã—ã¦ã‚‚ç ´æ£„ã•ã‚Œãªã„
             }
             else
             {
@@ -58,10 +58,10 @@ namespace MasterData
         {
             if (result.InfoResultPayload.TitleData.TryGetValue("LevelMasterData", out string jsonText))
             {
-                // ƒŒƒxƒ‹ƒ}ƒXƒ^[ƒf[ƒ^‚ÉŠi”[
+                // ãƒ¬ãƒ™ãƒ«ãƒã‚¹ã‚¿ãƒ¼ãƒ‡ãƒ¼ã‚¿ã«æ ¼ç´
                 LevelMasterDataList levelMasterData = JsonUtility.FromJson<LevelMasterDataList>(jsonText);
 
-                // List<DataItem> ‚ğ Dictionary<int, int> ‚É•ÏŠ·
+                // List<DataItem> ã‚’ Dictionary<int, int> ã«å¤‰æ›
                 foreach (var dataItem in levelMasterData.LevelMasterData)
                 {
                     int level = dataItem.level;
@@ -93,7 +93,7 @@ namespace MasterData
             }
 
             Debug.LogWarning($"level '{level}' not found in LevelMasterData.");
-            return -1; // ƒfƒtƒHƒ‹ƒg’li“K‹X•ÏX‰Â”\j
+            return -1; // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå€¤ï¼ˆé©å®œå¤‰æ›´å¯èƒ½ï¼‰
         }
     }
 }

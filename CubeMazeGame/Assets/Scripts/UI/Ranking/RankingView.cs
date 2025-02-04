@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -25,12 +25,12 @@ namespace Ranking
         {
             this.mazeNameText.text = mazeNameText;
 
-            // ƒV[ƒYƒ“’†‚Ì‚İƒ‰ƒ“ƒLƒ“ƒO•ñVƒ{ƒ^ƒ“‚ğ•\¦‚·‚é
+            // ã‚·ãƒ¼ã‚ºãƒ³ä¸­ã®ã¿ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹
             rankingRewardButton.gameObject.SetActive(isSeason);
 
             if (isSeason)
             {
-                // ƒR[ƒ‹ƒoƒbƒNİ’è
+                // ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯è¨­å®š
                 rankingRewardButton.onClick.AddListener(OnRankingRewardButton);
             }
         }
@@ -42,16 +42,16 @@ namespace Ranking
 
         public void SetMyRankingInfo(int myRank, string myRankingTimeText)
         {
-            myRankingText.text = myRank > 0 ? string.Format("{0}ˆÊ", myRank.ToString()) : "Œ—ŠO";
+            myRankingText.text = myRank > 0 ? string.Format("{0}ä½", myRank.ToString()) : "åœå¤–";
             this.myRankingTimeText.text = myRankingTimeText != null ? myRankingTimeText : "-";
         }
 
         /// <summary>
-        /// ƒ‰ƒ“ƒLƒ“ƒO•ñVƒ{ƒ^ƒ“‰Ÿ‰º
+        /// ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬ãƒœã‚¿ãƒ³æŠ¼ä¸‹æ™‚
         /// </summary>
         private void OnRankingRewardButton()
         {
-            // ƒ‰ƒ“ƒLƒ“ƒO•ñVƒ_ƒCƒAƒƒO‚ğ•\¦‚·‚é
+            // ãƒ©ãƒ³ã‚­ãƒ³ã‚°å ±é…¬ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’è¡¨ç¤ºã™ã‚‹
             rankingEventDelegate.ShowRankingRewardDialog();
         }
     }

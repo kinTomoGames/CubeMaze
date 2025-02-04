@@ -1,4 +1,4 @@
-using PlayFab.PfEditor.EditorModels;
+﻿using PlayFab.PfEditor.EditorModels;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;

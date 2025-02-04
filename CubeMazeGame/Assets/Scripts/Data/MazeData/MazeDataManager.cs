@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -13,7 +13,7 @@ public class MazeDataManager
 
     private static Action<bool, List<MazeData>, int> callback;
 
-    // PlayFab‚©‚ç–À˜Hƒf[ƒ^‚ğæ“¾
+    // PlayFabã‹ã‚‰è¿·è·¯ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—
     public static void LoadData(Action<bool, List<MazeData>, int> action)
     {
         callback = action;
@@ -27,31 +27,31 @@ public class MazeDataManager
         var mazeResultData = result.Data["MazeData"];
         var seasonResultData = result.Data["Season"];
 
-        // ƒGƒXƒP[ƒv•¶š‚ğ³í‚ÈJSON‚É•ÏŠ·
+        // ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—æ–‡å­—ã‚’æ­£å¸¸ãªJSONã«å¤‰æ›
         string decodedMazeJsonString = mazeResultData.Replace("\\\"", "\"");
 
-        // JSON”z—ñ‚ğƒ‰ƒbƒv‚µ‚Äƒp[ƒX
+        // JSONé…åˆ—ã‚’ãƒ©ãƒƒãƒ—ã—ã¦ãƒ‘ãƒ¼ã‚¹
         var mazeDataList = JsonUtility.FromJson<MazeDataForJsonList>(decodedMazeJsonString);
 
-        // ƒGƒXƒP[ƒv•¶š‚ğ³í‚ÈJSON‚É•ÏŠ·
+        // ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—æ–‡å­—ã‚’æ­£å¸¸ãªJSONã«å¤‰æ›
         string decodedSeasonJsonString = seasonResultData.Replace("\\\"", "\"");
 
-        // JSON”z—ñ‚ğƒ‰ƒbƒv‚µ‚Äƒp[ƒX
+        // JSONé…åˆ—ã‚’ãƒ©ãƒƒãƒ—ã—ã¦ãƒ‘ãƒ¼ã‚¹
         var seasonDataList = JsonUtility.FromJson<SeasonDataList>(decodedSeasonJsonString);
 
         int redBrickClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.RedBrick);
         int whiteBrickClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.WhiteBrick);
 
-        // ƒT[ƒo[ŠÔ‚ğæ“¾‚·‚é
+        // ã‚µãƒ¼ãƒãƒ¼æ™‚é–“ã‚’å–å¾—ã™ã‚‹
         ServerTimeApi.GetServerNowTime((isSuccess, nowTime, beforeTime) =>
         {
             if (!isSuccess)
             {
-                // ƒGƒ‰[
+                // ã‚¨ãƒ©ãƒ¼æ™‚
                 callback.Invoke(false, null, -1);
                 return;
             }
-            // ¬Œ÷
+            // æˆåŠŸæ™‚
             foreach (var seasonData in seasonDataList.SeasonData)
             {
                 var seasonStartDateString = seasonData.start_date.Split(" ")[0];
@@ -62,7 +62,7 @@ public class MazeDataManager
 
                 if (seasonStartDate <= nowTime && nowTime <= seasonEndDate)
                 {
-                    // ƒV[ƒYƒ“’†‚Ìê‡A•Ô‹p‚·‚é
+                    // ã‚·ãƒ¼ã‚ºãƒ³ä¸­ã®å ´åˆã€è¿”å´ã™ã‚‹
                     ReturnProcess(mazeDataList, redBrickClearLevel, whiteBrickClearLevel, seasonData.season);
                     return;
                 }
@@ -79,7 +79,7 @@ public class MazeDataManager
     }
 
     /// <summary>
-    /// •Ô‹pˆ—
+    /// è¿”å´å‡¦ç†
     /// </summary>
     /// <param name="mazeDataList"></param>
     /// <param name="redBrickClearLevel"></param>
@@ -88,7 +88,7 @@ public class MazeDataManager
     private static void ReturnProcess(MazeDataForJsonList mazeDataList, int redBrickClearLevel, int whiteBrickClearLevel, int season)
     {
         List<MazeData> returnMazeData = new List<MazeData>();
-        // –À˜Hƒf[ƒ^‚ğ’Ç‰Á
+        // è¿·è·¯ãƒ‡ãƒ¼ã‚¿ã‚’è¿½åŠ 
         foreach (var mazeData in mazeDataList.MazeData)
         {
             switch (mazeData.terrain)
@@ -104,20 +104,20 @@ public class MazeDataManager
                 case "Season":
                     if (season < mazeData.level_number)
                     {
-                        // ƒV[ƒYƒ“ˆÈã‚Ìê‡–À˜Hƒf[ƒ^‚ÉŠÜ‚ß‚È‚¢
+                        // ã‚·ãƒ¼ã‚ºãƒ³ä»¥ä¸Šã®å ´åˆè¿·è·¯ãƒ‡ãƒ¼ã‚¿ã«å«ã‚ãªã„
                         break;
                     }
                     switch (mazeData.level_number)
                     {
                         case 1:
-                            // ƒV[ƒYƒ“1‚Ìê‡
+                            // ã‚·ãƒ¼ã‚ºãƒ³1ã®å ´åˆ
                             bool isOpenSeason1 = whiteBrickClearLevel >= 8 && whiteBrickClearLevel >= 8;
 
                             returnMazeData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.Season, mazeData.exp, mazeData.full_screen_max_count, isOpenSeason1, mazeData.open_condition, mazeData.ranking_Rewards));
                             break;
                         case 2:
-                            // ƒV[ƒYƒ“2‚Ìê‡
-                            // TODO:: “K“–‚Èƒf[ƒ^‚Åì¬‚µ‚Ä‚¢‚é‚Ì‚Å–{À‘•‚ğ‚·‚é
+                            // ã‚·ãƒ¼ã‚ºãƒ³2ã®å ´åˆ
+                            // TODO:: é©å½“ãªãƒ‡ãƒ¼ã‚¿ã§ä½œæˆã—ã¦ã„ã‚‹ã®ã§æœ¬å®Ÿè£…ã‚’ã™ã‚‹
                             bool isOpenSeason2 = whiteBrickClearLevel >= 8 && whiteBrickClearLevel >= 8;
 
                             returnMazeData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.Season, mazeData.exp, mazeData.full_screen_max_count, isOpenSeason2, mazeData.open_condition, mazeData.ranking_Rewards));
@@ -131,7 +131,7 @@ public class MazeDataManager
             }
         }
 
-        // •Ô‹p
+        // è¿”å´
         callback.Invoke(true, returnMazeData, season);
     }
 }
