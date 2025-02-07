@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest  # または macos-latest (Xcode 16 搭載)
+    runs-on: macos-latest  # または macos-latest (Xcode 16 搭載) テスト
 
     steps:
       - name: リポジトリをチェックアウト
