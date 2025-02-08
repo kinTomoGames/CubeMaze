@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2020 Google LLC
+// Copyright (C) 2020 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -58,6 +58,11 @@ public static class PListProcessor
         if (!string.IsNullOrEmpty(userTrackingDescription))
         {
             plist.root.SetString("NSUserTrackingUsageDescription", userTrackingDescription);
+        }
+
+        if (instance.DelayAppMeasurementInit)
+        {
+            plist.root.SetBoolean("GADDelayAppMeasurementInit", true);
         }
 
         List<string> skNetworkIds = ReadSKAdNetworkIdentifiersFromXML();

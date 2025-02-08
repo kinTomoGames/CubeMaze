@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d0199c11aa6f514784c5c69cd8378d8, type: 3}
   m_Name: PlayFabEditorPrefsSO
   m_EditorClassIdentifier: 
-  DevAccountEmail: yamamoto.tomoya0526@gmail.com
-  DevAccountToken: fdx7s3q11qknugqe1w85pdm4mpwif84p9kc9sbgetkkpi66di3k74jyrk49xcb6qqn484rqz9hpfincbhyyxu9ht4qih6jn7agmxzm9bd4nswha1wni39kprmfm5a544syj9nw179mf7jictijmbbi3re4o3qcbeczpqxfqkjxwwwkf46e3973sumqjwtmagjxahrzrf
+  DevAccountEmail: 
+  DevAccountToken: 
   AadAuthorization: 
-  SelectedStudio: CubeMazeGame
-  SdkPath: Assets/PlayFabSDK
+  SelectedStudio: 
+  SdkPath: 
   EdExPath: 
   LocalCloudScriptPath: 
   PanelIsShown: 0
-  curMainMenuIdx: 1
+  curMainMenuIdx: 0
   curSubMenuIdx: 0

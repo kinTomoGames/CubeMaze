@@ -1,4 +1,4 @@
-﻿%YAML 1.1
+%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!1 &241184148512749356
 GameObject:
@@ -384,6 +384,7 @@ MonoBehaviour:
   view: {fileID: 1598866692687974067}
   model: {fileID: 4175178808867004880}
   seasonStaminaController: {fileID: 6966381775238290608}
+  banner: {fileID: 0}
 --- !u!114 &4175178808867004880
 MonoBehaviour:
   m_ObjectHideFlags: 0

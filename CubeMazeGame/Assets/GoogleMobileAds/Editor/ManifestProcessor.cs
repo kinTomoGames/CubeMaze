@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2020 Google LLC
+// Copyright (C) 2020 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -128,6 +128,11 @@ public class ManifestProcessor : IPreprocessBuild
                            metas,
                            METADATA_APPLICATION_ID,
                            appId);
+
+        SetMetadataElement(elemApplication,
+                           metas,
+                           METADATA_DELAY_APP_MEASUREMENT_INIT,
+                           instance.DelayAppMeasurementInit);
 
         SetMetadataElement(elemApplication,
                            metas,
