@@ -1,4 +1,5 @@
 ﻿using System;
+using API;
 using Data;
 using UnityEngine;
 
@@ -27,6 +28,24 @@ namespace Menu
         {
             PlayBgmSettingApi.SavePlayBgmSetting(isPlayBgm, isSuccess =>
             {
+                callback.Invoke(isSuccess);
+            });
+        }
+
+        /// <summary>
+        /// アカウント削除処理
+        /// </summary>
+        public void AccountDeleteProcess(Action<bool> callback)
+        {
+            AccountDeleteApi.AccountDelete(isSuccess =>
+            {
+                if (isSuccess)
+                {
+                    // 成功時
+                    // 全ての内部データを削除する
+                    InternalData.AllDeleteData();
+                }
+
                 callback.Invoke(isSuccess);
             });
         }

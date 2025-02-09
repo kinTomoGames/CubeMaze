@@ -20,6 +20,8 @@ namespace Menu
                     return "ライセンス一覧";
                 case MenuType.PrivacyPolicy:
                     return "プライバシーポリシー";
+                case MenuType.AccountDelete:
+                    return "アカウント削除";
                 default:
                     return string.Empty;
             }

@@ -10,7 +10,8 @@ namespace Menu
         BgmSetting,
         // Trophy, トロフィー機能は後々で良い
         LicenseList,
-        PrivacyPolicy
+        PrivacyPolicy,
+        AccountDelete
     }
 
     public interface IMenuContentView

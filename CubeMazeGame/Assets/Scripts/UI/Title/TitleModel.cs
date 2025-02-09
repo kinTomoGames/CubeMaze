@@ -26,10 +26,7 @@ namespace Title
             callback = action;
             this.registerPlayerName = registerPlayerName;
 
-            if (string.IsNullOrEmpty(PlayFabSettings.TitleId))
-            {
-                PlayFabSettings.TitleId = Debug.isDebugBuild ? "56BCD" : "C4DA2";
-            }
+            PlayFabSettings.TitleId = Debug.isDebugBuild ? "56BCD" : "C4DA2";
 
             customId = LoadCustomID();
 

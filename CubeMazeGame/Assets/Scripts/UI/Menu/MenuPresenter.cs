@@ -22,7 +22,7 @@ namespace Menu
         public abstract void SetEventDelegate(IMenuEventDelegate eventDelegate);
     }
 
-    public class MenuPresenter : MonoBehaviour, IMenuEventDelegate, IHeaderProcessDelegate, IMenuContentView, IMenuDetailDialogDelegate, IAnimationHandler, IErrorDialog
+    public class MenuPresenter : MonoBehaviour, IMenuEventDelegate, IHeaderProcessDelegate, IMenuContentView, IMenuDetailDialogDelegate, IAnimationHandler, IErrorDialog, ICompleteAccountDeleteDialog
     {
         [SerializeField]
         private MenuView view = default;
@@ -58,6 +58,12 @@ namespace Menu
         private AdmobUnitBanner banner = default;
 
         [SerializeField]
+        private GameObject completeAccountDeleteDialogBackground = default;
+
+        [SerializeField]
+        private CompleteAccountDeleteDialog completeAccountDeleteDialog = default;
+
+        [SerializeField]
         private GameObject errorDialogBackground = default;
 
         [SerializeField]
@@ -77,6 +83,7 @@ namespace Menu
             isCompletedMenuInitProcess = false;
 
             errorDialogBackground.SetActive(false);
+            completeAccountDeleteDialogBackground.SetActive(false);
 
             // ロード画面を表示
             loadingView.SetActive(true);
@@ -269,6 +276,42 @@ namespace Menu
         public void OnClickErrorDialogButton()
         {
             // 再起動
+            LoadScene(OutGameScenes.TitleScene.ToString());
+        }
+
+        /// <summary>
+        /// アカウント削除ボタンのコールバック
+        /// </summary>
+        public void OnAccountDeleteButton()
+        {
+            // ロード画面表示
+            loadingView.SetActive(true);
+
+            model.AccountDeleteProcess(isSuccess =>
+            {
+                if (!isSuccess)
+                {
+                    // エラー時
+                    ShowErrorDialog();
+                    return;
+                }
+                // 成功時
+                // アカウント削除完了ダイアログを表示
+                completeAccountDeleteDialog.Init(this);
+
+                completeAccountDeleteDialogBackground.SetActive(true);
+            });
+        }
+
+        /// <summary>
+        /// アカウント削除完了ダイアログの完了処理
+        /// </summary>
+        public void OnCompleteAccountDeleteDialog()
+        {
+            // ダイアログを閉じる
+            completeAccountDeleteDialogBackground.SetActive(false);
+            
+            // タイトル画面に遷移する
             LoadScene(OutGameScenes.TitleScene.ToString());
         }
     }

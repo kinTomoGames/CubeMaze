@@ -307,4 +307,12 @@ public class InternalData
         string key = string.Format(KEY_CLEAR_LEVEL_COUNT_SAVE, terrain.ToString(), level);
         PlayerPrefs.SetInt(key, count);
     }
+
+    /// <summary>
+    /// 全ての内部データを削除する
+    /// </summary>
+    public static void AllDeleteData()
+    {
+        PlayerPrefs.DeleteAll();
+    }
 }

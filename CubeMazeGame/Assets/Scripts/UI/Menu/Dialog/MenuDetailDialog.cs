@@ -19,9 +19,10 @@ namespace Menu
     public interface IMenuDetailDialogDelegate
     {
         public void OnClickCloseDialogButton(MenuType menuType, MenuPlayBgmData bgmData);
+        public void OnAccountDeleteButton();
     }
 
-    public class MenuDetailDialog : DialogBase, IBgmSettingArea
+    public class MenuDetailDialog : DialogBase, IBgmSettingArea, IAccountDeleteArea
     {
         [SerializeField]
         private Transform menuDetailTransform = default;
@@ -120,6 +121,21 @@ namespace Menu
                         break;
                     case MenuType.PrivacyPolicy:
                         break;
+                    case MenuType.AccountDelete:
+                        foreach (var menuDetailGameObject in menuDetailGameObjectList)
+                        {
+                            var accountDeleteArea = menuDetailGameObject.GetComponentInChildren<AccountDeleteArea>();
+                            if (accountDeleteArea != null)
+                            {
+                                menuDetailGameObject.SetActive(true);
+                                isFind = true;
+                            }
+                            else
+                            {
+                                menuDetailGameObject.SetActive(false);
+                            }
+                        }
+                        break;
                     default:
                         break;
                 }
@@ -167,6 +183,12 @@ namespace Menu
                     break;
                 case MenuType.PrivacyPolicy:
                     break;
+                case MenuType.AccountDelete:
+                    var accountDeleteArea = content.GetComponentInChildren<AccountDeleteArea>();
+
+                    // アカウント削除の初期化
+                    accountDeleteArea.Init(this);
+                    break;
                 default:
                     break;
             }
@@ -197,6 +219,14 @@ namespace Menu
         public void OnValueChangedBgmPlayToggle(bool isPlayBgm)
         {
             this.isPlayBgm = isPlayBgm;
+        }
+
+        /// <summary>
+        /// アカウント削除ボタンのコールバック
+        /// </summary>
+        public void OnAccountDeleteButton()
+        {
+            dialogDelegate.OnAccountDeleteButton();
         }
     }
 }
