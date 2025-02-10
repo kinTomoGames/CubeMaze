@@ -1,5 +1,4 @@
 ﻿using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Title
@@ -23,7 +22,12 @@ namespace Title
             // ダイアログ基盤の初期化
             this.Init("アカウント作成", OnLoginButton, OnCancelButton);
 
+            // OKボタンを非活性化
+            inactiveOkButton();
+
             this.accountCreateDialogDelegate = loginDialogDelegate;
+
+            nameInputField.onValueChanged.AddListener(OnNameValueChanged);
         }
 
         private void OnLoginButton()
@@ -43,5 +47,19 @@ namespace Title
         /// キャンセルボタンは使用しないので何もしない
         /// </summary>
         private void OnCancelButton() { }
+
+        private void OnNameValueChanged(string name)
+        {
+            if (name.Length >= 3)
+            {
+                // OKボタンを活性化
+                activeOkButton();
+            }
+            else
+            {
+                // OKボタンを非活性化
+                inactiveOkButton();
+            }
+        }
     }
 }

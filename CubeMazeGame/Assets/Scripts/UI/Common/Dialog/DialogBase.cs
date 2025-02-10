@@ -53,4 +53,9 @@ public class DialogBase : MonoBehaviour
     {
         okButton.interactable = false;
     }
+
+    protected void activeOkButton()
+    {
+        okButton.interactable = true;
+    }
 }

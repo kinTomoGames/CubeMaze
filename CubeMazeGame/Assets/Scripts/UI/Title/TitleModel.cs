@@ -237,10 +237,20 @@ namespace Title
         /// <param name="result"></param>
         private void OnSuccessSetDisplayPlayerName(UpdateUserTitleDisplayNameResult result)
         {
-            // デフォルトキャラクターを登録
+            // デフォルトのグレイキャラクターを登録
             CharacterApi.RegisterCharacter("Main", "Gray_Character", isSuccess =>
             {
-                callback.Invoke(isSuccess);
+                if (!isSuccess)
+                {
+                    // エラー時
+                    callback.Invoke(false);
+                    return;
+                }
+                // デフォルトのブラックキャラクターを登録
+                CharacterApi.RegisterCharacter("Main", "Black_Character", isSuccess =>
+                {
+                    callback.Invoke(isSuccess);
+                });
             });
         }
 
