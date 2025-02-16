@@ -160,11 +160,21 @@ public class InGameManager : MonoBehaviour
     private void PlayInGameBgm()
     {
         // BGMの再生
+        if (BgmManager.Instance == null)
+        {
+            return;
+        }
+
         BgmManager.Instance.PlayInGameBgm();
     }
 
     private void PlayGoalBgm()
     {
+        if (BgmManager.Instance == null)
+        {
+            return;
+        }
+
         BgmManager.Instance.PlayGoalBgm();
     }
 
