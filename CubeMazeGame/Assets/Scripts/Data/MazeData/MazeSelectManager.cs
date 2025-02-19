@@ -166,6 +166,8 @@ namespace Data
                     return "白レンガ";
                 case MazeTerrain.Season:
                     return string.Format("シーズン {0}", levelIndex);
+                case MazeTerrain.Grass:
+                    return "グラス";
                 default:
                     return "";
             }

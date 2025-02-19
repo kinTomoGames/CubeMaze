@@ -9,6 +9,9 @@ namespace Data
         RedBrick,
         WhiteBrick,
 
+        // グラス系
+        Grass,
+
         // シーズン系
         Season
     }

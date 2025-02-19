@@ -70,3 +70,5 @@ CubeMazeGame/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 # Temporary auto-generated Android Assets
 CubeMazeGame/[Aa]ssets/[Ss]treamingAssets/aa.meta
 CubeMazeGame/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+CubeMazeGame/Assets/Versatile Studio Assets/*

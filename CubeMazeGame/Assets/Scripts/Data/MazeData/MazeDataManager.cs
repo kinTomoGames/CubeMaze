@@ -41,6 +41,7 @@ public class MazeDataManager
 
         int redBrickClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.RedBrick);
         int whiteBrickClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.WhiteBrick);
+        int grassClearLevel = InternalData.GetMazeClearLevel(MazeTerrain.Grass);
 
         // サーバー時間を取得する
         ServerTimeApi.GetServerNowTime((isSuccess, nowTime, beforeTime) =>
@@ -63,7 +64,7 @@ public class MazeDataManager
                 if (seasonStartDate <= nowTime && nowTime <= seasonEndDate)
                 {
                     // シーズン中の場合、返却する
-                    ReturnProcess(mazeDataList, redBrickClearLevel, whiteBrickClearLevel, seasonData.season);
+                    ReturnProcess(mazeDataList, redBrickClearLevel, whiteBrickClearLevel, grassClearLevel, seasonData.season);
                     return;
                 }
             }
@@ -85,7 +86,7 @@ public class MazeDataManager
     /// <param name="redBrickClearLevel"></param>
     /// <param name="whiteBrickClearLevel"></param>
     /// <param name="season"></param>
-    private static void ReturnProcess(MazeDataForJsonList mazeDataList, int redBrickClearLevel, int whiteBrickClearLevel, int season)
+    private static void ReturnProcess(MazeDataForJsonList mazeDataList, int redBrickClearLevel, int whiteBrickClearLevel, int grassClearLevel,int season)
     {
         List<MazeData> returnMazeData = new List<MazeData>();
         // 迷路データを追加
@@ -100,6 +101,10 @@ public class MazeDataManager
                 case "White_Brick":
                     bool isOpenWhiteBrick = mazeData.level_number <= (whiteBrickClearLevel + 1);
                     returnMazeData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.WhiteBrick, mazeData.exp, mazeData.full_screen_max_count, isOpenWhiteBrick, mazeData.open_condition, null));
+                    break;
+                case "Grass":
+                    bool isOpenGrass = mazeData.level_number <= (grassClearLevel + 1);
+                    returnMazeData.Add(new MazeData(mazeData.id, mazeData.level_number, mazeData.scene_name, MazeTerrain.Grass, mazeData.exp, mazeData.full_screen_max_count, isOpenGrass, mazeData.open_condition, null));
                     break;
                 case "Season":
                     if (season < mazeData.level_number)
