@@ -132,6 +132,7 @@ namespace Title
 #if UNITY_EDITOR
             SaveAdMobBannerId("ca-app-pub-3940256099942544/6300978111");
             SaveAdMobRewardId("ca-app-pub-3940256099942544/5224354917");
+            SaveAdMobInterstitialId("ca-app-pub-3940256099942544/1033173712");
 #elif UNITY_ANDROID
             if (result.InfoResultPayload.TitleData.TryGetValue("AndroidBannerUnitId", out string androidBannerUnitId))
             {
@@ -147,6 +148,14 @@ namespace Title
             else
             {
                 SaveAdMobRewardId("ca-app-pub-3940256099942544/5224354917");
+            }
+            if (result.InfoResultPayload.TitleData.TryGetValue("AndroidInterstitialUnitId", out string AndroidInterstitialUnitId))
+            {
+                SaveAdMobInterstitialId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/1033173712" : AndroidInterstitialUnitId);
+            }
+            else
+            {
+                SaveAdMobInterstitialId("ca-app-pub-3940256099942544/1033173712");
             }
 #elif UNITY_IPHONE
             if (result.InfoResultPayload.TitleData.TryGetValue("iOSBannerUnitId", out string iOSBannerUnitId))
@@ -164,6 +173,14 @@ namespace Title
             else
             {
                 SaveAdMobRewardId("ca-app-pub-3940256099942544/1712485313");
+            }
+            if (result.InfoResultPayload.TitleData.TryGetValue("iOSInterstitialUnitId", out string iOSInterstitialUnitId))
+            {
+                SaveAdMobInterstitialId(Debug.isDebugBuild ? "ca-app-pub-3940256099942544/4411468910" : iOSInterstitialUnitId);
+            }
+            else
+            {
+                SaveAdMobInterstitialId("ca-app-pub-3940256099942544/4411468910");
             }
 #endif
         }
@@ -374,6 +391,15 @@ namespace Title
         private void SaveAdMobRewardId(string rewardId)
         {
             InternalData.SaveAdMobRewardId(rewardId);
+        }
+
+        /// <summary>
+        /// 広告インタースティシャルIDを保存
+        /// </summary>
+        /// <param name="stamina"></param>
+        private void SaveAdMobInterstitialId(string interstitialId)
+        {
+            InternalData.SaveAdMobInterstitialId(interstitialId);
         }
 
         /// <summary>

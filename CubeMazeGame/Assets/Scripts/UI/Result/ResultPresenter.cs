@@ -43,6 +43,9 @@ namespace Result
         private AdmobUnitBanner banner = default;
 
         [SerializeField]
+        private AdmobUnitInterstitial interstitial = default;
+
+        [SerializeField]
         private GameObject errorDialogBackground = default;
 
         [SerializeField]
@@ -189,9 +192,24 @@ namespace Result
                 RankingDataTransfer.mazeTerrain = model.GetMazeTerrain();
                 RankingDataTransfer.mazeLevel = model.GetMazeLevel();
                 RankingDataTransfer.mazeRankingReward = model.GetMazeRankingRewards();
+
+                SceneLoader.Instance.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
             }
-            
-            SceneLoader.Instance.LoadSceneAsync(sceneName, isRankingScene ? LoadSceneMode.Additive : LoadSceneMode.Single);
+            else
+            {
+                // ランキング画面以外へ遷移する場合、インタースティシャル広告を表示する
+                interstitial.ShowInterstitial(isSuccess =>
+                {
+                    if (!isSuccess)
+                    {
+                        // エラー時
+                        ShowErrorDialog();
+                        return;
+                    }
+                    // 広告を閉じた後、遷移する
+                    SceneLoader.Instance.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+                });
+            }
         }
 
         /// <summary>

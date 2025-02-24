@@ -24,6 +24,7 @@ public class InternalData
     private static readonly string KEY_IS_BGM_PLAY_SAVE = "KEY_IS_BGM_PLAY_SAVE";
     private static readonly string KEY_ADMOB_ID_SAVE = "KEY_ADMOB_ID_SAVE";
     private static readonly string KEY_ADMOB_REWARD_ID_SAVE = "KEY_ADMOB_REWARD_ID_SAVE";
+    private static readonly string KEY_ADMOB_INTERSTITIAL_ID_SAVE = "KEY_ADMOB_INTERSTITIAL_ID_SAVE";
     private static readonly string KEY_CLEAR_LEVEL_COUNT_SAVE = "KEY_{0}_{1}_CLEAR_LEVEL_COUNT_SAVE";
 
     /// <summary>
@@ -284,6 +285,24 @@ public class InternalData
     public static void SaveAdMobRewardId(string bannerId)
     {
         PlayerPrefs.SetString(KEY_ADMOB_REWARD_ID_SAVE, bannerId);
+    }
+
+    /// <summary>
+    /// AdMobインタースティシャルIDを保存
+    /// </summary>
+    /// <param name="interstitialId"></param>
+    public static void SaveAdMobInterstitialId(string interstitialId)
+    {
+        PlayerPrefs.SetString(KEY_ADMOB_INTERSTITIAL_ID_SAVE, interstitialId);
+    }
+
+    /// <summary>
+    /// AdMobインタースティシャルIDを取得
+    /// </summary>
+    /// <returns></returns>
+    public static string GetAdMobInterstitialId()
+    {
+        return PlayerPrefs.GetString(KEY_ADMOB_INTERSTITIAL_ID_SAVE, "ca-app-pub-3940256099942544/1033173712");
     }
 
     /// <summary>
