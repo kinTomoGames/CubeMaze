@@ -75,6 +75,9 @@ EditorBuildSettings:
     path: Assets/Scenes/InGameScenes/Grass/Grass_Stage_3.unity
     guid: cfd57c330d59a17458862a8421de1171
   - enabled: 1
+    path: Assets/Scenes/InGameScenes/Grass/Grass_Stage_4.unity
+    guid: 80c96a56a766b1044a347f0d9978efb8
+  - enabled: 1
     path: Assets/Scenes/InGameScenes/Season/Season_Stage_1.unity
     guid: b1438808841450c44afbba48c9c3ab0d
   - enabled: 1
