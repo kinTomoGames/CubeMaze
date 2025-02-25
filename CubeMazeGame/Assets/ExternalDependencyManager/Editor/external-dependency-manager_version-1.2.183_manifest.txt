@@ -1,4 +1,4 @@
-﻿Assets/ExternalDependencyManager/Editor/1.2.183/Google.IOSResolver.dll
+Assets/ExternalDependencyManager/Editor/1.2.183/Google.IOSResolver.dll
 Assets/ExternalDependencyManager/Editor/1.2.183/Google.IOSResolver.pdb
 Assets/ExternalDependencyManager/Editor/1.2.183/Google.JarResolver.dll
 Assets/ExternalDependencyManager/Editor/1.2.183/Google.JarResolver.pdb
