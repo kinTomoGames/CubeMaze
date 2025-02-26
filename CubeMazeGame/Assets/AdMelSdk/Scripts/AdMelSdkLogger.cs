@@ -1,4 +1,4 @@
-namespace AdMel
+﻿namespace AdMel
 {
     /// <summary>
     /// Provides logging functionality for the AdMel SDK with support for different log levels.

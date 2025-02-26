@@ -1,4 +1,4 @@
-namespace AdMel
+﻿namespace AdMel
 {
     public class AdMelSdkiOSHandler : AdMelSdkHandlerBase
     {
