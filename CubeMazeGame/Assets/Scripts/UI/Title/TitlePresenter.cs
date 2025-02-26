@@ -42,6 +42,9 @@ namespace Title
         private GameObject errorDialogBackground = default;
 
         [SerializeField]
+        private AdMelManager adMelManager = default;
+
+        [SerializeField]
         private ErrorDialog errorDialog = default;
 
         void Start()
@@ -54,6 +57,10 @@ namespace Title
 
             dialog.gameObject.SetActive(false);
             accountCreateDialog.Init(this);
+
+            // AdMel SDKの初期化
+            adMelManager.InitializeAdMelSdk();
+            adMelManager.ShowAd(AdMel.AdPosition.CenterRight);
 
             // アウトゲーム用のBGMを再生
             BgmManager.Instance.PlayOutGameBgm(false);
