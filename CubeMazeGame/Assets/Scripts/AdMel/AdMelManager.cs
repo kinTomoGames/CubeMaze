@@ -1,4 +1,4 @@
-using AdMel;
+ï»¿using AdMel;
 using UnityEngine;
 
 public class AdMelManager : MonoBehaviour
@@ -6,17 +6,17 @@ public class AdMelManager : MonoBehaviour
     private const string AD_MEL_ID = "6153277";
     private const string AD_SLOT_ID = "236174195";
 
-    // Å‰‚ÌL‚ª•\¦‚³‚ê‚é‚Ü‚Å‚ÌŠÔ
+    // æœ€åˆã®åºƒå‘ŠãŒè¡¨ç¤ºã•ã‚Œã‚‹ã¾ã§ã®æ™‚é–“
     private const float DELAY_TIME = 10f;
-    // ƒCƒ“ƒ^[ƒoƒ‹ŠÔ
+    // ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒ«æ™‚é–“
     private const float INTERVAL_TIME = 10f;
 
     /// <summary>
-    /// AdMel SDK‚Ì‰Šú‰»
+    /// AdMel SDKã®åˆæœŸåŒ–
     /// </summary>
     public void InitializeAdMelSdk()
     {
-        // ƒR[ƒ‹ƒoƒbƒN‚Ìİ’è
+        // ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã®è¨­å®š
         AdMelSdkCallbacks.onSdkInitialized = OnSdkInitialized;
         AdMelSdkCallbacks.onSdkInitializationFailed = OnSdkInitializationFailed;
 
@@ -29,30 +29,30 @@ public class AdMelManager : MonoBehaviour
         AdMelSdkCallbacks.onAudioAdClicked = OnAudioAdClicked;
         AdMelSdkCallbacks.onAudioAdClosed = OnAudioAdClosed;
 
-        // ƒƒfƒBƒAID‚Ìİ’è
+        // ãƒ¡ãƒ‡ã‚£ã‚¢IDã®è¨­å®š
         AdMelSdk.SetMediaId(AD_MEL_ID);
 
-        // SDK‚Ì‰Šú‰»
+        // SDKã®åˆæœŸåŒ–
         AdMelSdk.Initialize(AdMelSdkEnvironment.Production);
 
-        // Å‰‚ÌL‚ª•\¦‚³‚ê‚é‚Ü‚Å‚ÌŠÔ‚ğİ’è
+        // æœ€åˆã®åºƒå‘ŠãŒè¡¨ç¤ºã•ã‚Œã‚‹ã¾ã§ã®æ™‚é–“ã‚’è¨­å®š
         AdMelSdk.SetInitialRefreshInterval(DELAY_TIME);
 
-        // 2‰ñ–ÚˆÈ~‚ÌƒŠƒtƒŒƒbƒVƒ…ŠÔŠu‚ğİ’è
+        // 2å›ç›®ä»¥é™ã®ãƒªãƒ•ãƒ¬ãƒƒã‚·ãƒ¥é–“éš”ã‚’è¨­å®š
         AdMelSdk.SetRefreshInterval(INTERVAL_TIME);
     }
 
     /// <summary>
-    /// L‚Ì•\¦
+    /// åºƒå‘Šã®è¡¨ç¤º
     /// </summary>
     public void ShowAd(AdPosition position)
     {
-        // L‚Ì•\¦
+        // åºƒå‘Šã®è¡¨ç¤º
         AdMelSdk.ShowAd(AD_SLOT_ID, position);
     }
 
     /// <summary>
-    /// L‚ÌˆÊ’uXV
+    /// åºƒå‘Šã®ä½ç½®æ›´æ–°
     /// </summary>
     /// <param name="position"></param>
     public static void UpdatePosition(AdPosition position)
@@ -62,41 +62,41 @@ public class AdMelManager : MonoBehaviour
 
     private void OnSdkInitialized()
     {
-        Debug.Log("SDK‚Ì‰Šú‰»‚ªŠ®—¹‚µ‚Ü‚µ‚½B");
+        Debug.Log("SDKã®åˆæœŸåŒ–ãŒå®Œäº†ã—ã¾ã—ãŸã€‚");
     }
 
     private void OnSdkInitializationFailed(int errorCode, string errorMessage)
     {
-        Debug.Log($"SDK‚Ì‰Šú‰»‚ª¸”s‚µ‚Ü‚µ‚½BƒGƒ‰[ƒR[ƒh: {errorCode}, ƒƒbƒZ[ƒW: {errorMessage}");
+        Debug.Log($"SDKã®åˆæœŸåŒ–ãŒå¤±æ•—ã—ã¾ã—ãŸã€‚ã‚¨ãƒ©ãƒ¼ã‚³ãƒ¼ãƒ‰: {errorCode}, ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸: {errorMessage}");
     }
 
     private void OnAudioAdLoaded()
     {
-        Debug.Log("‰¹ºL‚ªƒ[ƒh‚³‚ê‚Ü‚µ‚½B");
+        Debug.Log("éŸ³å£°åºƒå‘ŠãŒãƒ­ãƒ¼ãƒ‰ã•ã‚Œã¾ã—ãŸã€‚");
     }
 
     private void OnAudioAdLoadFailed(int errorCode, string errorMessage)
     {
-        Debug.Log($"‰¹ºL‚Ìƒ[ƒh‚ª¸”s‚µ‚Ü‚µ‚½BƒGƒ‰[ƒR[ƒh: {errorCode}, ƒƒbƒZ[ƒW: {errorMessage}");
+        Debug.Log($"éŸ³å£°åºƒå‘Šã®ãƒ­ãƒ¼ãƒ‰ãŒå¤±æ•—ã—ã¾ã—ãŸã€‚ã‚¨ãƒ©ãƒ¼ã‚³ãƒ¼ãƒ‰: {errorCode}, ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸: {errorMessage}");
     }
 
     private void OnAudioAdShowStarted()
     {
-        Debug.Log("‰¹ºL‚Ì•\¦‚ªŠJn‚³‚ê‚Ü‚µ‚½B");
+        Debug.Log("éŸ³å£°åºƒå‘Šã®è¡¨ç¤ºãŒé–‹å§‹ã•ã‚Œã¾ã—ãŸã€‚");
     }
 
     private void OnAudioAdShowCompleted()
     {
-        Debug.Log("‰¹ºL‚Ì•\¦‚ªŠ®—¹‚µ‚Ü‚µ‚½B");
+        Debug.Log("éŸ³å£°åºƒå‘Šã®è¡¨ç¤ºãŒå®Œäº†ã—ã¾ã—ãŸã€‚");
     }
 
     private void OnAudioAdClicked()
     {
-        Debug.Log("‰¹ºL‚ªƒNƒŠƒbƒN‚³‚ê‚Ü‚µ‚½B");
+        Debug.Log("éŸ³å£°åºƒå‘ŠãŒã‚¯ãƒªãƒƒã‚¯ã•ã‚Œã¾ã—ãŸã€‚");
     }
 
     private void OnAudioAdClosed()
     {
-        Debug.Log("‰¹ºL‚ª•Â‚¶‚Ü‚µ‚½B");
+        Debug.Log("éŸ³å£°åºƒå‘ŠãŒé–‰ã˜ã¾ã—ãŸã€‚");
     }
 }
