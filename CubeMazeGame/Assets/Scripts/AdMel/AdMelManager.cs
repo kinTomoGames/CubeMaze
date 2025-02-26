@@ -36,10 +36,10 @@ public class AdMelManager : MonoBehaviour
         AdMelSdk.Initialize(AdMelSdkEnvironment.Production);
 
         // 最初の広告が表示されるまでの時間を設定
-        AdMelSdk.SetInitialRefreshInterval(DELAY_TIME);
+        //AdMelSdk.SetInitialRefreshInterval(DELAY_TIME);
 
         // 2回目以降のリフレッシュ間隔を設定
-        AdMelSdk.SetRefreshInterval(INTERVAL_TIME);
+        //AdMelSdk.SetRefreshInterval(INTERVAL_TIME);
     }
 
     /// <summary>
