@@ -1,0 +1,22 @@
+<dependencies>
+  <androidPackages>
+    <androidPackage spec="androidx.core:core-ktx:1.8.0">
+    </androidPackage>
+    <repositories>
+      <repository>https://maven.google.com/</repository>
+    </repositories>
+  </androidPackages>
+
+  <iosPods>
+    <!-- <iosPod name="AdMelSDK-iOS" path="../../AdMel-Unity-Plugin-ios/AdMelAudioAds.podspec">
+      <sources>
+        <source>https://github.com/CocoaPods/Specs</source>
+      </sources>
+    </iosPod> -->
+    <iosPod name="AdMelSDK-iOS" version="0.0.2">
+      <sources>
+        <source>https://github.com/CocoaPods/Specs</source>
+      </sources>
+    </iosPod>
+  </iosPods>
+</dependencies>

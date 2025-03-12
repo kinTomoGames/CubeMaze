@@ -1,4 +1,4 @@
-﻿{
+{
   "project_info": {
     "project_number": "95030064785",
     "project_id": "cubemazegameproject",
@@ -22,7 +22,8 @@
         "appinvite_service": {
           "other_platform_oauth_client": []
         }
-      }
+      },
+      "admob_app_id": "ca-app-pub-1059198555143723~8842589494"
     }
   ],
   "configuration_version": "1"

@@ -9,6 +9,9 @@ namespace Data
         RedBrick,
         WhiteBrick,
 
+        // スカイ系
+        Sky,
+
         // グラス系
         Grass,
 
