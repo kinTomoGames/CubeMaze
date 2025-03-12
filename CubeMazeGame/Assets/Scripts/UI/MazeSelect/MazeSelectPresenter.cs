@@ -214,10 +214,12 @@ namespace MazeSelect
                     return "Red_Brick";
                 case MazeTerrain.WhiteBrick:
                     return "White_Brick";
-                case MazeTerrain.Season:
-                    return "Season";
+                case MazeTerrain.Sky:
+                    return "Sky";
                 case MazeTerrain.Grass:
                     return "Grass";
+                case MazeTerrain.Season:
+                    return "Season";
                 default:
                     return "";
             }

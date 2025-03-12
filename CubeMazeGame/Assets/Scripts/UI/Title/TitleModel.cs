@@ -423,6 +423,9 @@ namespace Title
                     case "White_Brick":
                         terrain = MazeTerrain.WhiteBrick;
                         break;
+                    case "Sky":
+                        terrain = MazeTerrain.Sky;
+                        break;
                     case "Grass":
                         terrain = MazeTerrain.Grass;
                         break;

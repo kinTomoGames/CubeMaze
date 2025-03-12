@@ -164,10 +164,12 @@ namespace Data
                     return "赤レンガ";
                 case MazeTerrain.WhiteBrick:
                     return "白レンガ";
-                case MazeTerrain.Season:
-                    return string.Format("シーズン {0}", levelIndex);
+                case MazeTerrain.Sky:
+                    return "スカイ";
                 case MazeTerrain.Grass:
                     return "グラス";
+                case MazeTerrain.Season:
+                    return string.Format("シーズン {0}", levelIndex);
                 default:
                     return "";
             }
