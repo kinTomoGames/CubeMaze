@@ -11,3 +11,5 @@ CubeMazeGame/Assets/GeneratedLocalRepo/Firebase/m2repository/com/goole/firebase/
 CubeMazeGame/Assets/Texture/Background/Title/Title_Background_Ver4.png filter=lfs diff=lfs merge=lfs -text
 CubeMazeGame/Assets/Firebase/Plugins/x86_64/FirebaseCppApp-11_5_0.so filter=lfs diff=lfs merge=lfs -text
 CubeMazeGame/Assets/Firebase/Plugins/x86_64/FirebaseCppApp-11_5_0.bundle filter=lfs diff=lfs merge=lfs -text
+
+CubeMazeGame/Assets/Scenes/InGameScenes/Sky/Sky_Stage_8.unity filter=lfs diff=lfs merge=lfs -text
