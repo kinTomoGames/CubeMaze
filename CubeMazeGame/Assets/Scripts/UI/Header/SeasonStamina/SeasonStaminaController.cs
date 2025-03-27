@@ -35,14 +35,14 @@ namespace SeasonStamina
 
             // シーズンスタミナ画像を更新
             UpdateSeasonStaminaImage(stamina);
-
-            // シーズンスタミナを更新する
-            UpdateSeasonStamina();
         }
 
         public void SetDelegate(ISeasonStaminaController seasonStaminaControllerDelegate)
         {
             this.seasonStaminaControllerDelegate = seasonStaminaControllerDelegate;
+
+            // シーズンスタミナを更新する
+            UpdateSeasonStamina();
         }
 
         /// <summary>
@@ -91,14 +91,14 @@ namespace SeasonStamina
                 if (!isSuccess)
                 {
                     // エラー時
-                    returnData(false, false);
+                    ReturnData(false, false);
                     return;
                 }
 
                 if (beforeTime == null)
                 {
                     // 時間が保存されていない場合
-                    returnData(true, false);
+                    ReturnData(true, false);
                     return;
                 }
 
@@ -110,7 +110,7 @@ namespace SeasonStamina
                 }
 
                 // 日時が変更されていない場合
-                returnData(true, false);
+                ReturnData(true, false);
             });
         }
 
@@ -125,7 +125,7 @@ namespace SeasonStamina
                 if (!isSuccess)
                 {
                     // エラー時
-                    returnData(false, false);
+                    ReturnData(false, false);
                     return;
                 }
                 // 成功時
@@ -138,7 +138,7 @@ namespace SeasonStamina
                 else
                 {
                     // 既にシーズンスタミナが最大値の場合
-                    returnData(true, false);
+                    ReturnData(true, false);
                 }
             });
         }
@@ -154,7 +154,7 @@ namespace SeasonStamina
                 if (!isSuccess)
                 {
                     // エラー時
-                    returnData(false, false);
+                    ReturnData(false, false);
                     return;
                 }
                 // 成功時
@@ -166,7 +166,7 @@ namespace SeasonStamina
 
                 Debug.Log("Success SaveMaxSeasonStamina");
 
-                returnData(true, true);
+                ReturnData(true, true);
             });
         }
 
@@ -175,7 +175,7 @@ namespace SeasonStamina
         /// </summary>
         /// <param name="isSuccess">成功したかどうか</param>
         /// <param name="isUpdatingMaxSeasonStamina">Maxまでスタミナを回復したかどうか</param>
-        private void returnData(bool isSuccess, bool isUpdatingMaxSeasonStamina)
+        private void ReturnData(bool isSuccess, bool isUpdatingMaxSeasonStamina)
         {
             if (callback == null)
             {
