@@ -1159,7 +1159,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1235107881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1712,7 +1712,6 @@ MonoBehaviour:
   accountCreateDialog: {fileID: 1401590687}
   loadingScreen: {fileID: 97895001}
   errorDialogBackground: {fileID: 8038615407496425509}
-  adMelManager: {fileID: 1235107881}
   errorDialog: {fileID: 1721730311}
 --- !u!114 &1413918820
 MonoBehaviour:
